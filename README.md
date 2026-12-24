@@ -27,7 +27,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `words.js` | Từ vựng mở rộng |
 | `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
 | `canh.js` | Đồ vật, hiện trường, chân dung tự vẽ của trò phá án Đêm Sương Dimlow |
-| `vuan.js` | Ba vụ án: báo cáo, lời khai, câu hỏi và lời giải |
+| `vuan.js` | Chín vụ án theo chủ đề từ vựng: báo cáo, lời khai, câu hỏi và lời giải |
 | `chude.js` | Từ và nghĩa theo 14 chủ đề cho trò Đấu chủ đề |
 | `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình |
