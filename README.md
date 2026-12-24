@@ -1,1 +1,24 @@
-# luyen-toeic
+# Luyện TOEIC 4 kỹ năng
+
+Website học TOEIC bằng tiếng Việt: Nghe và Đọc Part 1 đến 7, Nói, Viết, từ vựng ôn ngắt quãng, trò chơi nối chữ, thi thử và lộ trình 400 lên 750+.
+
+## Chạy
+
+Mở `index.html` bằng Chrome. Không cần cài đặt.
+
+Đưa lên GitHub Pages: **Settings → Pages → Deploy from a branch → main → / (root) → Save**.
+
+## Tệp
+
+| Tệp | Nội dung |
+|---|---|
+| `index.html` | Khung trang và giao diện |
+| `data.js` | Từ vựng, câu hỏi Nghe Đọc |
+| `words.js` | Từ vựng mở rộng |
+| `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình, linh vật Bông |
+| `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |
+| `build.py` | Gộp thành một tệp `luyen-toeic.html` để gửi hoặc mở ngoại tuyến |
+
+Tiến độ học lưu trên trình duyệt. Mic dùng nhận giọng nói của trình duyệt; Chrome có thể gửi âm thanh đến máy chủ của Google để chuyển thành chữ.
+
+Câu hỏi tự soạn theo dạng đề TOEIC, không phải đề của ETS. TOEIC là nhãn hiệu của ETS; dự án này không liên kết với ETS.

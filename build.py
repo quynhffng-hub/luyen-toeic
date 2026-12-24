@@ -1,0 +1,7 @@
+# Gộp thành một file chạy độc lập trên Chrome
+h=open('index.html').read()
+for f in('data.js','words.js','skills.js','app.js'):
+    c=open(f).read(); assert '</script' not in c
+    t=f'<script src="{f}"></script>'; assert t in h
+    h=h.replace(t,'<script>\n'+c+'\n</script>')
+open('luyen-toeic.html','w').write(h)
