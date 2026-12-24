@@ -8,6 +8,16 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 
 Đưa lên GitHub Pages: **Settings → Pages → Deploy from a branch → main → / (root) → Save**.
 
+## Bật đăng nhập (Firebase, gói Spark miễn phí)
+
+1. Vào https://console.firebase.google.com, tạo một dự án.
+2. **Authentication → Get started → Email/Password → Enable → Save**.
+3. **Firestore Database → Create database**, chọn chế độ production.
+4. Tab **Rules** của Firestore: dán nội dung tệp `firestore.rules`, bấm **Publish**.
+5. **Project settings → General → Your apps → Web (`</>`)**, đăng ký ứng dụng, chép `apiKey` và `projectId` vào `FIREBASE` ở đầu tệp `taikhoan.js`.
+
+Hai giá trị này được phép công khai, dữ liệu được bảo vệ bằng luật ở bước 4. Khi để trống, trang ẩn phần đăng nhập và lưu tiến độ trên trình duyệt.
+
 ## Tệp
 
 | Tệp | Nội dung |
@@ -34,6 +44,8 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `doc.js` | Bài đọc hiểu Part 7 loại 1, 2 và 3 đoạn văn |
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
 | `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
+| `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
+| `firestore.rules` | Luật bảo vệ dữ liệu, dán vào Firebase |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |
 | `build.py` | Gộp thành một tệp `luyen-toeic.html` để gửi hoặc mở ngoại tuyến |
 

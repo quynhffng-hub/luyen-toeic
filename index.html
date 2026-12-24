@@ -75,7 +75,8 @@ mark{background:var(--yel);color:#24191d;border-radius:4px;padding:0 3px}ul,ol{m
 .tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles.col{display:grid}.tiles.in{min-height:64px;border:2px dashed var(--edge);border-radius:20px;padding:10px;align-items:center}.tile{border:2px solid var(--edge);background:var(--bg);border-radius:14px;padding:8px 14px;min-height:46px;font-weight:700;font-size:17px;text-align:left}.in .tile{background:var(--yel);border-color:#efc95a}.tile:disabled{cursor:default}
 .btn svg{vertical-align:-4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#petchip{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:99px;padding:2px 14px 2px 6px;min-height:44px;color:var(--ink);text-decoration:none}
-@media(min-width:641px){#petchip{order:3}nav{margin-left:auto}}.peek svg{vertical-align:-8px}.trail{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,4vw,36px);margin-top:48px;border-bottom:4px dotted var(--edge);opacity:.9}
+.chips{display:flex;gap:6px}#acc{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:99px;padding:2px 11px;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px}#acc[hidden]{display:none}#acc.in svg{color:var(--rose);fill:var(--btn)}@media(max-width:900px){#acc b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}@media(max-width:460px){header .brand{font-size:min(17px,4.3vw)}#acc{padding:2px 9px}#petchip{padding:2px 10px 2px 4px}header>div{column-gap:4px;padding:0 12px}}.acc form{max-width:420px}.acc details>*+*{margin-top:12px}.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{width:20px;height:20px;min-height:0;flex:none}
+@media(min-width:641px){.chips{order:3}nav{margin-left:auto}}.peek svg{vertical-align:-8px}.trail{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,4vw,36px);margin-top:48px;border-bottom:4px dotted var(--edge);opacity:.9}
 .bar.run{overflow:visible;position:relative}.bar.run i{border-radius:9px}.bar.run>span{position:absolute;bottom:-4px;transform:translateX(-50%);line-height:0}
 .nest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px 44px;align-items:start}.closet{grid-column:2;grid-row:1/3;align-content:start}.stick{display:grid;gap:14px}.stick .why{font-size:15px}
 @media(max-width:860px){.nest{grid-template-columns:minmax(0,1fr)}.closet{grid-column:1;grid-row:auto}.stick{position:sticky;top:100px;z-index:2;background:var(--bg);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:10px;padding:8px 0}.stick .why{padding:10px 12px}.stick .btn{padding:8px 14px}}.named{max-width:340px}.stagev{border:3px solid var(--edge);padding:0;border-radius:28px;overflow:hidden;background:none;line-height:0}.roomv{width:100%;height:auto;display:block}
@@ -113,7 +114,7 @@ mark{background:var(--yel);color:#24191d;border-radius:4px;padding:0 3px}ul,ol{m
 .pal{display:flex;align-items:center;gap:6px}.pal svg{flex:none}.say2{background:var(--pale);border-radius:22px;padding:12px 18px;font-weight:600}
 .pal.big2{background:var(--band);border-radius:28px;padding:14px 20px 0 8px;align-items:flex-end;font-family:inherit;font-size:16px;line-height:1.5}.big2 .say2{background:var(--bg);margin-bottom:24px;flex:1}
 </style></head><body>
-<header><div><span class="brand">Luyện TOEIC 4 kỹ năng</span><a id="petchip" href="#nha-tho"></a><nav id="nav" aria-label="Chính"></nav></div></header>
+<header><div><span class="brand">Luyện TOEIC 4 kỹ năng</span><span class="chips"><a id="acc" href="#tai-khoan" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c.6-4.6 4-7 8-7s7.400 2.400 8 7"/></svg><b>Đăng nhập</b></a><a id="petchip" href="#nha-tho"></a></span><nav id="nav" aria-label="Chính"></nav></div></header>
 <div id="toast" role="status" hidden></div>
 <main id="main" tabindex="-1"></main>
 <script src="data.js"></script>
@@ -137,5 +138,6 @@ mark{background:var(--yel);color:#24191d;border-radius:4px;padding:0 3px}ul,ol{m
 <script src="pet.js"></script>
 <script src="canh.js"></script>
 <script src="vuan.js"></script>
+<script src="taikhoan.js"></script>
 <script src="app.js"></script>
 </body></html>

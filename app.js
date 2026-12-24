@@ -50,13 +50,67 @@ function merge(a,b){
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let P=clean(read(KEY)), ref=null, works=null, synced=false, timer=0, busy=false, dirty=false, cloud="";
-function save(){write(KEY,P);dirty=true;clearTimeout(timer);timer=setTimeout(push,1200)}
+function save(){write(KEY,P);dirty=true;clearTimeout(timer);timer=setTimeout(push,ACC.on?5000:1200)}
 async function push(){
   if(!ref||!synced||busy||!dirty)return; busy=true;dirty=false;
-  try{await ref.set(JSON.parse(JSON.stringify(P)));cloud="ok"}catch{dirty=true;cloud="err"}
+  try{await ref.set(JSON.parse(JSON.stringify(P)));cloud="ok"}catch(e){dirty=true;cloud="err";if(e?.code=="EXPIRED")accLost()}
   busy=false; if(dirty&&cloud=="ok")push(); status();
 }
+/* ---------- Tài khoản Firebase: đọc bản trên mạng, gộp với máy này rồi ghi lại ---------- */
+const OWN="toeic-chu"; // tài khoản sở hữu tiến độ đang nằm trên máy này
+let accErr="",accNew=false,accBusy=false,accT=0;
+const idle=()=>!S&&!F&&!W&&!G&&!D&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"");
+const sorted=o=>JSON.stringify(o,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v); // so sánh không phụ thuộc thứ tự
+async function accSync(){
+  for(let i=0;;i++){
+    const r=await ACC.get(),old=sorted(P);if(r?.d)P=merge(P,clean(r.d));accT=Date.now();
+    const now=sorted(P);if(now!=old){write(KEY,P);if(idle())render()}
+    if(r?.d&&sorted(clean(r.d))==now)return;
+    try{return await ACC.put("",P,r?r.v:"")}catch(e){if(i>2||![400,409,412].includes(e.status))throw e} // máy khác vừa ghi thì đọc lại
+  }
+}
+function accOn(){ref={set:accSync};works=ACC.works;synced=true;dirty=true;return push()}
+function accOff(){ref=null;works=null;synced=false;dirty=false;clearTimeout(timer);cloud=""}
+function accLost(){accOff();accErr="Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại, tiến độ trên máy này vẫn còn.";if(idle())render()}
+// Bỏ tiến độ và bài viết của người vừa dùng khỏi máy này
+function accClear(){P=blank();S=null;F=null;W=null;G=null;D=null;for(const k of Object.keys(localStorage))if(k.startsWith(WK)||k.startsWith("toeic-kho-wr")||[KEY,SK,RK,OWN].includes(k))localStorage.removeItem(k)}
+async function accIn(){
+  const id=ACC.user.uid,own=read(OWN),r=await ACC.get(),R=r?.d?clean(r.d):null;
+  if(own&&own!=id)accClear();
+  if(R)P=merge(own==id?P:{...P,rs:R.rs},R); // tiến độ làm khi chưa đăng nhập luôn được gộp vào, không thay bản cũ
+  write(KEY,P);write(OWN,id);
+  if(own!=id)for(const k in P.sw){const t=read(WK+k);if(t&&Array.isArray(t.texts))ACC.works.doc(k).set({texts:t.texts.map(x=>String(x||"").slice(0,6000)),fb:t.fb||null,t:num(t.t)}).catch(()=>{})}
+  await accOn();
+}
+if(ACC.on){
+  document.addEventListener("visibilitychange",()=>{if(!ACC.user||!synced)return;if(document.hidden){if(dirty)push()}else if(dirty||Date.now()-accT>6e4){dirty=true;push()}});
+  addEventListener("online",()=>{if(ACC.user&&synced){dirty=true;push()}});
+}
+const accSay=t=>{const e=$("#accmsg");if(e)e.textContent=t};
+async function accDo(f){if(accBusy)return;accBusy=true;accSay("Đang xử lý…");main.querySelectorAll(".acc button").forEach(b=>b.disabled=true);
+  try{accErr="";await f()}catch(e){accErr=ACC.say(e)}
+  accBusy=false;main.querySelectorAll(".acc button").forEach(b=>b.disabled=false);accSay(accErr)}
+const accForm=()=>accDo(async()=>{
+  const e=$("#acc-e").value.trim(),p=$("#acc-p").value;if(!e)throw{code:"MISSING_EMAIL"};if(!p)throw{code:"MISSING_PASSWORD"};if(accNew&&p.length<6)throw{code:"WEAK_PASSWORD"};
+  await(accNew?ACC.signUp(e,p):ACC.signIn(e,p));
+  try{await accIn()}catch(x){ACC.out();accOff();throw x}
+  render(true);toast("yay",accNew?"Tạo tài khoản xong! Tiến độ của bạn đã được lưu.":"Chào mừng bạn quay lại!");accNew=false});
+function account(){
+  const pw=(id,l,ac)=>`<label for="${id}">${l}<input id="${id}" name="password" type="password" autocomplete="${ac}" ${ac=="new-password"?'minlength="6"':""}></label>`,msg=`<p id="accmsg" class="small" role="status">${esc(accErr)}</p>`;
+  if(!ACC.on)return`<section class="stackv"><h1>Tài khoản</h1><p>${statusText()}</p></section>`;
+  if(ACC.user)return`<section class="stackv acc"><h1>Tài khoản</h1><p>Đang đăng nhập: <b>${esc(ACC.user.email)}</b></p><p id="sync">${statusText()}</p>
+    <div class="row"><button class="btn go" data-do="accsync">Lưu ngay</button><button class="btn" data-do="accout">Đăng xuất</button></div>${msg}<div id="accask"></div>
+    <details><summary>Đổi mật khẩu</summary><div class="stackv"><p>Bạn sẽ nhận một email có đường dẫn để đặt mật khẩu mới.</p><div><button class="btn" data-do="accreset">Gửi email đổi mật khẩu</button></div></div></details>
+    <details><summary>Xóa tài khoản</summary><form novalidate class="stackv" data-f="accdel"><p>Tài khoản và toàn bộ tiến độ trên mạng sẽ bị xóa hẳn. Tiến độ trên máy này vẫn còn.</p>${pw("acc-d","Nhập mật khẩu để xác nhận","current-password")}<div><button class="btn">Xóa tài khoản</button></div></form></details></section>`;
+  return`<section class="stackv acc"><h1>Tài khoản</h1><p>Đăng nhập để giữ tiến độ, từ vựng, điểm thi và ${nm()} khi bạn đổi máy hoặc đổi trình duyệt.</p>
+    <div class="row" role="group" aria-label="Chọn"><button class="btn ${accNew?"":"go"}" data-do="accnew" data-v="" aria-pressed="${!accNew}">Đăng nhập</button><button class="btn ${accNew?"go":""}" data-do="accnew" data-v="1" aria-pressed="${accNew}">Tạo tài khoản</button></div>
+    <form novalidate class="stackv" data-f="accform"><label for="acc-e">Email<input id="acc-e" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false"></label>${pw("acc-p",accNew?"Mật khẩu (ít nhất 6 ký tự)":"Mật khẩu",accNew?"new-password":"current-password")}
+    <label class="ck"><input type="checkbox" id="acc-s"> Hiện mật khẩu</label>${msg}
+    <div class="row"><button class="btn go">${accNew?"Tạo tài khoản":"Đăng nhập"}</button>${accNew?"":`<button type="button" class="btn" data-do="accreset">Quên mật khẩu</button>`}</div></form>
+    <p class="small soft">Tiến độ đang có trên máy này sẽ được đưa vào tài khoản. Email chỉ dùng để đăng nhập và đặt lại mật khẩu. Không đăng nhập thì bạn vẫn học bình thường.</p></section>`;
+}
 async function connect(){
+  if(ACC.on){if(ACC.user)accOn();return}
   try{
     if(!window.claude?.use)return;
     const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]); if(!db||!user)return;
@@ -71,7 +125,7 @@ async function connect(){
     },()=>{cloud="err";status()});
   }catch{}
 }
-const statusText=()=>cloud=="ok"?"Tiến độ đã lưu vào tài khoản của bạn, mở ở máy khác vẫn còn.":cloud=="err"?"Chưa lưu được vào tài khoản. Tiến độ vẫn nằm trên trình duyệt này.":"Tiến độ đang lưu trên trình duyệt này.";
+const statusText=()=>cloud=="ok"?"Tiến độ đã lưu vào tài khoản của bạn, mở ở máy khác vẫn còn.":cloud=="err"?"Chưa lưu được vào tài khoản. Tiến độ vẫn nằm trên trình duyệt này.":ACC.user?"Đang lưu tiến độ vào tài khoản…":"Tiến độ đang lưu trên trình duyệt này.";
 function status(){const e=$("#sync");if(e)e.textContent=statusText()}
 const bump=()=>{const k=dkey(),a=stage(),n=P.days[k]=(P.days[k]||0)+1;
   if(stage()>a)toast("yay",`${nm()} vừa lớn thành ${STAGES[stage()][1].toLowerCase()}!`);else if(n==DAYN)toast("yay",`${DAYN} lượt hôm nay, ${nm()} được thưởng ${BONUS} điểm!`)};
@@ -143,7 +197,7 @@ function finish(){
 
 /* ---------- Màn hình ---------- */
 const TABS=[["hom-nay","Hôm nay"],["tu-vung","Từ vựng"],["kho","Kho bài"],["luyen-de","Luyện đề"],["tien-do","Tiến độ"]];
-const tab=()=>{let h=location.hash.slice(1);if(h=="noi-viet"||h=="thi-thu")h="luyen-de";return h=="nha-tho"||TABS.some(t=>t[0]==h)?h:"hom-nay"};
+const tab=()=>{let h=location.hash.slice(1);if(h=="noi-viet"||h=="thi-thu")h="luyen-de";return h=="nha-tho"||h=="tai-khoan"||TABS.some(t=>t[0]==h)?h:"hom-nay"};
 const doneToday=()=>P.days[dkey()]||0;
 
 const sevDay=()=>new Date(new Date().toDateString()).getTime();
@@ -272,7 +326,7 @@ function progress(){
   <section class="stackv"><h2>Kho bài tập</h2><div>${Object.keys(SKN).map(k=>{const c=ksum(k);return`<div class="sk"><span>${SKN[k]}</span><b>${c.d?`${c.ok}/${c.d} đúng`:"Chưa làm"}</b><div class="bar"><i style="width:${pct(c.ok,c.d)}%"></i></div></div>`}).join("")}</div></section>
   <section class="stackv"><h2>Mục tiêu</h2><div class="set">${f("start","Điểm Nghe Đọc hiện tại",'type="number" min="10" max="990" step="5"')}${f("target","Điểm Nghe Đọc muốn đạt",'type="number" min="10" max="990" step="5"')}${f("ts","Điểm Nói muốn đạt",'type="number" min="10" max="200" step="10"')}${f("tw","Điểm Viết muốn đạt",'type="number" min="10" max="200" step="10"')}${f("goal","Số lượt mỗi ngày",'type="number" min="5" max="200"')}${f("exam","Ngày thi",'type="date"')}</div>
   <p class="small soft">Nghe Đọc tính trên 990. Nói và Viết là bài thi riêng, mỗi kỹ năng tính trên 200. Mức 140 là gợi ý ban đầu, hãy sửa theo yêu cầu của trường hoặc công ty bạn.</p>
-  <p class="small soft" id="sync">${statusText()}</p><div id="wipe"><button class="btn" data-do="wipe">Xóa toàn bộ tiến độ</button></div></section>`;
+  <p class="small soft"><span id="sync">${statusText()}</span>${ACC.on&&!ACC.user?` <a href="#tai-khoan">Đăng nhập để không bị mất</a>`:""}</p><div id="wipe"><button class="btn" data-do="wipe">Xóa toàn bộ tiến độ</button></div></section>`;
 }
 
 /* ---------- Nói & Viết ---------- */
@@ -1120,8 +1174,9 @@ const kin=()=>{const e=$("#kin");if(e&&D.got==null)D.tx=e.value};
 function render(top){
   const f=document.activeElement?.id;
   $("#nav").innerHTML=TABS.map(([k,n])=>`<a href="#${k}" ${k==tab()?'aria-current="page"':""}>${n}</a>`).join("");
-  main.innerHTML=S?session():F?cards():G?game():W?work():D?drill():({"hom-nay":home,"tu-vung":vocab,"kho":kho,"luyen-de":exam,"tien-do":progress,"nha-tho":petRoom})[tab()]();
+  main.innerHTML=S?session():F?cards():G?game():W?work():D?drill():({"hom-nay":home,"tu-vung":vocab,"kho":kho,"luyen-de":exam,"tien-do":progress,"nha-tho":petRoom,"tai-khoan":account})[tab()]();
   const st=stage(),w=P.pet.wear;$("#petchip").innerHTML=`${petFace(st,w,34)}<b>${coins()}</b><span class="vh"> điểm, vào phòng của ${nm()}</span>`;
+  const ac=$("#acc");ac.hidden=!ACC.on;if(ACC.on){ac.classList.toggle("in",!!ACC.user);ac.querySelector("b").textContent=ACC.user?"Tài khoản":"Đăng nhập"}
   if(!S&&!F&&!G&&!W&&!D){const h=main.querySelector("h1");if(h&&!["nha-tho","hom-nay"].includes(tab()))h.insertAdjacentHTML("beforeend",` <span class="peek">${petFace(st,w,46)}</span>`);
     main.insertAdjacentHTML("beforeend",`<div class="trail" aria-hidden="true">${[0,1,2,3,4].map(i=>petSvg(i,i==st?w:{body:"gi"},i%2?"yay":"hi",46)).join("")}</div>`)}
   main.querySelectorAll(".top .bar").forEach(b=>{b.classList.add("run");b.insertAdjacentHTML("beforeend",`<span style="left:${b.querySelector("i")?.style.width||0}">${petFace(st,w,30)}</span>`)});
@@ -1178,6 +1233,13 @@ const ACT={
   say:v=>{const w=WORDS.find(x=>x.id==v);speak([{text:w.w,voice:"airy"},...(F?.open||!F?[{text:w.ex,voice:"airy"}]:[])],v)},
   play:()=>play(UM[S.ids[S.i]]), show:()=>{S.show[S.ids[S.i]]=1;keep();render()}, next:()=>go(1), prev:()=>go(-1),
   pick:(v,b)=>{const q=QM[b.dataset.q];if(S.mode=="practice"){if(S.picks[q.id]!=null)return;record(q,+v===q.a)}S.picks[q.id]=+v;keep();render();if(S.mode=="practice"&&UM[q.u].qs.every(x=>S.picks[x.id]!=null))$("#next")?.focus({preventScroll:true})},
+  accnew:v=>{const e=$("#acc-e")?.value||"";accNew=!!v;accErr="";render();$("#acc-e").value=e;$("#acc-e").focus()},
+  accreset:()=>accDo(async()=>{const e=ACC.user?.email||$("#acc-e").value.trim();if(!e)throw{code:"MISSING_EMAIL"};await ACC.reset(e);accErr=`Nếu ${e} đã có tài khoản, bạn sẽ nhận được email đặt mật khẩu mới. Không thấy thì xem cả mục Thư rác.`}),
+  accsync:()=>accDo(async()=>{dirty=true;await push();if(cloud!="ok"&&ACC.user)throw{code:"NETWORK"};if(ACC.user)accErr="Đã lưu xong."}),
+  // Lưu xong mới đăng xuất, rồi dọn máy để người dùng sau không thấy tiến độ của bạn
+  accout:()=>accDo(async()=>{for(let i=0;busy&&i<50;i++)await new Promise(r=>setTimeout(r,100));dirty=true;await push();
+    if(cloud!="ok"){$("#accask").innerHTML=`<div class="row"><b>Chưa lưu được phần mới nhất. Đăng xuất bây giờ sẽ mất phần đó.</b><button class="btn" data-do="accforce">Vẫn đăng xuất</button></div>`;throw{code:"NETWORK"}}ACT.accforce()}),
+  accforce:()=>{ACC.out();accOff();accClear();accErr="";render(true);toast("hi","Đã đăng xuất.")},
   wipe:()=>{$("#wipe").innerHTML=`<div class="row"><b>Xóa hết câu đã làm, thẻ từ, điểm thi và đồ của ${nm()}?</b><button class="btn go" data-do="wipeyes">Xóa tiến độ</button><button class="btn" data-do="wipeno">Giữ lại</button></div>`},
   wipeno:()=>render(), wipeyes:()=>{const s=P.set;P=blank();P.set=s;P.rs=Date.now();TASKS.forEach(t=>{try{localStorage.removeItem(WK+t.id)}catch{}});writes.forEach(x=>{try{localStorage.removeItem("toeic-kho-wr"+x.id)}catch{}});save();render(true)}
 };
@@ -1187,7 +1249,10 @@ main.addEventListener("keydown",e=>{if(e.target.id=="kin"&&e.target.tagName=="IN
 main.addEventListener("keydown",e=>{if(e.target.id=="find"&&e.key=="Enter"&&!e.isComposing)e.target.blur()}); // đóng bàn phím điện thoại để thấy kết quả
 main.addEventListener("keydown",e=>{if(e.target.id=="cin"&&e.key=="Enter"&&!e.isComposing){e.preventDefault();csend()}});
 main.addEventListener("keydown",e=>{if(e.target.id=="fctype"&&e.key=="Enter"&&!e.isComposing){e.preventDefault();e.stopPropagation();ACT.flip()}});
+main.addEventListener("submit",e=>{e.preventDefault();const f=e.target.dataset.f;if(f=="accform")accForm();
+  if(f=="accdel")accDo(async()=>{const p=$("#acc-d").value;if(!p)throw{code:"MISSING_PASSWORD"};clearTimeout(timer);await ACC.remove(p);accOff();try{localStorage.removeItem(OWN)}catch{}render(true);toast("hi","Đã xóa tài khoản.")})});
 main.addEventListener("change",e=>{const t=e.target;
+  if(t.id=="acc-s")$("#acc-p").type=t.checked?"text":"password";
   if(t.id.startsWith("fc-")){FC[t.id.slice(3)]=t.value;write("toeic-fc",FC);$("#fcmsg").textContent=""}
   if(t.id.startsWith("kf-")){KF[t.id.slice(3)]=t.value;write("toeic-kho",KF);render()}
   if(t.id.startsWith("kg-")){KF.g[t.dataset.k]=t.value;if(t.dataset.k=="p7n"&&!tsel(7).length)KF.g.p7="";write("toeic-kho",KF);render()}
