@@ -370,7 +370,7 @@ qs:[["Who will receive a free night at a hotel?",["Mr. Holm","Ms. Moreau","Mr. L
 ["Why must Ms. Moreau shorten her presentation?",["There is a 40-minute limit","The audience will be small","Mr. Lang needs more time","Her slides were lost"],"Ở Oslo cô nói một tiếng, còn ở đây không quá 40 phút. (Đối chiếu văn bản 1 và 3.)","Đối chiếu"],
 ["By when will Ms. Moreau send her final slides?",["2 October","28 September","12 October","13 October"],"Trước hạn nộp của ban tổ chức là 2/10.","Đối chiếu"]]}]}
 };
-for(const k in EXAMS){
+function buildExam(k){
   const x=EXAMS[k];x.ids=[];
   const add=(part,o)=>{const u={...o,id:`x${k}-${x.ids.length+1}`,part,ex:+k};UNITS.push(u);prep(u);x.ids.push(u.id)};
   const q4=t=>t.map(q=>({q:q[0],o:q[1],e:q[2],tag:q[3]}));
@@ -381,3 +381,4 @@ for(const k in EXAMS){
   add(6,{title:x.p6.title,text:x.p6.text,qs:q4(x.p6.qs)});
   x.p7.forEach(t=>add(7,{title:t.title,text:t.text,qs:q4(t.qs.map(q=>[q[0],q[1],q[2],"Đọc: "+q[3].toLowerCase().replace("not","NOT")]))}));
 }
+for(const k in EXAMS)buildExam(k);
