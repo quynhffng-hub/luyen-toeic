@@ -18,6 +18,7 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
 | `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình |
+| `part12.js` | Thêm tranh Part 1 và câu Part 2 cho Luyện đề |
 | `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
 | `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
