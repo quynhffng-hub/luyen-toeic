@@ -29,6 +29,7 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `de3.js` | Đề thi thử số 7, 8, 9, cùng cấu trúc với `de.js` |
 | `denv.js` | Bốn đề thi thử Nói và bốn đề thi thử Viết |
 | `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
+| `khode.js` | Bài theo dạng đề TOEIC chỉ có trong Kho bài |
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
 | `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |
