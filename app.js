@@ -619,7 +619,7 @@ function session(){
   return`<div class="sess"><div class="top"><button class="btn" data-do="quit">Thoát</button><div class="bar"><i style="width:${pct(ans,all.length)}%"></i></div>${test?`<span class="time" id="time">${mmss()}</span>`:`<span>${ans}/${all.length}</span>`}</div>
   <div><h2>Part ${u.part}: ${u.title&&!test?u.title:PARTS[u.part].name}</h2></div>
   ${aud?`<div class="row"><button class="btn go" id="play" data-u="${u.id}" data-do="play">Nghe</button><label for="rate" style="display:flex;align-items:center;gap:8px">Tốc độ<select id="rate" style="width:auto">${[.75,.9,1,1.15].map(r=>`<option value="${r}" ${r==rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label>${!test&&!S.show[u.id]&&!full?`<button class="btn" data-do="show">Xem lời thoại</button>`:""}</div><p id="amsg" class="small" role="status">${S.noAudio?"Trình duyệt này không phát được giọng đọc, nên lời thoại được hiện ra để bạn làm bài.":""}</p>${u.part==1||S.show[u.id]||(full&&!test)?script(u):""}`:""}
-  ${u.text?`<div class="pass" lang="en">${u.text.replace(/\[(\d)\]/g,"<b>[$1] ______</b>")}</div>`:""}
+  ${u.text?`<div class="pass" lang="en">${u.text.replace(/\[(\d)\]/g,u.part==6?"<b>[$1] ______</b>":"<b>[$1]</b>")}</div>`:""}
   ${u.qs.map((q,k)=>qHtml(q,u,n0+k+1)).join("")}
   <div class="row" style="justify-content:space-between">${S.i?`<button class="btn" data-do="prev">Quay lại</button>`:"<span></span>"}<button class="btn go" id="next" data-do="next">${last?test?`Nộp bài${ans<all.length?` (còn ${all.length-ans} câu trống)`:""}`:"Xem kết quả":full?"Tiếp theo":"Bỏ qua"}</button></div></div>`;
 }

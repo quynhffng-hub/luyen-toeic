@@ -20,6 +20,7 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình |
 | `part12.js` | Thêm tranh Part 1 và câu Part 2 cho Luyện đề |
 | `part34.js` | Thêm hội thoại Part 3 và bài nói Part 4 |
+| `part567.js` | Thêm Part 5, 6, 7 và đề Nói, Viết |
 | `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
 | `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
