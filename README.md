@@ -15,6 +15,8 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `index.html` | Khung trang và giao diện |
 | `data.js` | Từ vựng, câu hỏi Nghe Đọc |
 | `words.js` | Từ vựng mở rộng |
+| `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
+| `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình, linh vật Bông |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |
 | `build.py` | Gộp thành một tệp `luyen-toeic.html` để gửi hoặc mở ngoại tuyến |
