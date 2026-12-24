@@ -10,7 +10,7 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 /* ---------- Lưu tiến độ: máy này + tài khoản ---------- */
 const KEY="toeic-v1", SK="toeic-session-v1";
-const blank=()=>({v:1,rs:0,ans:{},cards:{},sw:{},best:{m:0,l:0,f:0,c:0,d:0},bk:{},flip:{},pet:{t:0,name:"Bông",own:{},wear:{body:"gi",room:"r0"}},days:{},tests:[],set:{t:0,goal:20,start:400,target:750,ts:140,tw:140,exam:""}});
+const blank=()=>({v:1,rs:0,ans:{},cards:{},sw:{},best:{m:0,l:0,f:0,c:0,d:0},bk:{},flip:{},det:{t:0,en:6,et:0,tea:2,cake:1,st:0,x:0,sp:0,n:{},hi:{},cs:{}},pet:{t:0,name:"Bông",own:{},wear:{body:"gi",room:"r0"}},days:{},tests:[],set:{t:0,goal:20,start:400,target:750,ts:140,tw:140,exam:""}});
 const TM=Object.fromEntries(TASKS.map(t=>[t.id,t])), DRILLT=TASKS.filter(t=>!t.ex); // DRILLT: bài Nói, Viết để luyện, không gồm bài chỉ có trong đề thi
 const num=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const lim=(x,a,b,d)=>Math.min(b,Math.max(a,num(x??d,d)||d));
@@ -25,6 +25,9 @@ function clean(o){ // dữ liệu đọc về luôn được ép kiểu trước
   for(const k in o.sw||{})if(TM[k])r.sw[k]={s:lim(o.sw[k].s,0,100,0),n:num(o.sw[k].n,1),t:num(o.sw[k].t)};
   for(const k in o.bk||{})if(/^[a-z]{2}:[a-z0-9-]+$/.test(k)&&BANK_KEYS.has(k.slice(0,2)))r.bk[k]=num(o.bk[k]);
   for(const k in o.flip||{})if(/^[1-9]\d{0,3}$/.test(k))r.flip[k]=lim(o.flip[k],0,999,0); // số ván Lật thẻ: điểm cao nhất
+  const dt=o.det;if(dt&&typeof dt=="object"){const z=r.det;for(const k of["t","et"])z[k]=num(dt[k]);z.en=lim(dt.en,0,6,0);for(const k of["tea","cake","st","x","sp"])z[k]=lim(dt[k],0,99999,0);
+    for(const k in PLACES){if(dt.n?.[k])z.n[k]=num(dt.n[k]);if(dt.hi?.[k])z.hi[k]=num(dt.hi[k])}
+    VUAN.forEach((v,i)=>{const c=dt.cs?.[i];if(!c)return;const q={r:{},i:{},m:{},w:num(c.w),s:c.s?1:0,d:lim(c.d,0,3,0),b:c.b?1:0};v.clues.forEach((_,j)=>q.r[j]=lim(c.r?.[j],0,2,0));v.sus.forEach((_,j)=>{q.i[j]=lim(c.i?.[j],0,2,0);v.clues.forEach((_,k)=>q.m[j+"-"+k]=lim(c.m?.[j+"-"+k],0,2,0))});z.cs[i]=q})}
   const e=o.pet;if(e&&typeof e=="object"){r.pet={t:num(e.t),name:String(e.name||"").trim().slice(0,14).replace(/^Tíc$/,"")||"Bông",own:{},wear:{}};
     for(const k in e.own||{})if(ITEMS[k])r.pet.own[k]=1;for(const k in SLOTS){const i=e.wear?.[k];if(ITEMS[i]?.s==k&&(r.pet.own[i]||!ITEMS[i].p))r.pet.wear[k]=i}if(!r.pet.wear.room)r.pet.wear.room="r0"}
   for(const k in r.best)r.best[k]=lim(o.best?.[k],0,9999,0);
@@ -40,6 +43,7 @@ function merge(a,b){
   for(const s of[a,b])for(const k in s.days)r.days[k]=Math.max(r.days[k]||0,s.days[k]);
   r.tests=[...new Map([...a.tests,...b.tests].map(x=>[x.t,x])).values()].sort((x,y)=>x.t-y.t).slice(-50);
   for(const k in r.best){const x=a.best[k],y=b.best[k];r.best[k]=k=="m"&&x&&y?Math.min(x,y):Math.max(x,y)}
+  r.det=a.det.t>=b.det.t?a.det:b.det;
   r.pet={...(a.pet.t>=b.pet.t?a.pet:b.pet),own:{...a.pet.own,...b.pet.own}};
   r.set=a.set.t>=b.set.t?a.set:b.set; return r;
 }
@@ -75,7 +79,7 @@ const bump=()=>{const k=dkey(),a=stage(),n=P.days[k]=(P.days[k]||0)+1;
 const DAYN=20,BONUS=10; // đủ 20 lượt một ngày thì thưởng 10 điểm
 const nm=()=>esc(P.pet.name);
 const earned=()=>Object.values(P.days).reduce((a,n)=>a+n+(n>=DAYN?BONUS:0),0);
-const coins=()=>Math.max(0,earned()-Object.keys(P.pet.own).reduce((a,k)=>a+ITEMS[k].p,0));
+const coins=()=>Math.max(0,earned()+P.det.x-P.det.sp-Object.keys(P.pet.own).reduce((a,k)=>a+ITEMS[k].p,0));
 const stage=()=>{const e=earned();return STAGES.findLastIndex(x=>e>=x[0])};
 const lamb=(mood="hi",w=150)=>petSvg(stage(),P.pet.wear,mood,w,"Thỏ Trắng "+nm());
 const pal=(mood,text,w=84)=>`<div class="pal">${lamb(mood,w)}<div class="say2">${text}</div></div>`;
@@ -465,6 +469,7 @@ function grade(ok){
 const gsvg=b=>`<svg viewBox="0 0 90 70" width="90" height="70" aria-hidden="true">${b}</svg>`;
 const HEART="M12 21C5 15.5 2 12 2 8a5.2 5.2 0 0 1 10-2 5.2 5.2 0 0 1 10 2c0 4-3 7.5-10 13z";
 const GAMES={
+ h:{name:"Đêm Sương Dimlow",tip:"Phá án trong thị trấn mù sương: tìm vật chứng, đọc báo cáo, hỏi cung và chỉ ra hung thủ.",stat:()=>{const n=VUAN.filter((_,i)=>P.det.cs[i]?.s).length;return n?`Đã phá ${n}/${VUAN.length} vụ án`:`${VUAN.length} vụ án, hơi rùng rợn`},art:gsvg(bx(0,0,90,70,"#2f2447",14)+ci(66,18,10,"#fff3c4")+`<g transform="translate(12 8) scale(.85)">${THINGS.lantern[2]}</g>`+el(50,60,38,7,"#cfc6de",0,'opacity=".45"')+el(24,64,26,6,"#cfc6de",0,'opacity=".35"'))},
  c:{name:"Nối chữ",tip:"Thỏ ra một từ, bạn đáp bằng từ bắt đầu bằng chữ cuối. Ai bí trước thì thua.",best:v=>v+" từ",art:gsvg(bx(3,8,52,24,"#ffbdd3",12)+bx(35,39,52,24,"#ffe69a",12)+`<g font-size="14" font-weight="800" fill="#54293b" text-anchor="middle"><text x="29" y="25">tim<tspan fill="#b83c6d">e</tspan></text><text x="61" y="56"><tspan fill="#b83c6d">e</tspan>nd</text></g>`)},
  d:{name:"Đấu chủ đề",tip:"Thay nhau đưa từ theo một chữ cái và một chủ đề. Ai bí thì mất tim, còn tim lâu hơn thì thắng.",best:v=>v+" từ trong một trận",art:gsvg(bx(5,14,46,46,"#ffbdd3",13)+`<text x="28" y="48" text-anchor="middle" font-size="31" font-weight="800" fill="#54293b">B</text>`+[14,34,54].map((y,i)=>`<path transform="translate(63 ${y-5}) scale(.8)" d="${HEART}" fill="${i<2?"#f58fb3":"#f9cfdd"}"/>`).join(""))},
  m:{name:"Nối cặp",tip:"Nối từ tiếng Anh với nghĩa đúng, càng nhanh càng tốt.",best:v=>v+" giây",art:gsvg(ln("M30 18L60 52M30 52L60 18","#f58fb3",4)+bx(4,8,28,20,"#ffbdd3",8)+bx(4,42,28,20,"#ffe69a",8)+bx(58,8,28,20,"#ffe69a",8)+bx(58,42,28,20,"#ffbdd3",8))},
@@ -474,7 +479,7 @@ const GAMES={
 };
 const exact=w=>new RegExp(`\\b${w.w}\\b`,"i");
 let gt=0,gw=0;
-function endG(){D=null;kmicOff();clearInterval(gt);clearTimeout(gw);G=null}
+function endG(){windOff();D=null;kmicOff();clearInterval(gt);clearTimeout(gw);G=null}
 // Ưu tiên từ đến hạn, rồi từ đang học, rồi từ mới
 function pick(ok,n){
   const p=shuf((tab()=="tu-vung"?pool():WORDS).filter(ok)),rank=w=>{const c=P.cards[w.id];return!c?2:c.due<=Date.now()?0:1};
@@ -496,6 +501,7 @@ function startGame(k){
   if(k=="m"){G.all=pick(()=>true,12);roundM()}
   if(k=="t")dealT(nextT());
   if(k=="d")startDuel();
+  if(k=="h"){G.v="map";G.c=0}
   if(k=="l"){G.all=pick(w=>/^[a-z]{4,9}$/.test(w.w),8);wordL()}
   if(k=="f"){G.all=shuf(pick(w=>exact(w).test(w.ex),60));G.end=Date.now()+6e4;askF();gt=setInterval(()=>{if(Date.now()>=G.end)return overG();const e=$("#gclock");if(e)e.textContent=Math.ceil((G.end-Date.now())/1000)+" giây"},250)}
   render(true);
@@ -555,6 +561,7 @@ function game(){
   const g=GAMES[G.k],top=(p,r)=>`<div class="top"><button class="btn" data-do="quit">Thoát</button><div class="bar"><i style="width:${p}%"></i></div><span class="time" id="gclock">${r}</span></div>`;
   if(G.k=="c")return chain(top);
   if(G.k=="d")return duel();
+  if(G.k=="h")return dim();
   if(G.over){const bad=G.log.filter(x=>!x[1]).length,ws=[...G.log].sort((a,b)=>a[1]-b[1]).map(x=>WORDS.find(w=>w.id==x[0]));
     return`<div class="sess">${lamb(G.rec||!bad?"yay":"hi",160)}<h1>${G.k=="m"?`Nối xong ${G.all.length} cặp trong ${G.v} giây`:G.k=="l"?`Ghép đúng ${G.v}/8 từ`:`Đúng ${G.v} câu trong 60 giây`}</h1>
     <p>${G.rec&&G.v?"Kỷ lục mới! ":""}${bad?`${bad} từ chưa chắc đã được xếp vào lượt ôn tiếp theo.`:G.log.length?"Không nhầm từ nào.":"Bạn chưa trả lời câu nào."}</p><div class="row"><button class="btn go" data-do="game" data-v="${G.k}">Chơi lại</button>${Object.keys(GAMES).filter(k=>k!=G.k).map(k=>`<button class="btn" data-do="game" data-v="${k}">${GAMES[k].name}</button>`).join("")}<button class="btn" data-do="quit">Xong</button></div>
@@ -609,6 +616,117 @@ function chain(top){
 }
 const ask1=()=>`Đến lượt bạn: một từ bắt đầu bằng <b class="big3">${need().toUpperCase()}</b>`;
 function addBub(){const l=$("#log");l.insertAdjacentHTML("beforeend",bub(G.chain.at(-1),G.chain.length-1));l.scrollTop=l.scrollHeight;$("#cnt").textContent=`Bạn nối được ${G.ok} từ`}
+/* ---------- Đêm Sương Dimlow ---------- */
+const ENX=6,REG=6e5; // tối đa 6 phần dầu đèn, 10 phút hồi một phần
+const KINDS={std:["Theo tên","Đọc tên tiếng Anh rồi tìm đồ vật.",9],bong:["Theo bóng","Chỉ thấy bóng đen, tự đoán đó là gì.",9],dao:["Chữ đảo","Tên bị viết ngược hoặc xáo chữ.",14],gio:["Chạy đua","75 giây, tìm được càng nhiều càng tốt.",7],khac:["Điểm khác nhau","So hai bức tranh, tìm 6 chỗ khác.",16]};
+const cst=i=>P.det.cs[i]??={r:{},i:{},m:{},w:0,s:0,d:0,b:0};
+const opened=i=>!i||(P.det.cs[i-1]?.s&&P.det.cs[i-1].d==3);
+const detSave=()=>{P.det.t=Date.now();save()};
+function oil(){const d=P.det,n=Date.now();if(d.en>=ENX){d.et=n;return d.en}const k=Math.floor((n-d.et)/REG);if(k>0){d.en=Math.min(ENX,d.en+k);d.et=d.en>=ENX?n:d.et+k*REG}return d.en}
+const thing=(id,w=30)=>`<svg viewBox="0 0 60 60" width="${w}" height="${w}" aria-hidden="true">${THINGS[id][2]}</svg>`;
+const starI=(on=1,w=22)=>`<svg viewBox="-11 -11 22 22" width="${w}" height="${w}" aria-hidden="true">${star5(0,0,1,on?"#ffd874":"#4a3b69")}</svg>`;
+// Âm thanh tạo bằng Web Audio, không dùng file nào
+let ac=null,wind=null,sndOn=read("toeic-snd")!==0;
+function snd(k,n=0){if(!sndOn)return;try{ac??=new AudioContext();ac.resume();const t=ac.currentTime,p=(f,d,l,v,ty="sine")=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(v,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+l);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+l+.05)};
+  if(k=="ok"){const f=392*2**([0,3,5,7,10,12][n]/12);p(f,0,.5,.11);p(f*2.01,.03,.4,.04)}else if(k=="no")p(110,0,.22,.09,"triangle");else if(k=="win")[0,3,7,12].forEach((x,i)=>p(294*2**(x/12),i*.14,.9,.08));else if(k=="bell"){p(147,0,2.6,.1);p(221,0,1.8,.05);p(352,0,1.1,.03)}}catch{}}
+function windOn(){if(!sndOn||wind)return;try{ac??=new AudioContext();ac.resume();const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let x=0;for(let i=0;i<n;i++){x=(x+(Math.random()*2-1)*.04)*.995;d[i]=x*Math.min(1,i/8000,(n-i)/8000)}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();s.buffer=b;s.loop=true;f.type="bandpass";f.frequency.value=420;f.Q.value=2.2;g.gain.value=.16;l.frequency.value=.09;lg.gain.value=190;l.connect(lg).connect(f.frequency);s.connect(f).connect(g).connect(ac.destination);s.start();l.start();wind=[s,l]}catch{}}
+function windOff(){wind?.forEach(x=>{try{x.stop()}catch{}});wind=null}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)windOff();else if(G?.k=="h"&&G.v=="run")windOn()});
+
+const drawO=(o,i)=>`<g class="ob" data-do="dhit" data-v="${i}" transform="translate(${o.x} ${o.y}) rotate(${o.r}) scale(${o.s}) translate(-30 -30)">${THINGS[o.id][2]}</g>`;
+const hitO=(o,i)=>{const w=Math.max(62,50/o.s);return`<rect data-do="dhit" data-v="${i}" x="${30-w/2}" y="${30-w/2}" width="${w}" height="${w}" fill="transparent" transform="translate(${o.x} ${o.y}) rotate(${o.r}) scale(${o.s}) translate(-30 -30)"/>`};
+const sceneSvg=(pl,os,hits,label)=>`<svg viewBox="0 0 900 560" data-do="dmiss" role="img" aria-label="${label}">${PLACES[pl].bg}<g>${hits.map(hitO).join("")}</g><g>${os.map((o,i)=>o?drawO(o,i):"").join("")}</g><g class="rings"></g></svg>`;
+const flipW=w=>{const a=[...w.replace(/ /g,"")];let b=[...a].reverse();if(Math.random()<.5)for(let k=0;k<9;k++){b=shuf(a);if(b.join("")!=a.join(""))break}return b.join("").toUpperCase()};
+function startSearch(pl,mode,extra=0){
+  if(oil()<1)return;P.det.en--;if(P.det.en==ENX-1)P.det.et=Date.now();detSave();
+  const os=PLACES[pl].o,all=shuf(os.map((_,i)=>i)),R=G.run={pl,mode,extra,os,score:0,combo:0,top:0,found:[],miss:0,late:[],hints:3,last:Date.now(),t0:Date.now()};
+  if(mode=="khac"){R.q=all.slice(0,6);R.A=[...os];R.B=[...os];const spare=shuf(Object.keys(THINGS).filter(k=>!os.some(o=>o.id==k)));R.q.forEach((i,n)=>{const o=os[i];if(n%3==0)R.B[i]=null;else if(n%3==1)R.A[i]=null;else R.B[i]={...o,id:spare.pop()}})}
+  else R.q=all.slice(0,mode=="gio"?18:12);
+  R.need=R.q.length;R.slot=mode=="khac"?[]:R.q.splice(0,6);R.lab=Object.fromEntries(os.map((o,i)=>[i,flipW(THINGS[o.id][0])]));if(mode=="gio")R.end=Date.now()+75e3;
+  hush();G.v="run";windOn();snd("bell");clearInterval(gt);gt=setInterval(tickS,200);render(true);main.querySelector(".night").scrollIntoView();
+}
+const winS=()=>KINDS[G.run.mode][2]*1000;
+function tickS(){
+  if(!G||G.v!="run")return;const R=G.run,n=Date.now();if(R.end&&n>=R.end)return endS();
+  if(R.combo&&n-R.last>winS()){R.combo=0;paintS()}
+  const e=$("#gclock");if(e)e.textContent=mmT(R.end?Math.ceil((R.end-n)/1000):Math.floor((n-R.t0)/1000));const f=$("#fuse");if(f)f.style.width=R.combo?Math.max(0,100-(n-R.last)/winS()*100)+"%":"0";
+}
+const mmT=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const slotS=i=>{const R=G.run,t=THINGS[R.os[i].id];return R.mode=="bong"?`<span class="sil">${thing(R.os[i].id,40)}</span><span class="vh">Đồ vật theo bóng</span>`:`<span lang="en">${R.mode=="dao"?R.lab[i]:t[0]}</span>`};
+function trayS(){const R=G.run;if(R.mode=="khac")return[0,1,2,3,4,5].map(k=>`<li class="${R.found[k]!=null?"ok":""}">${R.found[k]!=null?`<span lang="en">${THINGS[R.os[R.found[k]].id][0]}</span>`:"?"}</li>`).join("");return R.slot.map(i=>i==null?'<li class="off"></li>':`<li>${slotS(i)}</li>`).join("")}
+const lampsS=()=>[1,2,3,4,5].map(i=>`<span class="${G.run.combo>=i?"on":""}">${thing("lantern",24)}</span>`).join("");
+function paintS(){const R=G.run,s=$("#tray");if(!s)return;s.innerHTML=trayS();$("#lamps").innerHTML=lampsS();$("#mul").textContent="x"+Math.max(1,R.combo);$("#pts").textContent=R.score+" điểm";$("#left").textContent=`${R.found.length}/${R.need}`}
+const goneS=i=>main.querySelectorAll(`.scn [data-v="${i}"]`);
+function ringS(i,c){const o=G.run.os[i];main.querySelectorAll(".rings").forEach(r=>r.insertAdjacentHTML("beforeend",`<circle class="${c}" data-r="${i}" cx="${o.x}" cy="${o.y}" r="42"/>`))}
+function hitS(i,ev){
+  const R=G?.run;if(G?.v!="run"||R.done||Date.now()<(R.stun||0))return;const k=R.mode=="khac"?R.q.indexOf(i):R.slot.indexOf(i);if(k<0||R.found.includes(i))return R.found.includes(i)?0:missS();
+  R.combo=Math.min(5,Date.now()-R.last<=winS()||!R.found.length?R.combo+1:1);R.last=Date.now();R.top=Math.max(R.top,R.combo);R.score+=100*R.combo;R.found.push(i);R.late=[];snd("ok",R.combo);
+  main.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.remove());if(R.mode=="khac")ringS(i,"hitr");else{goneS(i).forEach(x=>x.classList.add("gone"));R.slot[k]=R.q.length?R.q.shift():null}
+  const t=THINGS[R.os[i].id];$("#gsay").innerHTML=`<b lang="en">${t[0]}</b>: ${t[1]}, +${100*R.combo}`;paintS();
+  if(R.found.length>=R.need){R.done=1;gw=setTimeout(endS,700)}
+}
+function missS(){const R=G?.run;if(G?.v!="run"||R.done||Date.now()<(R.stun||0))return;const n=Date.now();R.miss++;R.combo=0;R.score=Math.max(0,R.score-20);R.late=[...R.late,n].filter(x=>n-x<3000);snd("no");let m="Không phải chỗ này, trừ 20 điểm.";if(R.late.length>=4){R.stun=n+2000;R.late=[];m="Bấm bừa làm đèn lay lắt. Đợi hai giây nhé."}$("#gsay").textContent=m;paintS()}
+function endS(){
+  if(!G||G.v!="run")return;clearInterval(gt);clearTimeout(gw);windOff();const R=G.run,n=R.need,perf=n<5?100*n*(n+1)/2:1500+500*(n-5),f=R.found.length,all=f>=n;
+  R.star=R.mode=="gio"?(f>=14?3:f>=9?2:f>=4?1:0):all?(R.score>=perf*.72?3:R.score>=perf*.42?2:1):0;R.sec=Math.round((Date.now()-R.t0)/1000);
+  const d=P.det,c=cst(G.c);R.rec=R.score>(d.hi[R.pl]||0);d.hi[R.pl]=Math.max(d.hi[R.pl]||0,R.score);d.n[R.pl]=(d.n[R.pl]||0)+1;d.st+=R.star;d.x+=R.star*2;if(R.star&&R.pl==VUAN[G.c].at[1])c.b=1;if(R.extra&&R.star)c.d|=1;bump();detSave();if(R.star)snd("win");G.v="runend";render(true);
+}
+function hintS(){const R=G?.run;if(G?.v!="run"||!R.hints||R.done)return;const i=R.mode=="khac"?R.q.find(x=>!R.found.includes(x)):R.slot.find(x=>x!=null);if(i==null)return;R.hints--;main.querySelectorAll(".hintr").forEach(x=>x.remove());ringS(i,"hintr");
+  const s=main.querySelector(".scn"),v=s.querySelector("svg"),w=v.getBoundingClientRect().width;if(R.mode!="khac"||s.scrollWidth>s.clientWidth)s.scrollTo({left:R.os[i].x/900*w-s.clientWidth/2,behavior:"smooth"});$("#hintn").textContent=R.hints;$("#gsay").textContent=`${nm()} soi đèn vào một chỗ cho bạn.`}
+const costB=(t,at,v,on)=>`<button class="btn" data-do="${at}" data-v="${v}" ${on?"":"disabled"}>${t} ${starI(1,18)}1</button>`;
+const factF=(f,w=46)=>["whorl","loop","arch"].includes(f)?printOf(f,w):f;
+function hudD(back){oil();const d=P.det,m=d.en<ENX?Math.max(1,Math.ceil((REG-(Date.now()-d.et))/6e4)):0;
+  return`<div class="hud"><button class="btn" data-do="${back}">${back=="quit"?"Thoát":"Quay lại"}</button><span class="pill" title="Dầu đèn">${thing("lantern",24)}<b>${d.en}/${ENX}</b>${m?`<span class="small soft">+1 sau ${m} phút</span>`:""}</span><span class="pill">${starI()}<b>${d.st}</b><span class="vh">sao</span></span><span class="pill">${thing("coin",24)}<b>${coins()}</b><span class="small">xu</span></span><button class="btn" data-do="dsnd" aria-pressed="${sndOn}">${sndOn?"Tắt tiếng":"Bật tiếng"}</button></div>`}
+const foodD=()=>{const d=P.det,full=d.en>=ENX;return`<div class="food"><span>${thing("teacup",36)}</span><div><b>Trà nóng</b> <span class="soft small">thêm 1 phần dầu, đang có ${d.tea}</span><div class="row"><button class="btn" data-do="deat" data-v="tea" ${d.tea&&!full?"":"disabled"}>Uống</button><button class="btn" data-do="dbuy" data-v="tea" ${coins()>=8?"":"disabled"}>Mua, 8 xu</button></div></div></div><div class="food"><span>${thing("apple",36)}</span><div><b>Bánh táo</b> <span class="soft small">thêm 3 phần dầu, đang có ${d.cake}</span><div class="row"><button class="btn" data-do="deat" data-v="cake" ${d.cake&&!full?"":"disabled"}>Ăn</button><button class="btn" data-do="dbuy" data-v="cake" ${coins()>=20?"":"disabled"}>Mua, 20 xu</button></div></div></div>`};
+const talkD=(t,vi)=>`<div class="row"><button class="btn" data-do="dhear">${icon} Nghe</button><button class="btn" data-do="dvi" aria-expanded="${!!G.tr}">${G.tr?"Ẩn bản dịch":"Xem bản dịch"}</button></div>`;
+function askD(q){const[t,o,e]=q;if(!G.opt||G.opt.q!=q)G.opt={q,o:shuf(o),bad:[],ok:false};const O=G.opt;
+  return`<div class="stackv" style="gap:10px"><h3 lang="en">${t}</h3>${O.o.map((x,i)=>`<button class="chip ${O.ok&&x==o[0]?"done":O.bad.includes(x)?"bad":""}" id="dq${i}" lang="en" data-do="dans" data-v="${i}" ${O.ok||O.bad.includes(x)?"disabled":""}>${x}</button>`).join("")}<p role="status">${O.ok?`<b>Đúng rồi.</b> ${e}`:O.bad.length?"Chưa đúng. Đọc lại đoạn trên rồi thử đáp án khác nhé.":""}</p></div>`}
+const lampP=(m,w)=>petSvg(stage(),{...P.pet.wear,hand:"den"},m,w,"Thỏ Trắng "+nm()+" cầm đèn");
+function dim(){
+  const d=P.det,C=G.c,V=VUAN[C],c=cst(C),wrap=(x,o="")=>`<div class="sess night ${o}">${x}</div>`;
+  if(G.v=="map")return wrap(`${hudD("quit")}<div class="row"><div style="flex:1 1 300px"><h1>Đêm Sương Dimlow</h1><p class="soft">Thị trấn Dimlow chìm trong sương và có những chuyện không ai dám kể. Bạn là thám tử, ${nm()} cầm đèn đi cùng.</p></div>${lampP("hi",130)}</div>
+    <div class="files">${VUAN.map((v,i)=>{const o=opened(i),q=P.det.cs[i];return`<button class="file" data-do="dcase" data-v="${i}" ${o?"":"disabled"}><svg viewBox="0 0 900 560" aria-hidden="true">${PLACES[v.at[0]].bg}${PLACES[v.at[0]].o.map(drawO).join("").replace(/data-do="dhit"/g,"")}</svg><span><span class="soft small">Vụ án ${i+1}</span><b>${o?v.n:"Chưa mở"}</b><span class="small">${q?.s?q.d==3?"Đã khép lại":"Đã bắt hung thủ, còn điều tra bổ sung":o?q?"Đang điều tra":"Vụ mới":"Hoàn thành vụ trước và phần điều tra bổ sung"}</span></span></button>`}).join("")}</div>
+    <h2>Đồ ăn nạp dầu đèn</h2><div class="foods">${foodD()}</div><p class="soft small">Mỗi lượt vào hiện trường tốn 1 phần dầu, 10 phút tự hồi 1 phần. Xu chung với điểm học của ${nm()}: học bài càng nhiều càng có nhiều xu để mua đồ ăn và <a href="#nha-tho">quần áo cho ${nm()}</a>.</p>`);
+  if(G.v=="run"){const R=G.run,k=R.mode=="khac";return wrap(`<div class="hud"><button class="btn" data-do="dback">Bỏ cuộc</button><span class="lamps"><span id="lamps">${lampsS()}</span><b id="mul">x${Math.max(1,R.combo)}</b></span><b id="pts">${R.score} điểm</b><span class="time" id="gclock"></span></div><div class="fuse"><i id="fuse"></i></div>
+    <div class="scn ${k?"two":""}">${k?sceneSvg(R.pl,R.A,R.os,PLACES[R.pl].n+", tranh thứ nhất")+sceneSvg(R.pl,R.B,R.os,PLACES[R.pl].n+", tranh thứ hai"):sceneSvg(R.pl,R.os,R.os,PLACES[R.pl].n)}</div>
+    <ul class="tray" id="tray" aria-label="Cần tìm">${trayS()}</ul><div class="row" style="flex-wrap:nowrap"><p id="gsay" role="status" style="flex:1">${k?"Chạm vào chỗ khác nhau ở một trong hai tranh.":KINDS[R.mode][1]}</p><b id="left">${R.found.length}/${R.need}</b><button class="hintb" data-do="dhint2">${petFace(stage(),P.pet.wear,46)}<span>Gợi ý <b id="hintn">${R.hints}</b></span></button></div>`,"wide runv")}
+  if(G.v=="runend"){const R=G.run;return wrap(`${hudD("dback")}<div class="row">${lampP(R.star?"yay":"oops",120)}<div style="flex:1 1 240px"><h1>${R.star?`Tìm được ${R.star} sao`:"Đèn tắt mất rồi"}</h1><p>${[1,2,3].map(i=>starI(i<=R.star,30)).join("")}</p><p>${R.score} điểm${R.rec&&R.score?", kỷ lục mới ở đây":""}. Tìm thấy ${R.found.length}/${R.need} trong ${mmT(R.sec)}, chuỗi dài nhất x${Math.max(1,R.top)}.</p><p class="soft small">${R.star==3?"Quá nhanh!":R.star?"Tìm liền tay và ít bấm nhầm thì được nhiều sao hơn.":"Cần tìm ít nhất 4 món mới có sao."}</p></div></div>
+    <div class="row"><button class="btn go" data-do="dback">Về hồ sơ vụ án</button>${R.extra&&R.star?"":`<button class="btn" data-do="dagain" ${d.en?"":"disabled"}>Tìm lại, 1 phần dầu</button>`}</div><h2>Đồ vật vừa tìm</h2><div class="found">${R.found.map(i=>{const t=THINGS[R.os[i].id];return`<button data-do="csay" data-v="${t[0]}" aria-label="Nghe từ ${t[0]}">${thing(R.os[i].id,44)}<b lang="en">${t[0]}</b><span class="small">${t[1]}</span></button>`}).join("")}</div>`)}
+  if(G.v=="rep"){const q=V.clues[G.n],ok=c.r[G.n]==2;return wrap(`${hudD("dback")}<div class="row">${thing(q.ic,64)}<h1 style="flex:1">${q.n}</h1></div><div class="paper"><p lang="en">${q.en}</p>${G.tr?`<p class="soft">${q.vi}</p>`:""}</div>${talkD()}${ok&&!G.opt?.ok?"":askD(q.q)}${ok?`<div class="why"><b>Manh mối: ${q.k.toLowerCase()}</b><div>${factF(q.f,84)}</div></div><button class="btn go" data-do="dback">Về hồ sơ vụ án</button>`:""}`)}
+  if(G.v=="int"){const s=V.sus[G.n],ok=c.i[G.n]==2;return wrap(`${hudD("dback")}<div class="row">${faceOf(s.face,110)}<div style="flex:1"><h1>${s.n}</h1><p class="soft">${s.job}</p></div></div><div class="chat">${s.say.map(([w,t,vi])=>`<div class="${w=="Detective"?"me":""}"><p lang="en">${t}</p>${G.tr?`<p class="soft small">${vi}</p>`:""}</div>`).join("")}</div>${talkD()}${ok&&!G.opt?.ok?"":askD(s.q)}${ok?`<div class="why"><b>Hồ sơ của ${s.n}</b>${V.clues.map((k,j)=>`<div class="fact"><span class="soft small">${k.k}</span><span>${factF(s.p[j])}</span></div>`).join("")}</div><button class="btn go" data-do="dback">Về hồ sơ vụ án</button>`:""}`)}
+  if(G.v=="wrong"){const s=V.sus[G.n],q=V.clues[s.bad];return wrap(`${hudD("dback")}<div class="row">${faceOf(s.face,120)}<div style="flex:1 1 220px"><h1>${s.n} vô tội</h1><p>Manh mối "${q.k.toLowerCase()}" không khớp.</p></div></div><div class="why row" style="gap:28px"><div><span class="soft small">Hung thủ</span><div>${factF(q.f,70)}</div></div><div><span class="soft small">${s.n}</span><div>${factF(s.p[s.bad],70)}</div></div></div><p>Bạn mất 1 sao. Hung thủ phải khớp cả bốn manh mối.</p><button class="btn go" data-do="dback">Xem lại hồ sơ</button>`)}
+  if(G.v=="doc"){const q=V.doc,ok=c.d&2;return wrap(`${hudD("dback")}<h1>${q.n}</h1><div class="paper"><p lang="en" style="white-space:pre-line">${q.en}</p>${G.tr?`<p class="soft">${q.vi}</p>`:""}</div>${talkD()}${ok&&!G.opt?.ok?"":askD(q.q)}${ok?`<button class="btn go" data-do="dback">Về hồ sơ vụ án</button>`:""}`)}
+  const rd=V.clues.filter((_,i)=>c.r[i]==2).length,it=V.sus.filter((_,i)=>c.i[i]==2).length,ready=rd==4&&it==5,K=V.sus.find(s=>s.bad<0),pay=d.st>0;
+  const places=V.at.map((p,i)=>{const o=!i||rd>=2;return`<div class="place"><svg viewBox="0 0 900 560" aria-hidden="true" class="${o?"":"dimg"}">${PLACES[p].bg}</svg><div><b>${o?PLACES[p].n:"Nơi thứ hai"}</b><p class="small soft">${o?d.hi[p]?`Kỷ lục ${d.hi[p]} điểm`:"Chưa khám xét":"Đọc 2 báo cáo pháp y để biết phải đến đâu"}</p></div>${o?`<button class="btn go" data-do="dgo" data-v="${i}" ${d.en?"":"disabled"}>Vào tìm, 1 phần dầu</button>`:""}</div>`}).join("");
+  const next=C+1<VUAN.length;
+  return wrap(`${hudD("dmap")}<div><span class="soft small">Vụ án ${C+1}</span><h1>${V.n}</h1></div>${c.s?`<div class="why stackv"><div class="row">${faceOf(K.face,110)}<div style="flex:1 1 240px"><h2>Hung thủ là ${K.n}</h2><p lang="en">"${V.end[0]}"</p>${G.tr?`<p class="soft small">${V.end[1]}</p>`:""}</div></div>${talkD()}</div>
+    <h2>Điều tra bổ sung</h2><div class="stackv" style="gap:10px"><div class="task"><div><b>${c.d&1?"Đã xong: ":""}Hiện trường bị xáo trộn</b><p class="small soft">Tìm 6 điểm khác nhau ở ${PLACES[V.at[1]].n.toLowerCase()}.</p></div>${c.d&1?"":`<button class="btn go" data-do="dextra" ${d.en?"":"disabled"}>Tìm, 1 phần dầu</button>`}</div><div class="task"><div><b>${c.d&2?"Đã xong: ":""}${V.doc.n}</b><p class="small soft">Đọc giấy tờ còn sót lại.</p></div>${c.d&2?`<button class="btn" data-do="ddoc">Đọc lại</button>`:costB("Đọc","ddoc","",pay)}</div></div>
+    ${c.d==3?next?`<button class="btn go" data-do="dcase" data-v="${C+1}">Sang vụ án ${C+2}</button>`:`<p><b>Bạn đã phá hết các vụ án ở Dimlow.</b> Bạn vẫn vào hiện trường tìm đồ được để kiếm xu và nhớ từ.</p>`:""}`:`<p>${V.intro}</p>`}
+    ${pay||c.s?"":`<p class="why">Bạn chưa có sao. Vào hiện trường tìm đồ vật để kiếm sao, rồi dùng sao đọc báo cáo và hỏi cung.</p>`}
+    <h2>Hiện trường</h2><label for="dmode" style="max-width:420px">Kiểu tìm<select id="dmode">${Object.entries(KINDS).map(([k,x])=>`<option value="${k}" ${k==modeD()?"selected":""}>${x[0]}: ${x[1]}</option>`).join("")}</select></label><div class="places">${places}</div>
+    <h2>Pháp y, ${rd}/4 manh mối</h2><div class="clues">${V.clues.map((q,i)=>{const o=i<2||c.b,x=c.r[i]||0;return`<div class="clue">${thing(q.ic,40)}<div style="flex:1"><b>${q.n}</b><div class="small ${x==2?"":"soft"}">${x==2?`${q.k}: ${factF(q.f)}`:o?"Chưa có kết quả":`Cần khám xét ${PLACES[V.at[1]].n.toLowerCase()}`}</div></div>${x?`<button class="btn" data-do="drep" data-v="${i}">${x==2?"Xem lại":"Đọc tiếp"}</button>`:o?costB("Xét nghiệm","drep",i,pay):""}</div>`}).join("")}</div>
+    <h2>Nghi phạm, đã hỏi ${it}/5</h2>${rd&&it&&!c.s?`<p class="soft small">Chạm vào từng đặc điểm để đánh dấu khớp hoặc không khớp với manh mối.</p>`:""}<div class="suss">${V.sus.map((s,i)=>{const o=i<3||c.b,x=c.i[i]||0,out=V.clues.some((_,j)=>c.m[i+"-"+j]==2);return`<div class="sus ${out&&!c.s?"out":""}"><div class="row" style="flex-wrap:nowrap">${faceOf(s.face,72)}<div><b>${s.n}</b><div class="small soft">${s.job}</div></div></div>${x==2?`<div class="marks">${V.clues.map((q,j)=>{const m=c.m[i+"-"+j]||0,kn=c.r[j]==2;return`<button id="mk${i}-${j}" data-do="dmark" data-v="${i}-${j}" class="m${m}" ${kn&&!c.s?"":"disabled"} aria-label="${q.k}: ${m==1?"khớp":m==2?"không khớp":"chưa đánh dấu"}"><span class="small">${q.k}</span><span>${factF(s.p[j],34)}</span>${m?`<b class="small">${m==1?"Khớp":"Không khớp"}</b>`:""}</button>`}).join("")}</div>`:""}
+      <div class="row">${x?`<button class="btn" data-do="dint" data-v="${i}">${x==2?"Xem lời khai":"Hỏi tiếp"}</button>`:o?costB("Hỏi cung","dint",i,pay):`<span class="small soft">Chưa tìm thấy người này</span>`}${ready&&!c.s?costB("Bắt giữ","dcuff",i,pay):""}</div></div>`}).join("")}</div>${ready&&!c.s?"":c.s?"":`<p class="soft small">Đủ 4 manh mối và 5 lời khai thì mới được bắt người.</p>`}`,"wide");
+}
+const modeD=()=>G.md||(P.det.cs[G.c]?.s?"std":["std","bong","dao","gio","khac"][Object.values(P.det.n).reduce((a,x)=>a+x,0)%5]);
+const openD=(v,n)=>{hush();G.v=v;G.n=n;G.tr=false;G.opt=null;render(true)};
+function payD(o,k){if(o[k])return true;if(P.det.st<1)return false;P.det.st--;o[k]=1;detSave();return true}
+const DACT={
+  dmap:()=>openD("map",0), dcase:v=>{if(!opened(+v))return;G.c=+v;cst(+v);G.md="";detSave();openD("case",0)}, dback:()=>{clearInterval(gt);clearTimeout(gw);windOff();G.md="";openD("case",0)},
+  dgo:v=>startSearch(VUAN[G.c].at[+v],modeD()), dextra:()=>startSearch(VUAN[G.c].at[1],"khac",1), dagain:()=>startSearch(G.run.pl,G.run.mode,G.run.extra),
+  dhit:v=>hitS(+v), dmiss:()=>missS(), dhint2:()=>hintS(),
+  dsnd:()=>{sndOn=!sndOn;write("toeic-snd",sndOn?1:0);if(!sndOn)windOff();else snd("ok",1);render()},
+  deat:v=>{const d=P.det;if(!d[v]||oil()>=ENX)return;d[v]--;d.en=Math.min(ENX,d.en+(v=="tea"?1:3));detSave();render()},
+  dbuy:v=>{const p=v=="tea"?8:20;if(coins()<p)return;P.det.sp+=p;P.det[v]++;detSave();render()},
+  drep:v=>{if(payD(cst(G.c).r,+v))openD("rep",+v)}, dint:v=>{if(payD(cst(G.c).i,+v))openD("int",+v)},
+  ddoc:()=>{const c=cst(G.c);if(!(c.d&2)&&!G.pd){if(P.det.st<1)return;P.det.st--;G.pd=1;detSave()}openD("doc",0)},
+  dvi:()=>{G.tr=!G.tr;render()},
+  dhear:()=>{if(playing)return hush();const V=VUAN[G.c],K=V.sus.find(s=>s.bad<0);speak(G.v=="int"?V.sus[G.n].say.map(x=>({text:x[1],voice:x[0]=="Detective"?(V.sus[G.n].v=="glassy"?"airy":"glassy"):V.sus[G.n].v})):[{text:G.v=="rep"?V.clues[G.n].en:G.v=="doc"?V.doc.en.replace(/\n+/g," "):V.end[0],voice:G.v=="case"?K.v:"glassy"}],"dim")},
+  dans:v=>{const O=G.opt,x=O.o[+v],c=cst(G.c);if(O.ok)return;if(x!=O.q[1][0]){O.bad.push(x);snd("no");return render()}O.ok=true;snd("ok",3);if(!O.bad.length)P.det.x+=3;if(G.v=="rep")c.r[G.n]=2;if(G.v=="int")c.i[G.n]=2;if(G.v=="doc"){c.d|=2;G.pd=0}bump();detSave();render()},
+  dmark:v=>{const m=cst(G.c).m;m[v]=((m[v]||0)+1)%3;detSave();render()},
+  dcuff:v=>{const c=cst(G.c),s=VUAN[G.c].sus[+v];if(c.s||P.det.st<1)return;P.det.st--;if(s.bad>=0){c.w++;detSave();snd("no");return openD("wrong",+v)}c.s=1;P.det.x+=10;P.det.tea++;P.det.cake++;detSave();snd("bell");toast("yay",`Bắt đúng người rồi! Bạn được 10 xu, một tách trà và một chiếc bánh.`);openD("case",0)}
+};
 /* Đấu chủ đề: một chữ cái và một chủ đề, hai bên thay nhau đưa từ; ai bí thì mất một tim */
 const TOPICS=Object.fromEntries(Object.entries(FIELDS).map(([k,[n,t]])=>[k,{n,w:t.split(";").map(x=>x.split("="))}]));
 const DUELS=Object.entries(TOPICS).flatMap(([k,t])=>[..."abcdefghijklmnopqrstuvwxyz"].filter(c=>t.w.filter(x=>x[0][0]==c).length>=6).map(c=>k+c));
@@ -985,7 +1103,7 @@ const ACT={
   dhint:()=>{if(G.wait||!G.hints)return;const a=leftD(),w=a[Math.floor(Math.random()*a.length)];G.hints--;const b=$("#dh");b.textContent=`Gợi ý (còn ${G.hints})`;b.disabled=!G.hints;msgD(`Gợi ý: "${w[1]}", ${w[0].replace(/[ -]/g,"").length} chữ cái, bắt đầu bằng <b lang="en">${w[0].slice(0,2)}</b>`);$("#cin").focus()},
   cgive:()=>{if(G.wait)return;G.left=shuf(freeW(need())).slice(0,5);overG()},
   cask:async(v,b)=>{b.disabled=true;b.textContent="Đang hỏi...";try{const{text}=await samp(`Give the common Vietnamese meaning(s) of the English word "${v}" in at most 12 Vietnamese words. Reply with only the meaning.`,{modelTier:"quick"});DICT.set(v,{vi:esc(text.trim().slice(0,120))});if(G?.used.has(v))showW(v)}catch{b.textContent="Chưa hỏi được, thử lại sau"}},
-  game:startGame, turn:v=>turn(+v), tgo:v=>{if(G?.k!="t")return;dealT(+v);render(true)}, gclear:()=>{if(!G.state){G.path=G.path.slice(0,G.hint);paintL()}},
+  ...DACT, game:startGame, turn:v=>turn(+v), tgo:v=>{if(G?.k!="t")return;dealT(+v);render(true)}, gclear:()=>{if(!G.state){G.path=G.path.slice(0,G.hint);paintL()}},
   ghint:()=>{if(G.state)return;const w=G.all[G.i].w;G.path=G.path.slice(0,G.hint);G.path.push(G.let.findIndex((c,j)=>c==w[G.hint]&&!G.path.includes(j)));G.hint++;paintL();checkL()},
   gskip:()=>{if(G.state)return;learn(G.all[G.i],false);nextL()},
   gfill:v=>{if(G.got)return;const w=G.all[G.i%G.all.length],ok=v==w.id;G.got=v;if(ok)G.ok++;learn(w,ok);render();gw=setTimeout(()=>{G.i++;askF();render()},ok?550:1700)},
@@ -1030,6 +1148,7 @@ main.addEventListener("change",e=>{const t=e.target;
   if(t.id.startsWith("kg-")){KF.g[t.dataset.k]=t.value;write("toeic-kho",KF);render()}
   if(t.id=="petname"){P.pet.name=t.value.trim().slice(0,14)||"Bông";petSave();render()}
   if(t.id=="topic"){topic=+t.value;find="";shown=40;render()}
+  if(t.id=="dmode"){G.md=t.value;return}
   if(t.id=="flv"){dealT(+t.value);return render(true)}
   if(t.id=="dlv"||t.id=="dtp"){duo[t.id=="dlv"?"lv":"tp"]=t.value;write("toeic-duel",duo);return startGame("d")}
   if(t.id=="lv"){lv=t.value;write("toeic-chain",lv);startGame("c")}

@@ -16,6 +16,8 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `data.js` | Từ vựng, câu hỏi Nghe Đọc |
 | `words.js` | Từ vựng mở rộng |
 | `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
+| `canh.js` | Đồ vật, hiện trường, chân dung tự vẽ của trò phá án Đêm Sương Dimlow |
+| `vuan.js` | Ba vụ án: báo cáo, lời khai, câu hỏi và lời giải |
 | `chude.js` | Từ và nghĩa theo 14 chủ đề cho trò Đấu chủ đề |
 | `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình |
