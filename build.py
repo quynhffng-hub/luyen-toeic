@@ -1,6 +1,6 @@
 # Gộp thành một file chạy độc lập trên Chrome
 h=open('index.html').read()
-for f in('data.js','words.js','basic.js','lexicon.js','chude.js','skills.js','part12.js','part34.js','part567.js','de.js','de2.js','de3.js','denv.js','khode.js','kho.js','nen.js','pet.js','canh.js','vuan.js','app.js'):
+for f in('data.js','words.js','basic.js','lexicon.js','chude.js','skills.js','part12.js','part34.js','part567.js','tranh.js','de.js','de2.js','de3.js','denv.js','khode.js','kho.js','nen.js','pet.js','canh.js','vuan.js','app.js'):
     c=open(f).read(); assert '</script' not in c
     t=f'<script src="{f}"></script>'; assert t in h
     h=h.replace(t,'<script>\n'+c+'\n</script>')

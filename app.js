@@ -317,7 +317,7 @@ function work(){
   ${W.ex?`<p class="small soft">${SWEX[W.ex].name}${W.rev?": đã nộp, đang chấm. Xem bài mẫu, chấm từng phần rồi sang phần tiếp theo.":""}</p>`:""}
   <div><h2>${x.name}${W.test?"":`: ${t.title.replace("Tranh: ","")}`}</h2><p class="soft">${go?x.no:x.tip}</p></div>
   ${W.test?"":`<details ${f?"":"open"}><summary>Khung câu gợi ý</summary><ul class="frame" lang="en">${x.frame.map(l=>`<li>${l}</li>`).join("")}</ul></details>`}
-  ${t.scene?scene(t.scene):""}${t.words?`<p>Hai từ phải dùng: <b lang="en">${t.words}</b></p>`:""}
+  ${t.scene?picBox(t.scene):""}${t.words?`<p>Hai từ phải dùng: <b lang="en">${t.words}</b></p>`:""}
   ${t.text?`<div class="pass" id="rt" lang="en" style="font-size:19px;line-height:1.75">${f?.miss?marked(t,f.miss):t.text}</div>${go?"":`<div class="row"><button class="btn" data-do="hear" data-v="t">Nghe đọc mẫu</button></div>`}`:""}
   ${t.info?`<div class="pass" lang="en">${esc(t.info)}</div>`:""}${t.intro?`<p lang="en">${t.intro}</p>`:""}
   ${x.prep>5?`<div><button class="btn" data-do="prep">Chuẩn bị ${x.prep} giây</button></div>`:""}
@@ -871,7 +871,8 @@ addEventListener("keydown",e=>{
 });
 
 /* ---------- Làm bài ---------- */
-const script=u=>u.part==1?scene(u.scene):u.part==2?`<div class="pass" lang="en">${u.ask}</div>`:`<div class="pass" lang="en">${u.script.map(s=>`<b>${s[0]}:</b> ${s[1]}`).join("\n\n")}</div>`;
+const picBox=k=>`<div class="pic"><button data-do="zoom" data-v="${k}" aria-label="Phóng to tranh">${scene(k)}<span>Phóng to</span></button></div>`;
+const script=u=>u.part==1?picBox(u.scene):u.part==2?`<div class="pass" lang="en">${u.ask}</div>`:`<div class="pass" lang="en">${u.script.map(s=>`<b>${s[0]}:</b> ${s[1]}`).join("\n\n")}</div>`;
 function qHtml(q,u,n,review){
   const p=S.picks[q.id],shown=review||(S.mode=="practice"&&p!=null),hide=u.part<=2&&!shown&&!S.show[u.id];
   return`<div class="q"><p><span class="soft">${n}.</span> ${q.q.replace(/-{5,}/,'<span aria-label="chỗ trống">_______</span>')}</p><div>${q.o.map((o,i)=>`<button class="opt ${p===i?"pick":""} ${shown&&i==q.a?"right":""}" id="o-${q.id}-${i}" data-do="pick" data-q="${q.id}" data-v="${i}" aria-pressed="${p===i}" ${shown?"disabled":""}><b>${L[i]}</b><span lang="en">${hide?"":o}</span>${shown&&i==q.a?"<em>Đáp án đúng</em>":shown&&p===i?"<em>Bạn chọn</em>":""}</button>`).join("")}</div>
@@ -1053,7 +1054,7 @@ const TPART={L:[1,2,3,4],R:[5,6,7],S:[],W:[]},exDone=e=>P.tests.some(t=>t.e==e);
 const ASK2=[["Đề nghị, nhờ, mời",/^let's|^shall we|^how about/i],["Câu trần thuật",/\.$/],["Câu hỏi đuôi",/, (is|are|was|were|do|does|did|has|have|can|will|would|should)(n't)? \w+\?$/i],["Câu lựa chọn (or)",/ or /],["Đề nghị, nhờ, mời",/^(could|can) (you|i|we)|^would you (mind|like)|^why don't (we|you)|^let's|^should we/i],["Who, Whose",/^who/i],["When, What time",/^(when|what time)/i],["Where",/^where/i],["Why",/^why/i],["How",/^how/i],["What, Which",/^(what|which)/i],["Yes/No",/./]];
 const ASK34=[["Hàm ý câu nói",/\bmean\b|imply|\bsay, "|"[^"]+"\?$/],["Việc sắp làm",/\bwill\b.*\b(do|visit|send|happen|hear)\b|do next|plan to do|want to tell/i],["Đề nghị, yêu cầu",/\b(asked|told|offer|suggest|recommend|encouraged|remind|ask for|ask about)\b|\b(tell|ask) .* to do|advice|should .* (do|contact|press)|must .* (do|show)/i],["Ý chính, mục đích",/main|purpose|discussing|talking about|\babout\?|^why is .*(call|phon)|kind of event|preparing/i],["Người nói, nơi chốn",/^who\b|^where do|most likely (work|are|is)/i],["Vấn đề, lý do",/problem|^why|dislike|disadvantage|caused|unable/i],["Chi tiết",/./]];
 const kindOf=(q,u)=>{const f=(a,t)=>a.find(x=>x[1].test(t))[0];
-  if(u.part==1){const o=q.o[q.a];return/^(Some people|They|The men|The travelers|Each)/.test(o)?"Nhiều người":/^(A|The) (man|woman|waiter|worker|person)\b/.test(o)?"Một người":"Đồ vật, cảnh vật"}
+  if(u.part==1){const o=q.o[q.a];return/^(Some (people|travelers|students)|They|The (men|travelers|workers)|Two men|Each)/.test(o)?"Nhiều người":/^(A|The) (man|woman|waiter|worker|person|teacher|doctor|mechanic|customer)\b/.test(o)?"Một người":"Đồ vật, cảnh vật"}
   return u.part==2?f(ASK2,u.ask):u.part<5?(/is (suggested|indicated|mentioned|said)/.test(q.q)?"Chi tiết":f(ASK34,q.q)):q.tag.replace(/^Đọc: (.)/,(_,c)=>c.toUpperCase())};
 const tkinds=Object.fromEntries(UNITS.map(u=>[u.id,new Set(u.qs.map(q=>kindOf(q,u)))]));
 const tpool=(p,g="")=>UNITS.filter(u=>u.part==p&&(!u.ex||exDone(u.ex))&&(!g||tkinds[u.id].has(g)));
@@ -1095,6 +1096,7 @@ function kho(){
 }
 const KACT={
   tpart:v=>tgoP(+v),kjump:v=>{const e=document.getElementById(v);e?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},
+  zoom:k=>{const d=document.createElement("dialog");d.className="zoom";d.innerHTML=`<div>${scene(k)}</div><p class="soft">Vuốt ngang để xem hết tranh</p><button class="btn go">Đóng</button>`;d.lastChild.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();const v=d.firstChild;v.scrollLeft=(v.scrollWidth-v.clientWidth)/2},
   ttype:ty=>{const a=ttasks(ty).sort((x,y)=>(P.sw[x.id]?.s??-1)-(P.sw[y.id]?.s??-1)||(P.sw[x.id]?.t||0)-(P.sw[y.id]?.t||0));openRun([a[0].id],false)},
   ksk:v=>{KF.sk=v;write("toeic-kho",KF);render();main.querySelector(`[data-do=ksk][data-v=${v}]`)?.focus({preventScroll:true})},
   kgo:v=>kgo(v), kplan:v=>kgo(v,"","new"), kgr:v=>kstart("fx",shuf(kpool("fx",v))), kone:v=>{const[k,i]=v.split(":");kstart(k,[BANK[k].x.find(x=>x.id==i)])},

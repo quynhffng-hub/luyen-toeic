@@ -24,6 +24,7 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `part12.js` | Thêm tranh Part 1 và câu Part 2 cho Luyện đề |
 | `part34.js` | Thêm hội thoại Part 3 và bài nói Part 4 |
 | `part567.js` | Thêm Part 5, 6, 7 và đề Nói, Viết |
+| `tranh.js` | 20 tranh mới và câu hỏi tranh chỉ có trong Kho bài |
 | `de.js` | Ba đề thi thử 50 câu, câu hỏi riêng không có trong phần luyện tập |
 | `de2.js` | Đề thi thử số 4, 5, 6, cùng cấu trúc với `de.js` |
 | `de3.js` | Đề thi thử số 7, 8, 9, cùng cấu trúc với `de.js` |

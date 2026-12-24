@@ -5,14 +5,43 @@ const SKIN="#e3a987", SK2="#a86b4a";
 const ln=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const bx=(x,y,w,h,f,r=0,o="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
 const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const OL="#4a3440"; // màu nét viền
+const st=(w=2.5)=>`stroke="${OL}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const limb=(d,c,w)=>ln(d,OL,w+5)+ln(d,c,w);
 // Người: (x,y) là hông; arms/legs là các điểm gập tính từ vai/hông
-function man({x,y,s=1,top="#f28bb1",leg="#2f3a56",skin=SKIN,hair="#2c2024",long=0,arms=[],legs=[[0,55,0,108],[14,55,16,108]],cap="",brim=1,lean=0,face=1}){
-  const L=l=>ln(`M0 0L${l[0]} ${l[1]}L${l[2]} ${l[3]}l${10*face} 2`,leg,19), A=a=>ln(`M${lean} -78L${a[0]+lean} ${a[1]-78}L${a[2]+lean} ${a[3]-78}`,top,15)+ci(a[2]+lean,a[3]-78,8.5,skin);
-  return `<g transform="translate(${x} ${y}) scale(${s})">${long?`<path d="M${lean-22} -128q-10 45 2 58h40q12-13 2-58z" fill="${hair}"/>`:""}${arms[1]?A(arms[1]):""}${legs.map(L).join("")}${ln(`M0 -4L${lean} -72`,top,38)}${ln(`M${lean} -92v-10`,skin,14)}${ci(lean,-122,22,skin)}<path d="M${lean-23} -120a23 23 0 0 1 46 0q-10-13-23-13t-23 13z" fill="${cap||hair}"/>${cap&&brim?ln(`M${lean+12*face} -124h${22*face}`,cap,6):""}${arms[0]?A(arms[0]):""}</g>`;
+// face: 1 nhìn phải, -1 nhìn trái. apron, vest, coat, skirt: màu. glasses, beard, down (nhìn xuống): 1 để bật
+function man({x,y,s=1,top="#f28bb1",leg="#2f3a56",skin=SKIN,hair="#2c2024",long=0,arms=[],legs=[[0,55,0,108],[14,55,16,108]],cap="",brim=1,lean=0,face=1,shoe="#5b3a2e",apron="",vest="",coat="",skirt="",glasses=0,beard=0,down=0,bun=0,helmet=0}){
+  const l=lean,f=face,ey=-121+down*3,
+  L=(a,k)=>limb(`M${k?7*f:-7*f} 0L${a[0]} ${a[1]}L${a[2]} ${a[3]}`,skirt?skin:leg,skirt?13:18)+`<path d="M${a[2]-9*f} ${a[3]-4}h${17*f}q${11*f} 4 ${10*f} 14h${-27*f}z" fill="${shoe}" ${st()}/>`,
+  A=(a,k)=>{const sx=l+(k?9:-9)*f*(arms.length>1?1:0),hx=a[2]+l,hy=a[3]-78;return limb(`M${sx} -76L${a[0]+l} ${a[1]-78}L${hx} ${hy}`,coat||top,14)+`<circle cx="${hx}" cy="${hy}" r="9" fill="${skin}" ${st()}/>`+ln(`M${hx+2*f} ${hy-8}l${5*f} -4`,OL,6)+ln(`M${hx+2*f} ${hy-7}l${4*f} -4`,skin,4)};
+  const h=cap?"":hair;
+  return `<g transform="translate(${x} ${y}) scale(${s})">`
+  +(long&&!bun?`<path d="M${l-25} -128q-9 44 0 62q25 9 50 0q9-18 0-62z" fill="${hair}" ${st()}/>`:"")+(bun?`<circle cx="${l-12*f}" cy="-147" r="11" fill="${hair}" ${st()}/>`:"")
+  +(arms[1]?A(arms[1],1):"")+[...legs].reverse().map((a,i)=>L(a,i<legs.length-1)).join("")
+  +(skirt?`<path d="M-18 -8h36l12 62q-30 9-60 0z" fill="${skirt}" ${st()}/>`:"")
+  +(coat?`<path d="M-21 -10h42l6 72h-54z" fill="${coat}" ${st()}/>`+ln("M0 -6v66",OL,2):"")
+  +`<path d="M${l-10} -95v12q10 9 20 0v-12z" fill="${skin}" ${st()}/>`
+  +`<path d="M${l-10} -88q-14 1-15 14L-19 2q19 9 38 0L${l+25} -74q-1-13-15-14q-10 9-20 0z" fill="${coat||top}" ${st()}/>`
+  +(coat?`<path d="M${l-8} -87l8 24 8-24q-8 6-16 0z" fill="${top}" ${st(2)}/>`:ln(`M${l-10} -88q10 10 20 0`,"#fff",3.5))
+  +(vest?`<path d="M${l-19} -84l9-3 5 40 10 0 5-40 9 3 2 24L18 0q-18 7-36 0L${l-21} -60z" fill="${vest}" ${st(2)}/>`+ln(`M${(l-19)*.6-8} -34h34`,"#fff",6):"")
+  +(apron?`<path d="M${l-13} -70h26l4 34 6 74q-23 8-46 0l6-74z" fill="${apron}" ${st(2)}/>`+ln(`M${l-13} -70l-1-16M${l+13} -70l1-16`,apron,5)+`<path d="M-11 -20h22v14q-11 6-22 0z" fill="none" ${st(2)}/>`:"")
+  +`<ellipse cx="${l-20*f}" cy="-119" rx="5.5" ry="7" fill="${skin}" ${st(2)}/><path d="M${l-22} -126q0-19 22-19t22 19q1 14-6 22-7 8-16 8t-16-8q-7-8-6-22z" fill="${skin}" ${st()}/>`
+  +(beard?`<path d="M${l-19} -112q3 20 19 20t19-20q-8 7-19 6t-19-6z" fill="${hair}"/>`:"")
+  +[-3,11].map(e=>`<ellipse cx="${l+(e+1)*f}" cy="${ey}" rx="2.6" ry="${down?1.4:3.5}" fill="#2a1a20"/>`+ln(`M${l+(e-3)*f} ${-130+down}q${4*f}-3 ${8*f} 0`,cap?OL:hair=="#e8e4e0"?"#8b8580":hair,2.4)+(long?ln(`M${l+(e+3)*f} ${ey-3}l${3*f} -2`,"#2a1a20",1.8):"")).join("")
+  +ln(`M${l+6*f} -117l${4*f} 5h${-4*f}`,"#a35f49",2)+ln(`M${l} -105q${6*f} ${beard?4:6} ${12*f} -1`,long?"#c23b5e":"#7d3a34",long?3.2:2.6)+`<circle cx="${l-7*f}" cy="-111" r="4" fill="#f08a8a" opacity=".45"/>`
+  +(glasses?[-2,12].map(e=>`<circle cx="${l+e*f}" cy="-121" r="6.2" fill="#fff" fill-opacity=".35" stroke="#2a1a20" stroke-width="2"/>`).join("")+ln(`M${l-8*f} -122l${-10*f} -2`,"#2a1a20",2):"")
+  +(cap&&helmet?`<path d="M${l-25} -128q0-28 25-28t25 28z" fill="${cap}" ${st()}/><path d="M${l-31} -130h62q4 4 0 8h-62q-4-4 0-8z" fill="${cap}" ${st()}/>`+ln(`M${l-7} -154v20M${l+7} -154v20`,"#d99a1c",2.5):cap?`<path d="M${l-24} -126q-2-25 24-26t24 26q-24-8-48 0z" fill="${cap}" ${st()}/>`+(brim?`<path d="M${l+4*f} -131q${20*f}-6 ${38*f} 4q${-16*f} 6 ${-38*f} 3z" fill="${cap}" ${st()}/>`:"")
+   :`<path d="M${l-25*f} -112q${-6*f}-38 ${25*f}-38t${24*f} 27q${-5*f}-9 ${-13*f}-12q${-10*f} 9 ${-27*f} 9q${-2*f} 6 ${-3*f} 14z" fill="${h}" ${st()}/>`)
+  +(arms[0]?A(arms[0]):"")+`</g>`;
 }
-const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${bx(-9,-70,18,70,"#7a5239")}${ci(-28,-95,38,"#4c8f55")}${ci(28,-98,40,"#4c8f55")}${ci(0,-130,44,"#5fa566")}</g>`;
-const box=(x,y,w,h)=>bx(x,y,w,h,"#cf9a5f")+bx(x+w/2-5,y,10,h,"#b67f45");
-const svg=(b,t)=>`<svg viewBox="0 0 800 450" role="img" aria-label="${t}" style="display:block;width:100%;height:auto;border-radius:12px">${b}</svg>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0q4-40-2-74h24q-6 34-2 74z" fill="#8a5a3c" ${st()}/>${ln("M0 -50l-16-22M2 -56l16-20","#8a5a3c",7)}<path d="M-34 -62q-34 2-34-30q-2-24 22-30q2-36 44-40q38-2 46 36q28 6 26 34q-2 32-38 30q-14 12-32 4q-18 8-34-4z" fill="#58a05b" ${st()}/>${ln("M-40 -96q8-10 18-4M4 -130q12-8 20 2M20 -88q10-8 20 0M-14 -76q8-6 16 0","#3f8146",3.5)}</g>`;
+const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#d9a566" ${st()}/>`+bx(x+w/2-5,y+1,10,h-2,"#f0d2a0")+(w>45&&h>40?ln(`M${x+8} ${y+h-9}h${w*.22}M${x+8} ${y+h-15}h${w*.14}`,"#8d6430",2.5):"")+ln(`M${x+2} ${y+h*.24}h${w-4}`,"#b67f45",2);
+// Đồ vật chưa có nét viền thì viền mảnh cho dễ nhận ra. Bỏ qua nền lớn và chi tiết quá nhỏ
+const edge=b=>b.replace(/<(rect|circle|ellipse|path)\b([^>]*?)(\/?)>/g,(m,t,a,z)=>{
+  if(/stroke=|fill="none"|opacity=/.test(a))return m;const n=k=>+(a.match(new RegExp(`\\b${k}="(-?[\\d.]+)"`))||[])[1]||0;
+  if(t=="rect"?n("width")>430||n("width")<11||n("height")<9:t=="circle"?n("r")<7:t=="ellipse"?n("rx")>140:/ d="M0 /.test(a))return m;
+  return`<${t}${a} ${st(2)}${z}>`});
+const svg=(b,t)=>`<svg viewBox="0 0 800 450" role="img" aria-label="${t}" style="display:block;width:100%;height:auto;border-radius:12px">${edge(b)}</svg>`;
 const SCENES={
 meeting:{vi:"Tranh một cuộc họp",desc:"In a meeting room, a woman with long hair stands on the left and points at a bar chart on a whiteboard. Two people, a man and a woman, sit at a table facing her. There is an open laptop and a cup on the table.",
  art:()=>bx(0,0,800,360,"#f3e3d3")+bx(0,360,800,90,"#c9a487")+bx(70,50,330,200,"#fff",6,'stroke="#8a8f99" stroke-width="7"')+[60,95,75,130].map((h,i)=>bx(110+i*58,225-h,36,h,i==3?"#f28bb1":"#5a86b8")).join("")+ln("M100 227h245","#555",4)
@@ -46,16 +75,16 @@ park:{vi:"Tranh một công viên",desc:"In a park, a woman wearing a helmet rid
  +man({x:590,y:314,top:"#e0a526",skin:SK2,arms:[[30,34,66,38],[-18,36,8,52]],legs:[[38,4,38,58],[30,10,26,62]]})
  +`<ellipse cx="672" cy="340" rx="19" ry="28" fill="#8a5530"/>${ci(680,304,16,"#8a5530")}<path d="M668 296l-8 22 12-4z" fill="#5f3719"/><ellipse cx="694" cy="309" rx="10" ry="6" fill="#8a5530"/>`+ci(684,301,2.5,"#1c1115")+ln("M662 366h24","#8a5530",9)
  +[190,340].map(x=>`<circle cx="${x}" cy="378" r="42" fill="none" stroke="#2b2f36" stroke-width="7"/>`).join("")+ln("M190 378L235 308H315L340 378M235 308L262 378H190M262 378L315 308M315 308l-6-26h22","#f28bb1",7)+ln("M222 302h26","#2b2f36",9)
- +man({x:236,y:298,long:1,top:"#7b4fa0",cap:"#fff",brim:0,lean:26,arms:[[24,28,62,56]],legs:[[34,30,26,84],[38,18,38,66]]})},
+ +man({x:236,y:298,long:1,top:"#7b4fa0",cap:"#fff",brim:0,helmet:1,lean:26,arms:[[24,28,62,56]],legs:[[34,30,26,84],[38,18,38,66]]})},
 desk:{vi:"Tranh một bàn làm việc",desc:"In an office, a man in a blue shirt sits at a desk and talks on the phone while typing on a keyboard with his other hand. There is a computer monitor, a lamp and a potted plant on the desk. A clock hangs on the wall and binders are lined up on a shelf.",
  art:()=>bx(0,0,800,370,"#dfe5e2")+bx(0,370,800,80,"#a98a72")+bx(480,120,250,10,"#7a4a31")+["#f28bb1","#2f7f86","#e0a526","#3c5a86","#f28bb1","#7b4fa0"].map((c,i)=>bx(500+i*34,52,28,68,c,3)+bx(506+i*34,66,16,18,"#fff")).join("")
  +ci(130,95,44,"#fff")+`<circle cx="130" cy="95" r="44" fill="none" stroke="#3c3036" stroke-width="7"/>`+ln("M130 95V68M130 95l20 10","#3c3036",5)
  +bx(205,190,75,130,"#3c4250",16)+bx(236,320,12,65,"#3c4250")+ln("M205 400l37-18 37 18","#3c4250",9)
  +man({x:262,y:322,top:"#4a78b0",arms:[[34,32,104,50],[32,18,16,-36]],legs:[[58,4,58,82],[46,8,44,84]]})+`<g transform="rotate(12 282 200)">${bx(276,184,11,34,"#1c1115",4)}</g>`
  +bx(330,300,400,16,"#8b5a3a",4)+bx(690,316,16,104,"#6f452b")+bx(440,316,14,104,"#6f452b")+bx(345,291,75,9,"#40464f",3)
- +bx(450,175,16,110,"#2b2f36",5)+`<path d="M440 180l-12 3v88l12 3z" fill="#7fb4d8"/>`+bx(462,250,28,40,"#40464f")+bx(436,288,78,12,"#40464f",4)
- +bx(642,262,46,38,"#d2643a",4)+`<path d="M665 262q-44-20-38-62q32 12 38 62q2-60 24-80q24 40-24 80q30-34 50-26q-6 30-50 26z" fill="#4c8f55"/>`
- +ln("M575 298h44M597 298L575 235L612 205","#3c3036",7)+`<path d="M600 190l38 28-32 18z" fill="#ffcb2e"/>`}
+ +bx(486,262,20,30,"#40464f")+bx(456,289,80,11,"#40464f",4)+bx(434,176,126,90,"#2b2f36",7)+bx(442,184,110,74,"#bfe6f5",3)+bx(442,184,110,13,"#4a78b0")+ln("M452 210h60M452 222h84M452 234h46M452 246h70","#7b8fa3",4)
+ +bx(666,262,46,38,"#d2643a",4)+`<path d="M689 262q-44-20-38-62q32 12 38 62q2-60 24-80q24 40-24 80q30-34 50-26q-6 30-50 26z" fill="#4c8f55"/>`
+ +bx(590,290,50,10,"#3c3036",5)+ln("M615 292L600 240L634 208","#3c3036",7)+`<path d="M622 190l38 24-34 30q-14-26-4-54z" fill="#ffcb2e"/>`+ci(646,228,8,"#fff3a8")}
 };
 const scene=k=>svg(SCENES[k].art(),SCENES[k].vi);
 

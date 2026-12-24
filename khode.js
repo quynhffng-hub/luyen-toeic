@@ -417,3 +417,269 @@ Our school will hold a Career Day on Friday, November 21. We are inviting people
 {id:"w-essay-k1",type:"essay",title:"Học trực tuyến",ask:["Do you agree or disagree that taking classes online is as good as taking classes in a classroom? Give reasons and examples to support your opinion. (at least 300 words)"],outline:0,
  model:["More and more schools now offer classes over the Internet. Some people believe that an online class can never replace a real classroom. However, in my opinion, taking classes online can be just as good, especially for adults who have jobs and families.\n\nThe first reason is that online classes give students more control over their time. In a classroom, everyone must be in the same place at the same hour. Many working people cannot do that. My cousin, for example, is a nurse, and her shifts change every week. Two years ago, she wanted to study accounting, but no evening class fit her schedule. She found an online course and watched the lessons whenever she was free. She finished the course in ten months and passed the final test with a high score. Without online classes, she could not have studied at all.\n\nThe second reason is that students can learn at their own speed. In a classroom, the teacher explains something once and then moves on. If I do not understand, I often feel too shy to ask. When I study online, I can stop the video, look up a new word, and listen to a difficult part again. Last year, I used this method to study English grammar. I repeated some lessons three or four times, and I finally understood points that had confused me since high school.\n\nIt is true that online students need to be organized. There is no teacher standing next to them, and it is easy to put off the work until tomorrow. They may also miss talking with classmates. Nevertheless, these problems can be solved. Students can make a weekly plan, and many courses have discussion groups where people ask questions and help one another.\n\nIn conclusion, I agree that online classes are as good as classes in a classroom. They allow busy people to study, and they let each student learn at a comfortable speed. What matters most is not the place where we study but the effort that we make."]}
 ].map(t=>({...t,kho:1})));
+
+/* ---------- Đợt 2 ---------- */
+rowsOf(`
+Who's going to train the new cashier?|Marta said she would.|The train is late.|At the cash desk.|"Who" cần người. "train" câu hỏi là đào tạo, câu sai là tàu hỏa.
+Who took notes at yesterday's meeting?|I did, would you like a copy?|It took two hours.|In the notebook.|"I did" = tôi ghi. "took" và "note" bị lặp ở câu sai.
+Whose phone keeps ringing?|It must be Daniel's.|A gold ring.|I'll keep it.|"Whose" cần chủ sở hữu: Daniel's.
+Who can I ask about parking permits?|The security desk downstairs.|In the parking lot.|Yes, you can.|Đáp bằng nơi phụ trách. "Who" không trả lời Yes.
+When does your lease end?|Not until next March.|At least three rooms.|To the end of the road.|"Not until" + thời gian. "least" bẫy âm "lease".
+When should I water these plants?|The instructions are on the pot.|Some cold water, please.|They're tall plants.|Đáp gián tiếp: hướng dẫn ghi trên chậu.
+When was this photograph taken?|During our trip to Peru.|By my brother.|I'll take two.|"When" cần thời điểm. "By my brother" trả lời cho Who.
+Where can I exchange this shirt?|Go to the counter near the elevator.|It doesn't fit me.|Because it's too small.|"Where" cần địa điểm.
+Where did Ms. Cole park?|I think she came by taxi today.|A lovely park.|At half past nine.|Đáp gián tiếp: hôm nay cô ấy đi taxi, không lái xe.
+Where will the new sign be hung?|Above the main entrance.|I signed it already.|Next Wednesday morning.|"sign" là biển hiệu. "signed" là đã ký.
+Why are all the lights off?|We're saving energy at lunchtime.|Turn right at the light.|It's very light.|"Why" cần lý do.
+Why didn't you answer my call?|I was driving.|The answer is seven.|I'll call a taxi.|Lý do: lúc đó đang lái xe.
+Why was the picnic moved indoors?|Have you seen the sky?|The door is open.|We moved last year.|Đáp gián tiếp bằng câu hỏi: nhìn trời kìa, ý là sắp mưa.
+How do I get a visitor's badge?|Show your ID at the reception desk.|It's a red badge.|About twenty visitors.|"How do I" hỏi cách làm.
+How long will the repairs take?|The mechanic hasn't told me.|I'll take the blue one.|It's two meters long.|Đáp "chưa biết". "two meters long" là chiều dài, không phải thời gian.
+How often do the buses run on Sundays?|Once an hour.|He runs every day.|For six dollars.|"How often" cần tần suất.
+How did you hear about this job?|From a friend who works here.|I can't hear you.|It's a full-time job.|Hỏi nguồn thông tin: từ một người bạn.
+What's in this package?|Probably the lamp I ordered.|It's quite heavy.|I'll pack tomorrow.|Hỏi bên trong có gì.
+What should I wear to the dinner?|Something formal would be best.|The chicken, I think.|I'm not hungry.|Hỏi trang phục, không hỏi món ăn.
+Which team won the design contest?|They'll announce it tonight.|Ten people on each team.|I like the design.|Đáp gián tiếp: tối nay mới công bố.
+Has the rent gone up this year?|Yes, by five percent.|I went up the stairs.|A two-bedroom apartment.|"by five percent" = tăng năm phần trăm.
+Do you have time to review this report?|I'm free after lunch.|A clear view.|The newspaper reporter.|Đáp gián tiếp: sau bữa trưa tôi rảnh.
+Isn't the pharmacy closed by now?|It stays open all night.|Close the window, please.|The farm is far away.|Câu hỏi phủ định, đáp: mở suốt đêm, tức là chưa đóng.
+Could you water my garden while I'm away?|I'd be happy to.|It's a beautiful garden.|The hotel has a pool.|Đồng ý lời nhờ: "I'd be happy to".
+Would you like to try our dessert?|I'm too full, thank you.|I tried to call you.|In the desert.|Từ chối lịch sự. "desert" (sa mạc) bẫy âm "dessert".
+Why don't I carry one of those boxes?|That would be a big help.|Because they're heavy.|He doesn't care.|"Why don't I" là lời đề nghị giúp. "care" bẫy âm "carry".
+Should I print the tickets, or can I show them on my phone?|Either is fine.|Yes, you should.|The printer is new.|Câu lựa chọn: "Either is fine" = cách nào cũng được.
+Is the workshop in the morning or the afternoon?|It lasts all day.|Yes, in the workshop.|I shop online.|Không chọn cái nào mà cho biết kéo dài cả ngày.
+You've been to this restaurant before, haven't you?|A few times, actually.|I haven't eaten yet.|The rest is for you.|Câu hỏi đuôi: đã đến vài lần. "rest" bẫy âm "restaurant".
+The coffee machine is broken again.|There's a café across the street.|A break at ten.|Two cups, please.|Đáp bằng giải pháp khác. "break" bẫy từ "broken".`).forEach((a,i)=>{const u={id:`k2-${i+43}`,part:2,kho:1,ask:a[0],qs:[{q:"Chọn câu đáp phù hợp nhất",o:a.slice(1,4),e:a[4],tag:"Hỏi đáp"}]};UNITS.push(u);prep(u)});
+
+[
+{part:3,title:"Áo len bị co sau khi giặt",script:[
+["Clerk","Hello. How can I help you today?"],
+["Customer","I bought this sweater here two weeks ago, and it got smaller the first time I washed it."],
+["Clerk","I'm sorry to hear that. Did you use hot water?"],
+["Customer","No, I followed the label. Cold water only."],
+["Clerk","Then it's our mistake. I can give you your money back, or you can choose another sweater."],
+["Customer","I really liked this one. Do you still have it in green?"],
+["Clerk","I believe we do. Let me check in the back."]],
+qs:[["What is wrong with the sweater?",["It has become smaller","It has a hole","Its color has changed","It has no label"],"\"It got smaller the first time I washed it\"."],
+["What does the clerk offer?",["A refund","A free repair","A discount card","A washing guide"],"\"Give you your money back\" = a refund (hoàn tiền)."],
+["What will the clerk do next?",["Look for an item","Call a manager","Wash a sweater","Print a receipt"],"\"Let me check in the back\": đi tìm áo màu xanh lá trong kho."]]},
+{part:3,title:"Chọn quán cho bữa trưa với khách",script:[
+["Oscar","Helen, our visitors from Korea arrive tomorrow. Where should we take them for lunch?"],
+["Helen","How about the seafood place on the river? The view is wonderful."],
+["Oscar","It is, but Mr. Han doesn't eat fish."],
+["Helen","Oh, I didn't know that. Then what about Bella Casa? They have pasta, meat, and plenty of vegetables."],
+["Oscar","Perfect. Can you book a table for six? I need to finish the slides for the presentation."],
+["Helen","Of course. I'll ask for one by the window."]],
+qs:[["What are the speakers planning?",["A meal with visitors","A trip to Korea","A boat tour","A cooking class"],"Họ chọn chỗ ăn trưa cho khách từ Hàn Quốc."],
+["Why does Oscar say, \"Mr. Han doesn't eat fish\"?",["To reject a suggestion","To order some food","To introduce a visitor","To explain a delay"],"Anh nói vậy để giải thích vì sao không nên chọn quán hải sản."],
+["What will Helen do?",["Make a reservation","Finish some slides","Meet guests at the airport","Cook some pasta"],"\"Can you book a table\" và cô đáp \"Of course\"."]]},
+{part:3,title:"Mạng Internet ở căn hộ mới",script:[
+["Agent","Thank you for calling BlueWave Internet. My name is Kevin."],
+["Caller","Hi, Kevin. I'm moving to a new apartment on Friday, and I'd like to take my Internet service with me."],
+["Agent","Certainly. What's the new address?"],
+["Caller","It's 52 Garden Road, apartment 9."],
+["Agent","Thank you. We can send someone on Saturday morning to connect it. The visit is free for customers who have been with us for over a year."],
+["Caller","That's me. I've been a customer for three years. Will it take long?"],
+["Agent","Usually less than an hour. You'll get a text message when he's on his way."]],
+qs:[["Why is the caller phoning?",["To move a service","To pay a bill","To report a slow connection","To rent an apartment"],"Người gọi muốn chuyển dịch vụ Internet sang căn hộ mới."],
+["What is suggested about the caller?",["The visit will cost nothing","The apartment has no windows","The service will end on Friday","The bill has not been paid"],"Miễn phí cho khách dùng trên một năm, người gọi đã dùng ba năm."],
+["How will the caller know that the worker is coming?",["By text message","By e-mail","By telephone call","By letter"],"\"You'll get a text message\"."]]},
+{part:3,title:"Bản in quảng cáo bị sai",script:[
+["Dana","Eric, did you see the flyers? They came from the printer this morning."],
+["Eric","Not yet. Do they look good?"],
+["Dana","The pictures are great. But look at the phone number."],
+["Eric","Oh, no. The last two digits are the wrong way around. How many did we order?"],
+["Dana","Two thousand. The sale starts on Monday."],
+["Eric","I'll call the print shop. If they made the mistake, they should print them again for free."],
+["Dana","I checked our file. I'm afraid the mistake was ours."]],
+qs:[["What is the problem?",["Some information is incorrect","Some pictures are missing","A sale has been canceled","An order was delivered late"],"Hai số cuối của số điện thoại bị đảo."],
+["What does Dana imply when she says, \"The sale starts on Monday\"?",["There is not much time","The store will be closed","The flyers are not needed","The prices are too high"],"Khuyến mãi sắp bắt đầu nên phải sửa gấp."],
+["What will the company most likely have to do?",["Pay for new flyers","Change its phone number","Hire a photographer","Find another store"],"Lỗi nằm ở file của họ nên tiệm in sẽ không in lại miễn phí."]]},
+{part:4,title:"Tin nhắn tự động của rạp chiếu phim",script:[
+["Speaker","Thank you for calling the Orion Cinema. Tonight, we are showing The Silver Road at six thirty and nine o'clock. Tickets are twelve dollars, or eight dollars for students and visitors over sixty-five. Please note that our parking lot is closed for repairs this week. You can park for free behind the library on Mill Street, which is a five-minute walk away. To buy tickets by phone, press one. To hear about next week's films, press two."]],
+qs:[["What is mentioned about tickets?",["Some people pay less","They are sold out","They cost more at night","They must be bought online"],"Sinh viên và người trên 65 tuổi trả tám đô."],
+["Why should some visitors go to Mill Street?",["To park their cars","To buy tickets","To borrow books","To see another film"],"Bãi xe của rạp đang sửa nên đậu sau thư viện."],
+["What will listeners hear if they press two?",["Information about future films","The price of tickets","Directions to the cinema","A message from the manager"],"\"To hear about next week's films, press two\"."]]},
+{part:4,title:"Hướng dẫn trước khi thi nấu ăn",script:[
+["Speaker","Welcome, everyone, to the final round of the Harborview Cooking Contest. You have ninety minutes to prepare one main dish and one dessert. All the ingredients are on the long table by the wall, and you may use as many as you like. There is just one rule. Every dish must include lemons, because this year's contest is supported by the Lemon Growers' Association. When you hear the bell, please stop at once and step away from your table. Our three judges will then taste your food. Good luck!"]],
+qs:[["Who most likely are the listeners?",["Contest participants","Restaurant customers","Lemon farmers","Cooking teachers"],"Người nói chào các thí sinh vòng chung kết."],
+["What is required of every dish?",["It must contain a certain fruit","It must be served cold","It must be made by two people","It must cost very little"],"Món nào cũng phải có chanh (lemons)."],
+["What should the listeners do when the bell rings?",["Stop working","Choose their ingredients","Taste the food","Clean the tables"],"\"Please stop at once\"."]]},
+{part:4,title:"Tin nhắn về buổi phỏng vấn",script:[
+["Speaker","Hello, this is a message for Tina Marsh. My name is Paul Ito, and I'm calling from Redwood Travel. We were very impressed with your application, and we'd like to meet you. Are you free next Thursday at ten? The interview will take about forty minutes, and you'll meet two of our team leaders. Please bring some examples of articles you've written, since the job involves a lot of writing for our Web site. You can call me back at 555-0148. I'm in the office until five."]],
+qs:[["What is the purpose of the message?",["To arrange an interview","To sell a vacation","To offer a discount","To correct an article"],"\"We'd like to meet you\" và hỏi thứ Năm có rảnh không."],
+["What is Ms. Marsh asked to bring?",["Samples of her writing","A copy of her passport","Photographs of a trip","A letter from her manager"],"\"Some examples of articles you've written\"."],
+["What is suggested about the job?",["It includes writing online content","It requires a lot of travel","It starts next Thursday","It is a leadership position"],"Công việc phải viết nhiều cho trang web."]]},
+{part:4,title:"Thông báo ở công ty về phòng ăn",script:[
+["Speaker","Good morning, everyone. I have some good news about the staff kitchen. The new refrigerator and two microwaves arrived yesterday, and they'll be ready to use by noon. Now, a small request. When the old refrigerator was taken out, we found eleven lunch boxes that nobody wanted to claim. One of them had been there since spring. So, from now on, please write your name and the date on everything you put inside. Every Friday at four, Lucy will throw away anything without a label."]],
+qs:[["What is the good news?",["New equipment has arrived","Lunch will be free","The kitchen will be larger","Friday will be a holiday"],"Tủ lạnh và hai lò vi sóng mới đã đến."],
+["Why does the speaker mention spring?",["To show how old some food was","To announce a cleaning date","To describe the weather","To explain a late delivery"],"Có hộp cơm để từ mùa xuân, cho thấy đồ ăn bị bỏ quên lâu."],
+["What are the listeners asked to do?",["Label their food","Wash the microwaves","Eat before noon","Speak to Lucy on Fridays"],"Ghi tên và ngày lên mọi thứ cất vào tủ."]]}
+].forEach((t,i)=>{const u={...t,id:`k${t.part}-${i+11}`,kho:1,qs:t.qs.map(q=>({q:q[0],o:q[1],e:q[2],tag:t.part==3?"Hội thoại":"Bài nói"}))};UNITS.push(u);prep(u)});
+
+rowsOf(`
+Ms. Chen gave a ------- answer to every question.|thoughtful|thoughtfully|thought|thinks|Từ loại|Trước danh từ "answer" cần tính từ: thoughtful.
+The ------- of the new library took almost three years.|construction|construct|constructive|constructed|Từ loại|Sau "The" và trước "of" cần danh từ: construction.
+Our guide spoke ------- so that everyone could understand her.|slowly|slow|slowness|slowed|Từ loại|Bổ nghĩa cho động từ "spoke" cần trạng từ: slowly.
+The hotel lobby looks very ------- at night.|attractive|attraction|attractively|attract|Từ loại|look + tính từ: trông thế nào.
+Please ------- the form before you hand it in.|complete|completion|completely|completing|Từ loại|"Please" + động từ nguyên mẫu.
+The concert was moved indoors ------- the strong wind.|because of|because|although|so that|Liên từ & giới từ|because of + danh từ. "because" cần một mệnh đề.
+------- the store opened, there was already a long line outside.|Before|During|Until|Despite|Liên từ & giới từ|Trước khi mở cửa đã có hàng dài. During và Despite đi với danh từ.
+The museum is open every day ------- Mondays.|except|without|unless|instead|Liên từ & giới từ|every day except: mọi ngày trừ.
+Take a map with you ------- you get lost.|in case|even though|as if|in spite of|Liên từ & giới từ|in case = phòng khi.
+Both the manager ------- the assistant speak Spanish.|and|or|but|nor|Liên từ & giới từ|both A and B.
+I ------- Ms. Rossi at a conference two years ago.|met|have met|meet|was met|Thì|"two years ago" đi với quá khứ đơn.
+The team ------- on this project for six months, and it is still not finished.|has been working|worked|is worked|works|Thì|"for six months" và vẫn chưa xong: hiện tại hoàn thành tiếp diễn.
+While we ------- for the bus, it started to snow.|were waiting|wait|have waited|will wait|Thì|Việc đang xảy ra trong quá khứ thì có việc khác xen vào.
+Mr. Lee will call you as soon as he ------- the results.|receives|will receive|received|receiving|Thì|Sau "as soon as" nói về tương lai dùng hiện tại đơn.
+The store always ------- a sale at the end of the season.|holds|hold|is held|holding|Thì|"always" + hiện tại đơn, chủ ngữ số ít: holds.
+All of the rooms ------- before the guests arrive.|will be cleaned|will clean|are cleaning|cleaned|Bị động|Phòng được dọn: will be + V3.
+This bridge ------- by a team of local engineers in 1998.|was designed|designed|is designing|has designed|Bị động|Có "by" và năm quá khứ: was + V3.
+Flash photography is not ------- inside the gallery.|allowed|allow|allowing|allows|Bị động|is not + V3: không được phép.
+The missing documents have been -------.|found|find|finding|finds|Bị động|have been + V3: đã được tìm thấy.
+Each student must bring ------- own laptop.|his or her|him or her|theirs|he or she|Đại từ|Trước "own" cần tính từ sở hữu.
+Ms. Diaz invited Paul and ------- to the opening.|me|I|my|myself|Đại từ|Sau động từ "invited" cần tân ngữ: me.
+Our products are cheaper than -------.|theirs|they|them|their|Đại từ|theirs = their products.
+The author ------- book won the prize will visit our school.|whose|who|which|whom|Mệnh đề quan hệ|Sách của tác giả: whose + danh từ.
+Tell me about the day ------- you started this business.|when|where|which|who|Mệnh đề quan hệ|Thời gian "the day" + when.
+The hotel, ------- has a rooftop pool, is near the beach.|which|that|where|who|Mệnh đề quan hệ|Sau dấu phẩy dùng which, không dùng that.
+If you ------- any questions, please raise your hand.|have|had|will have|having|Câu điều kiện|Loại 1: If + hiện tại đơn.
+If the price were lower, more people ------- the product.|would buy|will buy|bought|buy|Câu điều kiện|Loại 2: If + were, would + V.
+She would have caught the train if she ------- earlier.|had left|left|leaves|would leave|Câu điều kiện|Loại 3: would have V3, if + had V3.
+One of my colleagues ------- to work by boat.|travels|travel|traveling|have traveled|Hòa hợp chủ vị|"One of" + danh từ số nhiều + động từ số ít.
+The scissors ------- in the top drawer.|are|is|was|has been|Hòa hợp chủ vị|"scissors" luôn chia số nhiều.
+Most of the furniture ------- from Denmark.|comes|come|are coming|have come|Hòa hợp chủ vị|"furniture" không đếm được nên chia số ít.
+Remember ------- the door when you leave tonight.|to lock|locking|lock|locked|Động từ nguyên mẫu & V-ing|remember + to V: nhớ phải làm. remember + V-ing là nhớ đã làm.
+Thank you for ------- us with the move.|helping|help|to help|helped|Động từ nguyên mẫu & V-ing|Sau giới từ "for" cần V-ing.
+Mr. Khan is thinking about ------- a small restaurant.|opening|open|to open|opened|Động từ nguyên mẫu & V-ing|Sau giới từ "about" cần V-ing.
+This is the ------- meal I have ever eaten.|best|better|good|well|So sánh|"the ... I have ever" đi với so sánh nhất.
+The red box is twice as ------- as the blue one.|heavy|heavier|heaviest|heavily|So sánh|twice as + tính từ + as.
+There were ------- visitors this year than last year.|fewer|less|few|least|So sánh|"visitors" đếm được và có "than": fewer.
+Only ------- people came to the talk because it was raining hard.|a few|a little|much|every|Từ hạn định|"people" đếm được số nhiều: a few.
+------- room in the hotel has a view of the lake.|Every|All|Most|Both|Từ hạn định|Every + danh từ số ít.
+You ------- better take an umbrella with you.|had|have|would|should|Trợ động từ|Cụm cố định had better + V: nên.
+Passengers ------- show a ticket when they get on the bus.|must|are|have|ought|Trợ động từ|must + V. have và ought cần thêm "to".
+We received three ------- about the noise.|complaints|complaint|complain|complaining|Danh từ đếm được|Sau "three" cần danh từ số nhiều.
+Could you give me a ------- of paper?|piece|pieces|loaf|slice|Danh từ đếm được|a piece of paper. loaf dùng cho bánh mì, slice dùng cho lát.
+We have ------- received your application, and we will contact you soon.|already|yet|still|ever|Từ vựng|have already + V3: đã nhận rồi.
+Customers may ------- a table by phone or online.|reserve|remove|remain|remind|Từ vựng|reserve a table: đặt bàn.
+Please ------- off all lights before leaving.|turn|make|do|give|Từ vựng|turn off: tắt.
+The company is ------- for a new sales assistant.|looking|seeing|watching|finding|Từ vựng|look for: tìm kiếm.
+The train was so ------- that many passengers had to stand.|crowded|narrow|empty|brief|Từ vựng|crowded = đông đúc nên phải đứng.
+None of the shops ------- open at this hour.|are|be|being|been|Phủ định|None of + danh từ số nhiều + are.
+Ms. Wood did not attend the meeting, and ------- did Mr. Park.|neither|so|either|too|Phủ định|Đồng tình với câu phủ định: neither did + chủ ngữ.
+`).forEach((a,i)=>{const u={id:`k5-${i+67}`,part:5,kho:1,qs:[{q:a[0],o:a.slice(1,5),e:a[6],tag:a[5]}]};UNITS.push(u);prep(u)});
+
+[
+{title:"Email về đồ để quên ở khách sạn",text:`To: Marcus Reed
+From: Front Desk, Hotel Linden
+Subject: Item found in your room
+
+Dear Mr. Reed,
+
+Thank you for staying with us last week. After you left, our staff [1] a pair of glasses under the desk in your room.
+
+We will be glad to send them to you [2] charge. Please reply with your address and a phone number. [3]
+
+If we do not hear from you within sixty days, the glasses [4] to a local charity.
+
+Kind regards,
+Hotel Linden`,
+qs:[["Chọn từ cho chỗ trống [1]",["found","find","were found","have found"],"Việc xảy ra tuần trước sau khi khách đi: quá khứ đơn, chủ động.","Thì"],
+["Chọn từ cho chỗ trống [2]",["without","except","unless","instead"],"without charge = miễn phí.","Liên từ & giới từ"],
+["Chọn câu cho chỗ trống [3]",["You should receive the package three days later.","Your room has a view of the park.","Breakfast is served until ten o'clock.","The desk was made by a local artist."],"Nối tiếp ý gửi kính về địa chỉ của khách.","Chèn câu"],
+["Chọn từ cho chỗ trống [4]",["will be given","will give","gave","are giving"],"Kính được tặng cho tổ chức từ thiện: tương lai bị động.","Bị động"]]},
+{title:"Thông báo lớp yoga giờ trưa",text:`LUNCHTIME YOGA
+
+Do you feel stiff after a long morning at your desk? Join our new yoga class every Tuesday and Thursday [1] 12:15 to 12:45 in Room 6.
+
+No experience is necessary. Our teacher, Rina Shah, [2] beginners for more than ten years. [3]
+
+Space is limited to fifteen people, so please sign up [4]. The list is on the door of Room 6.`,
+qs:[["Chọn từ cho chỗ trống [1]",["from","at","since","between"],"from ... to ...: từ mấy giờ đến mấy giờ.","Liên từ & giới từ"],
+["Chọn từ cho chỗ trống [2]",["has taught","teaches","is teaching","will teach"],"\"for more than ten years\": hiện tại hoàn thành.","Thì"],
+["Chọn câu cho chỗ trống [3]",["Just bring comfortable clothes and a towel.","The desks were delivered on Monday.","Lunch costs six dollars.","The room is used for storage."],"Dặn người mới cần mang gì.","Chèn câu"],
+["Chọn từ cho chỗ trống [4]",["early","earliest","earliness","lately"],"sign up early: đăng ký sớm. lately = gần đây.","Từ loại"]]},
+{title:"Bài viết về thư viện đồ dùng",text:`Borrow a Drill, Not Just a Book
+
+Residents of Elmsford can now borrow much more than books. Last month, the city library [1] a "library of things," where people can borrow tools, tents, and even musical instruments.
+
+"Most families use a drill once or twice a year," says librarian Joy Adler. "It makes no sense for everyone to buy [2]." [3]
+
+The service is free, but items must be returned within two weeks. People [4] return things late will pay one dollar a day.`,
+qs:[["Chọn từ cho chỗ trống [1]",["opened","opens","has opened","opening"],"\"Last month\" đi với quá khứ đơn.","Thì"],
+["Chọn từ cho chỗ trống [2]",["one","it","them","another"],"one = một cái khoan bất kỳ. \"it\" sẽ chỉ đúng một cái cụ thể.","Đại từ"],
+["Chọn câu cho chỗ trống [3]",["Her idea has already saved some people hundreds of dollars.","The library will close in June.","She bought three drills for her house.","Novels are kept on the second floor."],"Nối tiếp ý không cần ai cũng mua: tiết kiệm được tiền.","Chèn câu"],
+["Chọn từ cho chỗ trống [4]",["who","which","whose","whom"],"People + who + động từ \"return\".","Mệnh đề quan hệ"]]}
+].forEach((t,i)=>{const u={id:`k6-${i+5}`,part:6,kho:1,title:t.title,text:t.text,qs:t.qs.map(q=>({q:q[0],o:q[1],e:q[2],tag:q[3]}))};UNITS.push(u);prep(u)});
+
+[
+{title:"Phiếu giảm giá tiệm giặt",text:`SPARKLE DRY CLEANERS
+14 Weston Avenue
+
+BRING THREE, PAY FOR TWO!
+
+Bring in any three shirts, and we will clean the cheapest one for free.
+
+- Valid Monday to Thursday only
+- Not valid for coats or wedding dresses
+- One coupon per customer per visit
+- Expires 31 October
+
+Same-day service: bring your clothes before 9 A.M. and pick them up after 5 P.M.`,
+qs:[["What does the coupon offer?",["Free cleaning of one shirt","A free shirt","Half-price coats","Free delivery"],"Mang ba áo, chiếc rẻ nhất được giặt miễn phí.","Chi tiết"],
+["When can the coupon be used?",["On a Wednesday","On a Friday","On a Saturday","On a Sunday"],"Chỉ dùng từ thứ Hai đến thứ Năm.","Suy luận"],
+["What should customers do to get their clothes back on the same day?",["Come before 9 A.M.","Pay an extra fee","Bring three shirts","Call the shop first"],"\"Bring your clothes before 9 A.M.\"","Chi tiết"]]},
+{title:"Thư mời tham gia nhóm khảo sát",text:`Dear Ms. Alvarez,
+
+Thank you for buying a Fenwick electric kettle. We hope that you are enjoying it.
+
+We are now designing our next kettle, and we would like to learn from people who use our products every day. On Saturday, 8 June, we will hold a two-hour discussion at our office in Porter Square. Eight customers will take part. You will see three early models, try them, and tell us honestly what you think.
+
+As a thank-you, you will receive a $60 gift card, and we will pay for your travel. Lunch will be provided.
+
+If you would like to join us, please call Neil Barton at 555-0163 by 31 May. We expect the places to fill quickly.
+
+Sincerely,
+Fenwick Home Products`,
+qs:[["What is the purpose of the letter?",["To invite a customer to a discussion","To apologize for a broken product","To advertise a store opening","To offer a job"],"Mời khách đến buổi thảo luận về ấm mới.","Mục đích"],
+["What will participants do on 8 June?",["Test some products","Visit a factory","Buy a kettle at a discount","Design a gift card"],"Xem, dùng thử ba mẫu và cho ý kiến.","Diễn đạt lại"],
+["What is NOT offered to participants?",["A free kettle","A gift card","A meal","Travel costs"],"Thư nhắc thẻ quà, bữa trưa và tiền đi lại, không nhắc tặng ấm.","Chi tiết NOT"],
+["What is suggested about the event?",["The number of places is limited","It will last all day","It is held every month","It is open to anyone"],"Chỉ tám khách, \"we expect the places to fill quickly\".","Suy luận"]]},
+{title:"Bài báo về cô giáo xây cầu",text:`Teacher Builds a Bridge, and a Community
+
+TARNWOOD (14 March) - For years, children from the north side of the Tarn River had to walk forty minutes to reach Tarnwood School, although they could see it from their windows. The nearest bridge was two kilometers away.
+
+Science teacher Ines Duarte decided to change that. In 2022, she asked her students to design a footbridge as a class project. —[1]— One of the plans was so good that she showed it to a local engineer. He offered to help for free. —[2]—
+
+Raising the money was harder. The students sold cakes, washed cars, and wrote to more than a hundred companies. —[3]— In the end, a wood supplier gave them all the materials they needed.
+
+The bridge opened last Saturday. The walk to school now takes six minutes. —[4]— "My students used to ask me when they would ever use mathematics," said Ms. Duarte. "They don't ask anymore."`,
+qs:[["What was the original problem?",["Students had a long walk to school","The school was too small","An old bridge was unsafe","The river was dirty"],"Trẻ phải đi bộ bốn mươi phút vì cầu ở xa.","Ý chính"],
+["What did the engineer do?",["He helped without being paid","He designed the first plan","He sold some wood","He taught a science class"],"\"He offered to help for free\".","Diễn đạt lại"],
+["What does Ms. Duarte suggest in the last paragraph?",["Her students now see why mathematics is useful","Her students do not like mathematics","She will stop teaching","The bridge is difficult to use"],"Học sinh không còn hỏi học toán để làm gì nữa.","Hàm ý"],
+["In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Most of them never answered.\"",["[3]","[1]","[2]","[4]"],"\"them\" chỉ hơn một trăm công ty mà học sinh đã viết thư.","Chèn câu"]]},
+{title:"Hai văn bản: lịch phà và tin nhắn",text:`GULL ISLAND FERRY
+Summer timetable
+
+From Port Ellis        From Gull Island
+8:00 A.M.              9:15 A.M.
+11:00 A.M.             12:15 P.M.
+2:00 P.M. *            3:15 P.M. *
+5:30 P.M.              7:00 P.M.
+
+* Saturdays and Sundays only
+The crossing takes one hour. Bicycles: $4 each way.
+
+==========
+
+From: Nadia
+To: Joe
+Thursday, 10:20 A.M.
+
+Hi Joe! I missed the eight o'clock ferry, so I'll be on the next one. Can you meet me at the dock on the island? I'm bringing my bicycle, and I've got the tent on my back! Also, my sister wants to join us for the weekend. She finishes work at one on Saturday, so she'll take the first ferry after that. See you soon!`,
+qs:[["What time will Nadia arrive on Gull Island?",["At 12:00 P.M.","At 11:00 A.M.","At 9:15 A.M.","At 3:00 P.M."],"Cô đi chuyến 11 giờ và mất một tiếng: đến lúc 12 giờ.","Đối chiếu"],
+["What will Nadia have to do?",["Pay an extra fee","Rent a tent","Change ferries","Return on the same day"],"Cô mang xe đạp nên trả thêm 4 đô.","Đối chiếu"],
+["Which ferry will Nadia's sister most likely take?",["The 2:00 P.M. ferry","The 11:00 A.M. ferry","The 3:15 P.M. ferry","The 5:30 P.M. ferry"],"Tan làm lúc một giờ thứ Bảy, chuyến 2 giờ chỉ chạy cuối tuần nên đi được.","Đối chiếu"],
+["What does Nadia ask Joe to do?",["Meet her when she arrives","Carry a bicycle","Buy some tickets","Call her sister"],"\"Can you meet me at the dock on the island?\"","Chi tiết"]]}
+].forEach((t,i)=>{const u={id:`k7-${i+6}`,part:7,kho:1,title:t.title,text:t.text,qs:t.qs.map(q=>({q:q[0],o:q[1],e:q[2],tag:"Đọc: "+q[3].toLowerCase().replace("not","NOT")}))};UNITS.push(u);prep(u)});
