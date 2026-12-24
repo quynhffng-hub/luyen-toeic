@@ -624,7 +624,25 @@ I don't have many money.|I don't have much money.|"money" không đếm được
 There are much cars on the road.|There are many cars on the road. / There are a lot of cars on the road.|"cars" đếm được số nhiều.
 She gave me an advice.|She gave me some advice. / She gave me a piece of advice.|"advice" không đếm được.
 Every students must wear a badge.|Every student must wear a badge. / All students must wear a badge.|"Every" + danh từ số ít.
-I need a informations about the class.|I need some information about the class. / I need information about the class.|"information" không đếm được.`;
+I need a informations about the class.|I need some information about the class. / I need information about the class.|"information" không đếm được.
+@Trợ động từ
+You must to show your ticket.|You must show your ticket.|Sau must là V nguyên mẫu, không "to".
+She can speaks three languages.|She can speak three languages.|Sau can động từ không chia.
+You had better to see a doctor.|You had better see a doctor.|had better + V.
+We will can help you tomorrow.|We will be able to help you tomorrow.|Không dùng will can, dùng will be able to.
+He should not to drive tonight.|He should not drive tonight.|should not + V.
+@Danh từ đếm được
+The luggages are very heavy.|The luggage is very heavy.|"luggage" không đếm được, động từ số ít.
+How much people came to the concert?|How many people came to the concert?|"people" là số nhiều đếm được.
+I have a good news for you.|I have good news for you. / I have some good news for you.|"news" không đi với "a".
+We bought new equipments for the kitchen.|We bought new equipment for the kitchen.|"equipment" không có số nhiều.
+There are three childs in the pool.|There are three children in the pool.|child có số nhiều là children.
+@Phủ định
+I don't have no money.|I don't have any money. / I have no money.|Hai lần phủ định trong một câu.
+She doesn't never eat fish.|She never eats fish. / She doesn't ever eat fish.|never đã là phủ định.
+He told me to not touch the wire.|He told me not to touch the wire.|Đặt not trước to V.
+We didn't went out last night.|We didn't go out last night.|Sau didn't là động từ nguyên mẫu.
+I can't hardly see the road.|I can hardly see the road.|hardly đã mang nghĩa phủ định.`;
 
 // Nối hai câu: câu 1|câu 2|từ phải dùng|đáp án (nhiều đáp án cách bằng " / ")|giải thích
 const JOINS=`

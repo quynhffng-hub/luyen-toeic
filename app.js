@@ -10,11 +10,11 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 /* ---------- Lưu tiến độ: máy này + tài khoản ---------- */
 const KEY="toeic-v1", SK="toeic-session-v1";
-const blank=()=>({v:1,rs:0,ans:{},cards:{},sw:{},best:{m:0,l:0,f:0,c:0},bk:{},pet:{t:0,name:"Tíc",own:{},wear:{body:"gi",room:"r0"}},days:{},tests:[],set:{t:0,goal:20,start:400,target:750,ts:140,tw:140,exam:""}});
+const blank=()=>({v:1,rs:0,ans:{},cards:{},sw:{},best:{m:0,l:0,f:0,c:0},bk:{},pet:{t:0,name:"Bông",own:{},wear:{body:"gi",room:"r0"}},days:{},tests:[],set:{t:0,goal:20,start:400,target:750,ts:140,tw:140,exam:""}});
 const TM=Object.fromEntries(TASKS.map(t=>[t.id,t]));
 const num=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const lim=(x,a,b,d)=>Math.min(b,Math.max(a,num(x??d,d)||d));
-const BANK_KEYS=new Set("pa nu mn gp dt he pr sh si as tk cx fi pp op re od fx jo tr wr".split(" ")); // loại bài trong kho
+const BANK_KEYS=new Set("pa nu mn gp dt he pr sh si as tk cx fi pp op re od fx jo tr wr cf gr gi".split(" ")); // loại bài trong kho
 function clean(o){ // dữ liệu đọc về luôn được ép kiểu trước khi dùng
   const r=blank(); if(!o||typeof o!="object")return r; r.rs=num(o.rs);
   for(const k in o.ans||{})if(QM[k])r.ans[k]={ok:o.ans[k].ok?1:0,n:num(o.ans[k].n,1),t:num(o.ans[k].t)};
@@ -23,7 +23,7 @@ function clean(o){ // dữ liệu đọc về luôn được ép kiểu trước
   r.tests=(Array.isArray(o.tests)?o.tests:[]).map(x=>({t:num(x.t),l:num(x.l),r:num(x.r),ok:num(x.ok),n:num(x.n),k:x.k=="S"||x.k=="W"?x.k:""}));
   for(const k in o.sw||{})if(TM[k])r.sw[k]={s:lim(o.sw[k].s,0,100,0),n:num(o.sw[k].n,1),t:num(o.sw[k].t)};
   for(const k in o.bk||{})if(/^[a-z]{2}:[a-z0-9-]+$/.test(k)&&BANK_KEYS.has(k.slice(0,2)))r.bk[k]=num(o.bk[k]);
-  const e=o.pet;if(e&&typeof e=="object"){r.pet={t:num(e.t),name:String(e.name||"").trim().slice(0,14)||"Tíc",own:{},wear:{}};
+  const e=o.pet;if(e&&typeof e=="object"){r.pet={t:num(e.t),name:String(e.name||"").trim().slice(0,14).replace(/^Tíc$/,"")||"Bông",own:{},wear:{}};
     for(const k in e.own||{})if(ITEMS[k])r.pet.own[k]=1;for(const k in SLOTS){const i=e.wear?.[k];if(ITEMS[i]?.s==k&&(r.pet.own[i]||!ITEMS[i].p))r.pet.wear[k]=i}if(!r.pet.wear.room)r.pet.wear.room="r0"}
   for(const k in r.best)r.best[k]=lim(o.best?.[k],0,9999,0);
   const s=o.set||{};r.set={t:num(s.t),goal:lim(s.goal,5,200,20),start:lim(s.start,10,990,400),target:s.start?lim(s.target,10,990,750):Math.max(750,num(s.target)),ts:lim(s.ts,10,200,140),tw:lim(s.tw,10,200,140),exam:/^\d{4}-\d\d-\d\d$/.test(s.exam)?s.exam:""};
@@ -155,7 +155,7 @@ function plan(){
    {h:"Từ vựng",s:du?`${du} từ đến hạn ôn`:"10 từ mới",ok:cd>=10,b:`data-do="cards"`},kr("L",pk("L")),kr("R",pk("R")),kr(sk,ty),
    {h:"Luyện đề",s:`Part ${pt}: ${PARTS[pt].name.toLowerCase()}`,ok:n("L")+n("R")>=5,b:`data-do="part" data-v="${pt}"`}];
 }
-const KPLAN=[{L:["pa","nu","mn"],R:["cx","re","fi"],S:["pr","sh","si"],W:["od","fx"]},{L:["gp","he","dt"],R:["pp","re"],S:["si","as"],W:["fx","jo","tr"]},{L:["dt","he"],R:["op","re"],S:["as","tk"],W:["jo","tr","wr"]},{L:["he","dt"],R:["re","op"],S:["tk","as"],W:["wr","tr"]}];
+const KPLAN=[{L:["pa","nu","mn"],R:["gr","cf","cx","gi","re","fi"],S:["pr","sh","si"],W:["od","fx"]},{L:["gp","he","dt"],R:["pp","gr","cf","re","gi"],S:["si","as"],W:["fx","jo","tr"]},{L:["dt","he"],R:["op","re"],S:["as","tk"],W:["jo","tr","wr"]},{L:["he","dt"],R:["re","op"],S:["tk","as"],W:["wr","tr"]}];
 function home(){
   const pl=plan(),left=pl.filter(x=>!x.ok).length,first=pl.find(x=>!x.ok),st=streak(),wr=wrongUnits().length,seen=QS.filter(q=>P.ans[q.id]).length+TASKS.filter(t=>P.sw[t.id]).length,pi=phaseNo();
   let ex="";if(P.set.exam){const n=Math.round((new Date(P.set.exam+"T00:00")-new Date(dkey()+"T00:00"))/DAY);ex=n>0?`Còn ${n} ngày đến kỳ thi.`:n==0?"Hôm nay là ngày thi. Chúc bạn làm bài tốt!":""}
@@ -165,7 +165,7 @@ function home(){
   <ul class="todo">${pl.map(x=>`<li><span class="bub ${x.ok?"ok":""}" role="img" aria-label="${x.ok?"Đã xong":"Chưa làm"}"></span><div style="flex:1"><h3>${x.h}</h3><p class="soft small">${x.s}</p></div><button class="btn ${x==first?"go":""}" ${x.b}>${x.ok?"Làm thêm":"Bắt đầu"}</button></li>`).join("")}
   <li><div style="flex:1"><h3>Giải lao với ${nm()}</h3><p class="soft small">Đấu nối chữ: time → end → door</p></div><button class="btn" data-do="game" data-v="c">Chơi</button></li>
   <li><div style="flex:1"><h3>Sổ câu sai</h3><p class="soft small">${wr?`${wr} bài có câu cần làm lại`:"Chưa có câu sai nào"}</p></div><button class="btn" data-do="wrong" ${wr?"":"disabled"}>Làm lại</button></li></ul>
-  <div class="pal big2">${lamb(left?"hi":"yay",165)}<div class="say2">${left?left==pl.length?`Mình là ${nm()}. Bắt đầu với ${first.h.toLowerCase()} nhé, ${first.s.toLowerCase()}.`:`Bạn làm tốt lắm! Tiếp theo là ${first.h.toLowerCase()}.`:`Xong hết rồi! ${nm()} tự hào về bạn, mai gặp lại nhé.`}<br><a href="#nha-tho">Chăm ${nm()} và thay đồ</a></div></div></div>
+  <div class="pal big2">${lamb(left?"hi":"yay",165)}<div class="say2">${left?left==pl.length?`Mình là ${nm()}. Bắt đầu với ${first.h.toLowerCase()} nhé, ${first.s.toLowerCase()}.`:`Bạn làm tốt lắm! Tiếp theo là ${first.h.toLowerCase()}.`:`Xong hết rồi! ${nm()} tự hào về bạn, mai gặp lại nhé.`}<br><a href="#nha-tho">Đặt tên, thay đồ cho ${nm()}</a></div></div></div>
   <div class="sheet"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Phiếu trả lời Luyện đề</h2><span>${seen}/${QS.length+TASKS.length} câu</span></div>
   ${Object.keys(PARTS).map(p=>row(`Part ${p}`,PARTS[p].name,QS.filter(q=>q.part==p).map((q,i)=>{const a=P.ans[q.id];return`<button class="bub ${a?a.ok?"ok":"no":""}" data-do="unit" data-v="${q.u}" aria-label="Part ${p} câu ${i+1}, ${a?a.ok?"đúng":"sai":"chưa làm"}">${a&&!a.ok?"":i+1}</button>`}).join(""))).join("")}
   ${["S","W"].map(k=>row(SK_NAME[k],k=="S"?"Speaking":"Writing",tasksOf(k).map((t,i)=>{const a=P.sw[t.id];return`<button class="bub ${a?a.s>=60?"ok":"no":""}" data-do="task" data-v="${t.id}" aria-label="${SK_NAME[k]} ${i+1}: ${t.title}, ${a?a.s+"%":"chưa làm"}">${a&&a.s<60?"":i+1}</button>`}).join(""))).join("")}
@@ -178,14 +178,14 @@ const CHEER=["Trễ rồi, trễ rồi! À không, vẫn còn kịp học thêm 
 const roomSvg=(wear,mood)=>`<svg viewBox="0 0 320 220" class="roomv" role="img" aria-label="Phòng của ${nm()}">${ITEMS[wear.room].d}<svg x="58" y="22" width="204" height="204" viewBox="0 0 200 200">${petSvg(stage(),wear,mood)}</svg></svg>`;
 function petRoom(){
   const e=earned(),c=coins(),st=stage(),nx=STAGES[st+1],t=ITEMS[TRY],w=t?{...P.pet.wear,[t.s]:TRY}:P.pet.wear,g=SAYS_||{m:"hi",t:`Chào bạn, mình là ${nm()}. Chạm vào mình nhé!`};
-  return`<section class="stackv"><h1>Phòng của ${nm()}</h1><div class="nest"><div class="stick"><button class="stagev" data-do="petpat" aria-label="Chạm vào ${nm()}">${roomSvg(w,t?"yay":g.m)}</button>
+  return`<section class="stackv"><h1>Phòng của ${nm()}</h1><label for="petname" class="named">Đặt tên cho thỏ<input id="petname" maxlength="14" autocomplete="off" placeholder="Bông" value="${nm()}"></label><div class="nest"><div class="stick"><button class="stagev" data-do="petpat" aria-label="Chạm vào ${nm()}">${roomSvg(w,t?"yay":g.m)}</button>
   ${t?`<div class="why row" role="status"><b style="flex:1 1 160px">Đang thử: ${t.n}</b>${c>=t.p?`<button class="btn go" id="petbuy" data-do="petbuy">Đổi ${t.p} điểm</button>`:`<span>Cần thêm ${t.p-c} điểm</span>`}<button class="btn" data-do="petoff">Bỏ ra</button></div>`:`<div class="why" role="status">${g.t}</div>`}</div>
   <div class="stackv closet"><div class="row" style="justify-content:space-between"><h2>Tủ đồ</h2><b class="coin">${petStar}${c} điểm</b></div><p class="soft small">Mỗi lượt làm bài, ôn từ hay chơi được 1 điểm. Đủ ${DAYN} lượt một ngày được thưởng ${BONUS} điểm.</p>
   <div class="kinds" role="group" aria-label="Loại đồ">${Object.entries(SLOTS).map(([k,n])=>`<button data-do="petslot" data-v="${k}" aria-pressed="${k==RS}">${n}</button>`).join("")}</div>
   <div class="shop">${Object.entries(ITEMS).filter(([,x])=>x.s==RS).map(([k,x])=>{const own=P.pet.own[k]||!x.p,on=P.pet.wear[RS]==k;return`<button data-do="petitem" data-v="${k}" aria-pressed="${TRY==k||(!TRY&&on)}">${RS=="room"?`<svg viewBox="0 0 320 220" width="110" aria-hidden="true">${x.d}</svg>`:petSvg(3,{[RS]:k},"hi",96)}<b>${x.n}</b><span class="small">${on?"Đang dùng":own?"Đã có":`${x.p} điểm`}</span></button>`}).join("")}</div></div>
   <div class="stackv info"><div><h2>${STAGES[st][1]}</h2><div class="bar" style="margin:8px 0"><i style="width:${nx?pct(e-STAGES[st][0],nx[0]-STAGES[st][0]):100}%"></i></div><p class="small soft">${nx?`Còn ${nx[0]-e} điểm học nữa là lớn thành ${nx[1].toLowerCase()}. Đổi đồ không làm ${nm()} nhỏ lại.`:`${nm()} đã lớn hết cỡ nhờ bạn!`}</p></div>
   <div class="grow" aria-hidden="true">${STAGES.map((x,i)=>`<span class="${i<=st?"":"dim"}">${petSvg(i,{body:"gi"},"hi",58)}<span class="small">${x[0]}</span></span>`).join("")}</div>
-  <label for="petname">Tên thỏ<input id="petname" maxlength="14" autocomplete="off" value="${nm()}"></label></div></div></section>`;
+  </div></div></section>`;
 }
 const petStar=`<svg viewBox="-11 -11 22 22" width="20" height="20" aria-hidden="true">${star5(0,0,1,"#f5b83d")}</svg> `;
 const petSave=()=>{P.pet.t=Date.now();save()};
@@ -641,6 +641,7 @@ const pairs=grp(PAIRS,a=>({a})),nums=grp(NUMS,a=>({a})),says=grp(SAYS,a=>({q:a[0
  talk1=grp(TALK1,a=>({ti:a[0],q:a[1],h:a[2].split(" / "),m:[a[3]],g:""})),para=grp(PARA,a=>({a})),joins=grp(JOINS,a=>({a})),paras=grp(PARAS,a=>({ti:a[0],a:a.slice(1)})),
  writes=WRITES.trim().split("\n").map((l,id)=>{const[g,x]=l.split("@"),a=x.split("|");return{id,g,ti:a[0],q:a[1],h:a[2].split(" / "),m:[nl(a[3])],min:+a[4]}}),
  hears=HEARS.map((x,id)=>({...x,id,ti:x.title,g:LVN[x.lv]})).sort((a,b)=>a.lv-b.lv),reads=READS.map((x,id)=>({...x,id,ti:x.title,g:LVN[x.lv]})).sort((a,b)=>a.lv-b.lv),wds=WORDS.map(w=>({...w,g:VOCAB[w.topic].topic}));
+const mixups=grp(MIXUPS,a=>({a})).flatMap(x=>[0,1].map(k=>({...x,k,id:x.id*2+k}))),grams=grp(GRAMS,a=>({a})),preps=grp(PREPS,a=>({a})),gap5=t=>t.replace("___","_____");
 const gapW=wds.filter(w=>exact(w).test(w.ex));
 const others=(w,f,n)=>{const s=new Set([norm(f(w))]),r=[];for(const x of shuf(WORDS.filter(x=>x.pos==w.pos&&x.topic!=w.topic))){const k=norm(f(x));if(!s.has(k)){s.add(k);r.push(f(x))}if(r.length==n)break}return r};
 const mc=(right,wrong,o)=>{const l=shuf([right,...wrong]);return{t:"mc",o:l,a:l.indexOf(right),...o}};
@@ -660,6 +661,9 @@ as:{sk:"S",n:"Trả lời câu hỏi hằng ngày",d:"Nghe câu hỏi, trả l�
 tk:{sk:"S",n:"Nói một phút",d:"Nói liên tục về một chủ đề theo dàn ý gợi sẵn.",x:talk1,cap:1,pick:1,mk:x=>({t:"open",q:x.q,h:x.h,m:x.m,sec:60,long:1})},
 cx:{sk:"R",n:"Đoán nghĩa từ trong câu",d:"Đọc câu và chọn nghĩa của từ in đậm.",gl:"Chủ đề",x:gapW,mk:w=>mc(w.vi,others(w,x=>x.vi,3),{big:"Từ in đậm nghĩa là gì?",show:spot(w,m=>`<b style="color:var(--rose)">${m}</b>`),e:w.exVi})},
 fi:{sk:"R",n:"Chọn từ điền vào câu",d:"Có bản dịch để dựa vào. Chọn từ tiếng Anh đúng cho chỗ trống.",gl:"Chủ đề",x:gapW,mk:w=>mc(w.w,others(w,x=>x.w,3),{show:hole(w),sub:w.exVi,en:1,e:`<b lang="en">${w.w}</b> <span class="soft">${w.ipa}</span>: ${w.vi}`})},
+cf:{sk:"R",n:"Phân biệt từ dễ nhầm",d:"Chọn đúng giữa hai từ hay lẫn như affect và effect, borrow và lend.",gl:"Kiểu nhầm",x:mixups,mk:x=>mc(x.a[x.k],[x.a[1-x.k]],{show:gap5(x.a[3+x.k]),big:"Chọn từ đúng",en:1,e:x.a[2]})},
+gr:{sk:"R",n:"Ngữ pháp cơ bản",d:"Câu ngắn, mỗi câu một điểm ngữ pháp, có giải thích ngay.",gl:"Điểm ngữ pháp",x:grams,mk:x=>mc(x.a[1],x.a.slice(2,4),{show:gap5(x.a[0]),en:1,e:x.a[4]})},
+gi:{sk:"R",n:"Giới từ",d:"12 giới từ hay gặp: at, in, on, to, from, by, with, for...",gl:"Giới từ",x:preps,mk:x=>mc(x.a[1],x.a.slice(2,4),{show:gap5(x.a[0]),en:1,e:x.a[4]})},
 pp:{sk:"R",n:"Tìm câu cùng nghĩa",d:"Nhận ra một ý được nói bằng cách khác.",x:para,mk:x=>mc(x.a[1],x.a.slice(2,4),{show:x.a[0],big:"Câu nào cùng nghĩa?",en:1,e:x.a[4]})},
 op:{sk:"R",n:"Sắp xếp thành đoạn văn",d:"Dựa vào từ nối và đại từ để xếp các câu theo đúng thứ tự.",x:paras,cap:3,pick:1,mk:x=>({t:"order",ti:x.ti,parts:x.a,col:1})},
 re:{sk:"R",n:"Đọc hiểu",d:"Tin nhắn, email, truyện ngắn, bài báo. Có câu hỏi về ý chính, chi tiết, suy luận.",gl:"Độ khó",x:reads,cap:2,pick:1,mk:x=>({t:"pass",ti:x.ti,text:x.text,qs:pq(x)})},
@@ -865,7 +869,7 @@ main.addEventListener("change",e=>{const t=e.target;
   if(t.id.startsWith("fc-")){FC[t.id.slice(3)]=t.value;write("toeic-fc",FC);$("#fcmsg").textContent=""}
   if(t.id.startsWith("kf-")){KF[t.id.slice(3)]=t.value;write("toeic-kho",KF);render()}
   if(t.id.startsWith("kg-")){KF.g[t.dataset.k]=t.value;write("toeic-kho",KF);render()}
-  if(t.id=="petname"){P.pet.name=t.value.trim().slice(0,14)||"Tíc";petSave();render()}
+  if(t.id=="petname"){P.pet.name=t.value.trim().slice(0,14)||"Bông";petSave();render()}
   if(t.id=="topic"){topic=+t.value;find="";shown=40;render()}
   if(t.id=="lv"){lv=t.value;write("toeic-chain",lv);startGame("c")}
   if(t.id=="rate"){rate=+t.value;write("toeic-rate",rate);try{if(playing)tts?.setRate(rate)}catch{}}

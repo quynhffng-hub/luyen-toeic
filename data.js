@@ -281,7 +281,22 @@ There is very ------- information available about the product.|little|few|many|s
 ------- of the two printers is working properly.|Neither|None|All|Every|Từ hạn định|Nói về hai vật và động từ số ít "is": Neither. "None" và "All" dùng cho ba trở lên.
 The company will ------- a survey to learn what customers want.|conduct|contain|consist|convince|Từ vựng|Cụm cố định "conduct a survey": tiến hành khảo sát.
 Please read the instructions ------- before using the machine.|thoroughly|hardly|nearly|formerly|Từ vựng|"đọc kỹ": thoroughly. "hardly" là hầu như không, "nearly" là gần như, "formerly" là trước đây.
-Sales have increased ------- since the new website was launched.|significantly|significant|significance|signify|Từ loại|Bổ nghĩa cho động từ "have increased" cần trạng từ: significantly.`;
+Sales have increased ------- since the new website was launched.|significantly|significant|significance|signify|Từ loại|Bổ nghĩa cho động từ "have increased" cần trạng từ: significantly.
+All visitors must ------- their identification at the front gate.|present|presenting|presented|to present|Trợ động từ|Sau "must" là động từ nguyên mẫu không "to": present.
+Employees ------- wear formal clothes on Fridays, although many still choose to do so.|do not have to|must not|cannot|had better not|Trợ động từ|Nhiều người vẫn chọn mặc nên đây là việc không bắt buộc: do not have to.
+Once the repairs are complete, the plant will ------- operate at full capacity.|be able to|can|able to|could|Trợ động từ|Sau "will" không dùng can; dùng be able to.
+You had better ------- the contract carefully before you sign it.|read|to read|reading|have read|Trợ động từ|had better + động từ nguyên mẫu.
+The technician suggested that the noise ------- be coming from the fan.|might|ought|has|able|Trợ động từ|Suy đoán không chắc chắn: might be. "ought" phải có "to".
+The hotel can store your ------- until your flight this evening.|luggage|luggages|a luggage|luggage's|Danh từ đếm được|"luggage" không đếm được: không thêm s, không dùng a.
+The company received a large ------- of applications for the position.|number|amount|much|deal|Danh từ đếm được|"applications" đếm được số nhiều nên dùng a large number of.
+Very ------- information was given about the reason for the delay.|little|few|many|a few|Danh từ đếm được|"information" không đếm được nên dùng little.
+Our consultant offered two useful ------- of advice on reducing waste.|pieces|piece|advices|numbers|Danh từ đếm được|"advice" không đếm được, muốn đếm dùng pieces of advice.
+All of the new laboratory ------- has been tested and approved.|equipment|equipments|machines|devices|Danh từ đếm được|Động từ "has" số ít nên cần danh từ không đếm được: equipment.
+Passengers are reminded ------- to leave their bags unattended.|not|no|never to|don't|Phủ định|Phủ định của to V: not to leave.
+There were hardly ------- seats left when we arrived at the seminar.|any|no|none|some|Phủ định|"hardly" đã mang nghĩa phủ định nên đi với any.
+------- of the two proposals was approved by the board.|Neither|None|Nobody|No|Phủ định|Có hai đề xuất và cả hai đều không: neither.
+Because of the storm, the ferry did not ------- the harbor until noon.|leave|left|leaves|leaving|Phủ định|Sau "did not" là động từ nguyên mẫu.
+The new model ------- needs repairs, which is why customers recommend it.|seldom|does not|always|no|Phủ định|Khách khen nên máy ít khi phải sửa: seldom. Đứng trước "needs" không dùng "does not".`;
 
 const P6 = [
 {title:"Thư báo gia hạn thẻ thư viện",text:`To: Members of Riverside Library
