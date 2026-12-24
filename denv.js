@@ -79,6 +79,29 @@ Vegetarian meals: tell Joe Lim by September 6`,"Hello, this is Beth from the sal
 OP("Which has a greater influence on success at work: talent or hard work?",
 "In my opinion, hard work has a greater influence on success than talent. First, hard work helps people improve every day. For example, when I started my job, my English was poor. A colleague of mine was naturally good at languages, but she never practiced. I studied for thirty minutes every evening, and after a year, my manager asked me to speak with foreign clients. Second, people trust those who work hard. A talented person who misses deadlines causes problems for the whole team. Talent can help at the beginning, but I believe effort matters more in the long term.")]);
 
+add("S4",4,20,[
+RD("Welcome to the Maple Hill Farmers' Market, open every Sunday from seven until noon. This morning, you will find fresh strawberries, warm bread, and honey from local bees. At ten o'clock, Chef Dana Ruiz will show you how to make a simple summer soup. Bring your own bag, and receive a free apple!"),
+RD("Thank you for joining today's training session. Over the next two hours, we will discuss how to greet callers, answer difficult questions, and record important details. Although you will receive a printed guide, I encourage you to take notes. After a short break, you will practice with a partner, a telephone, and a timer."),
+PC("diner","This picture was taken in a restaurant. There are no people in it. In the foreground, there are two tables with white tablecloths, and there are two wooden chairs at each one. On the tables, I can see plates, glasses, and small vases with flowers. In the background, there are two pictures on a pink wall. One shows some mountains, and the other shows the sun. A red lamp is hanging from the ceiling. I think the restaurant will open soon because everything is ready."),
+PC("harbor","This picture was taken at a harbor on a sunny day. In the foreground, there is a long wooden dock. Three small boats are tied to it. The first one is red, the second one is white, and the last one is yellow. Behind the boats, the water is blue and calm. In the background, I can see some green hills and a red and white lighthouse on the right. There are no people in the picture. It looks like a peaceful place for a vacation."),
+RS("Imagine that a language school is doing a survey about learning English. You have agreed to take part in a telephone interview.",
+["How long have you been learning English, and where do you study?","When was the last time you spoke English with someone?","What is the best way to remember new words? Why?"],
+["I have been learning English for about six years, and I mostly study at home.","The last time was on Monday, when a tourist asked me how to get to the bus station.","I think the best way is to use new words in short sentences. If I only read a list, I forget the words the next day. For example, last week I learned the word \"receipt,\" so I said \"May I have a receipt?\" every time I bought something. Now I can remember it easily."]),
+IN(`Fairview Film Festival: Program
+June 21 to June 23 · Fairview Cinema
+
+Fri., June 21    7:00 P.M.    "Paper Boats" (family film)
+Sat., June 22    3:00 P.M.    Talk: How Sound Is Made for Film (Greta Holm)
+Sat., June 22    8:00 P.M.    "The Last Orchard" (drama)
+Sun., June 23    2:00 P.M.    "Tiny Giants" (family film)
+Sun., June 23    6:00 P.M.    Prize ceremony
+
+Tickets: $9 per film, talks are free`,"Hi, I heard about the film festival, and I'd like to ask you a few questions.",
+["Where is the festival being held, and how many days does it last?","I'd like to attend the talk by Greta Holm. I need to buy a nine-dollar ticket for that, don't I?","I want to bring my children. Could you tell me about the family films?"],
+["The festival is being held at the Fairview Cinema, and it lasts three days, from June twenty-first to June twenty-third.","No, you don't need a ticket. The films are nine dollars each, but the talks are free.","Certainly. There are two family films. The first is \"Paper Boats,\" on Friday, June twenty-first, at seven P.M. The second is \"Tiny Giants,\" on Sunday, June twenty-third, at two in the afternoon. Tickets are nine dollars for each film."]),
+OP("Do you agree or disagree with the following statement? It is better to travel with a detailed plan than without one.",
+"I agree that it is better to travel with a detailed plan, for two reasons. First, a plan saves time. For example, when I went to Da Nang last year, I wrote down the opening hours of every museum. My friends and I never had to wait or turn back. Second, a plan helps me control my spending. If I book my hotel and train early, I usually get a better price, and I know how much money I have left for food. Some people say that plans are boring, but I always leave one afternoon free for surprises. That way, I have the best of both.")]);
+
 add("W1",1,60,[
 ST("truck","load / truck","Two workers are loading some boxes into a truck."),
 ST("diner","flowers / table","There are some flowers on each table in the restaurant."),
@@ -165,4 +188,33 @@ In addition, this change makes life harder for some groups of people. Young cust
 On the other hand, I admit that technology is useful in some situations. I like buying train tickets on my phone, and I do not want to wait in line for simple things. In my view, the best solution is to use both. Machines can do the easy tasks, and employees can have more time for customers who really need them.
 
 In conclusion, I believe that it is a mistake to replace people with technology completely. Customers with difficult problems need a person who can think, and many people need patience and kindness. Companies should remember that good service is not only about speed.`)]);
+
+add("W4",4,60,[
+ST("kitchen","chef / hat","A chef in a white hat is cooking something in a large pot."),
+ST("sweep","broom / in front of","A woman is using a broom in front of a shop."),
+ST("garden","tree / carefully","A woman is carefully planting a small tree in the garden."),
+ST("shake","folder / behind","A woman with a yellow folder is standing behind one of the men."),
+ST("artist","sleep / while","A cat is sleeping on a stool while a woman is painting a picture."),
+ML(`From: Lydia Stone, Stone Photography
+To: Applicants
+Subject: Part-time assistant
+
+Thank you for your interest in the position of part-time assistant. Before I arrange interviews, I would like to know a little more about you. Please tell me about your experience and when you are able to work. You may also ask me about the job.`,"Respond to the e-mail as an applicant. In your e-mail, describe ONE experience, explain WHEN you can work, and ask ONE question.",
+"Dear Ms. Stone,\n\nThank you for your reply. I am very interested in working at your studio.\n\nLast year, I helped a photographer at two weddings. I carried the lights, organized the guests for group pictures, and made sure that nothing was left behind. I learned a lot about staying calm when everyone is in a hurry.\n\nI study in the mornings, so I am able to work from Monday to Friday after two o'clock. I am also free all day on weekends.\n\nI have one question. Will I need to bring my own camera?\n\nI look forward to hearing from you.\n\nSincerely,\nMai Dang"),
+ML(`From: Hillside Hotel
+To: Recent guests
+Subject: Your stay with us
+
+Thank you for staying at the Hillside Hotel. We are always trying to improve, and we would be grateful to hear about your visit. What did you enjoy, and what could we do better?`,"Respond to the e-mail as a guest. In your e-mail, mention ONE thing that you enjoyed, describe ONE problem, and make ONE suggestion.",
+"Dear Hillside Hotel,\n\nMy husband and I stayed at your hotel from 3 to 6 August. We especially enjoyed the breakfast on the terrace. The fruit was fresh, and the view of the valley was wonderful.\n\nHowever, there was one problem. Our room was next to the elevator, and we could hear it all night. We asked for a different room, but the hotel was full, so we did not sleep well on the first two nights.\n\nMay I make a suggestion? You could leave a pair of earplugs in the rooms near the elevator. It would cost very little, and guests would appreciate it.\n\nThank you for asking for our opinion. We hope to visit you again.\n\nBest regards,\nThu Ha Nguyen"),
+ES("Do you agree or disagree with the following statement? People learn more from their mistakes than from their successes.",
+`Nobody likes to make mistakes. We feel embarrassed, and we often try to forget what happened. Nevertheless, I agree that people learn more from their mistakes than from their successes. There are two main reasons why I hold this opinion.
+
+First, mistakes make us stop and think. When something goes well, we are happy, and we rarely ask why it worked. When something goes wrong, we look for the reason. For example, I once gave a presentation to a group of customers without checking the computer first. The slides did not open, and I had to speak for twenty minutes without any pictures. I was so nervous that I forgot half of my ideas. After that day, I made a list of things to check before every presentation, and I have used it ever since. I had given five successful presentations before, but none of them had taught me to prepare so carefully.
+
+Second, mistakes make us stronger and more patient with other people. A person who has always succeeded may be afraid to try something new. In contrast, a person who has failed and recovered knows that it is not the end of the world. My uncle is a good example. His first restaurant closed after only one year because he had chosen a street with very few visitors. It was a painful experience. However, when he opened his second restaurant, he spent three months studying the area. It has been full almost every evening for ten years. He also helps young cooks who want to start a business, because he understands their fears.
+
+Of course, success is important, too. It gives us confidence and shows us that our hard work has value. If people only failed, they would probably give up. I also believe that a mistake is useful only if we are honest about it. A person who blames others will repeat the same mistake.
+
+In conclusion, I agree that mistakes teach us more than successes do. They force us to find reasons, and they make us braver and kinder. Instead of hiding our mistakes, we should talk about them, so that other people can learn from them as well.`)]);
 }
