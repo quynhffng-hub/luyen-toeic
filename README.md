@@ -17,8 +17,9 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `words.js` | Từ vựng mở rộng |
 | `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
 | `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
-| `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình, linh vật Bông |
+| `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình |
 | `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
+| `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |
 | `build.py` | Gộp thành một tệp `luyen-toeic.html` để gửi hoặc mở ngoại tuyến |
 

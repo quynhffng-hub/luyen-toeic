@@ -59,22 +59,6 @@ desk:{vi:"Tranh một bàn làm việc",desc:"In an office, a man in a blue shir
 };
 const scene=k=>svg(SCENES[k].art(),SCENES[k].vi);
 
-/* ---------- Linh vật: cừu kẹo bông "Bông" (vẽ riêng cho app) ---------- */
-// mood: hi (chào), yay (vui), oops (tiếc)
-const lamb=(mood="hi",w=150)=>{
-  const c="#8a4a63",eye={hi:ci(82,96,5.5,c)+ci(118,96,5.5,c)+ci(84,94,1.8,"#fff")+ci(120,94,1.8,"#fff"),yay:ln("M75 98q7-10 14 0M111 98q7-10 14 0",c,4),oops:ln("M76 93q6 6 13 4M124 93q-6 6-13 4",c,4)}[mood];
-  return `<svg viewBox="0 0 200 200" width="${w}" height="${w}" role="img" aria-label="Cừu Bông">
-  <ellipse cx="100" cy="190" rx="54" ry="6" fill="#f3a9c3" opacity=".45"/>${bx(76,164,15,25,"#e9b8a0",7)}${bx(109,164,15,25,"#e9b8a0",7)}
-  ${[[66,142,22],[134,142,22],[82,160,20],[118,160,20],[100,140,34]].map(a=>ci(...a,"#ffdbe7")).join("")}
-  <ellipse cx="46" cy="92" rx="21" ry="10" transform="rotate(24 46 92)" fill="#f6cdb8"/><ellipse cx="154" cy="92" rx="21" ry="10" transform="rotate(-24 154 92)" fill="#f6cdb8"/>
-  <ellipse cx="100" cy="96" rx="45" ry="39" fill="#fff1e4"/>
-  ${[[64,66,18],[82,50,20],[104,44,21],[126,52,19],[138,68,16],[100,62,20]].map(a=>ci(...a,"#ffc6da")).join("")}${ln("M92 48q10-9 16 1t-8 10",'#f7a3c0',4)}
-  ${ci(70,110,8,"#ffb7c9")}${ci(130,110,8,"#ffb7c9")}${eye}<path d="M95 105h10l-5 6z" fill="#d9809d"/>${ln(mood=="oops"?"M93 119q7-6 14 0":"M91 114q5 6 9 0q4 6 9 0",c,3)}
-  ${mood=="yay"?ln("M62 144L36 120M138 144L164 120","#ffdbe7",15)+ci(35,119,8,"#e9b8a0")+ci(165,119,8,"#e9b8a0")+`<path d="M24 60l4 9 10 1-8 6 3 10-9-5-9 5 3-10-8-6 10-1zM176 50l4 9 10 1-8 6 3 10-9-5-9 5 3-10-8-6 10-1z" fill="#ffe08a"/>`:`<g transform="rotate(18 156 140)">${bx(150,104,13,58,"#ffe08a",2)}${bx(150,96,13,10,"#f58fb3",3)}<path d="M150 162h13l-6.500 13z" fill="#f6cdb8"/></g>`+ln("M136 146L154 142","#ffdbe7",15)+ci(156,141,8,"#e9b8a0")}
-  </svg>`;
-};
-const pal=(mood,text,w=84)=>`<div class="pal">${lamb(mood,w)}<div class="say2">${text}</div></div>`;
-
 /* ---------- Part 1 ---------- */
 [["meeting",["A woman is pointing at a chart.","A woman is closing a window.","They are carrying a table.","Some chairs are being painted."],"Người phụ nữ đứng chỉ vào biểu đồ. Có cửa sổ và bàn trong tranh nhưng không ai đóng cửa hay khiêng bàn."],
 ["cafe",["A cup is being handed to a customer.","The customer is wiping the counter.","A lamp is being repaired.","The café is empty."],"\"is being handed\" (bị động tiếp diễn) tả đúng hành động đang diễn ra: nhân viên đưa cốc cho khách."],
