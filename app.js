@@ -1,7 +1,7 @@
 {
 const $=s=>document.querySelector(s), main=$("#main");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const QS=UNITS.flatMap(u=>u.qs), UM=Object.fromEntries(UNITS.map(u=>[u.id,u])), QM=Object.fromEntries(QS.map(q=>[q.id,q]));
+const AQ=UNITS.flatMap(u=>u.qs), QS=UNITS.filter(u=>!u.ex).flatMap(u=>u.qs), UM=Object.fromEntries(UNITS.map(u=>[u.id,u])), QM=Object.fromEntries(AQ.map(q=>[q.id,q])); // AQ có thêm câu chỉ dùng trong đề thi thử
 const WORDS=VOCAB.flatMap(t=>t.words), L="ABCD", DAY=864e5, GAP=[0,1,3,7,14,30,60];
 const dkey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const back=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
@@ -15,12 +15,13 @@ const TM=Object.fromEntries(TASKS.map(t=>[t.id,t]));
 const num=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const lim=(x,a,b,d)=>Math.min(b,Math.max(a,num(x??d,d)||d));
 const BANK_KEYS=new Set("pa nu mn gp dt he pr sh si as tk cx fi pp op re od fx jo tr wr cf gr gi".split(" ")); // loại bài trong kho
+const exName=e=>e=="f"?"Đề đầy đủ":Object.hasOwn(EXAMS,e)?EXAMS[e].name:"";
 function clean(o){ // dữ liệu đọc về luôn được ép kiểu trước khi dùng
   const r=blank(); if(!o||typeof o!="object")return r; r.rs=num(o.rs);
   for(const k in o.ans||{})if(QM[k])r.ans[k]={ok:o.ans[k].ok?1:0,n:num(o.ans[k].n,1),t:num(o.ans[k].t)};
   for(const k in o.cards||{})r.cards[k]={b:Math.min(6,Math.max(0,num(o.cards[k].b))),due:num(o.cards[k].due),t:num(o.cards[k].t)};
   for(const k in o.days||{})if(/^\d{4}-\d\d-\d\d$/.test(k))r.days[k]=num(o.days[k]);
-  r.tests=(Array.isArray(o.tests)?o.tests:[]).map(x=>({t:num(x.t),l:num(x.l),r:num(x.r),ok:num(x.ok),n:num(x.n),k:x.k=="S"||x.k=="W"?x.k:""}));
+  r.tests=(Array.isArray(o.tests)?o.tests:[]).map(x=>({t:num(x.t),l:num(x.l),r:num(x.r),ok:num(x.ok),n:num(x.n),k:x.k=="S"||x.k=="W"?x.k:"",e:exName(x.e)?String(x.e):""}));
   for(const k in o.sw||{})if(TM[k])r.sw[k]={s:lim(o.sw[k].s,0,100,0),n:num(o.sw[k].n,1),t:num(o.sw[k].t)};
   for(const k in o.bk||{})if(/^[a-z]{2}:[a-z0-9-]+$/.test(k)&&BANK_KEYS.has(k.slice(0,2)))r.bk[k]=num(o.bk[k]);
   const e=o.pet;if(e&&typeof e=="object"){r.pet={t:num(e.t),name:String(e.name||"").trim().slice(0,14).replace(/^Tíc$/,"")||"Bông",own:{},wear:{}};
@@ -117,11 +118,11 @@ const icon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="
 /* ---------- Trạng thái phiên ---------- */
 let S=null, F=null, W=null, G=null, D=null, topic=-1, find="", shown=40, FC=null, clock=0;
 const keep=()=>write(SK,S);
-function start(ids,mode="practice",title=""){
-  hush();endG();F=W=null;S={mode,title,ids,i:0,picks:{},played:{},show:{},end:mode=="test"?Date.now()+25*6e4:0,done:false};keep();render(true);
+function start(ids,mode="practice",title="",min=25,ex=""){
+  hush();endG();F=W=null;S={mode,title,ids,i:0,picks:{},played:{},show:{},end:mode=="test"?Date.now()+min*6e4:0,ex,done:false};keep();render(true);
 }
 function stopSession(){hush();S=null;keep();render(true)}
-const fresh=part=>{const seen=u=>u.qs.every(q=>P.ans[q.id]);const a=UNITS.filter(u=>u.part==part);return[...shuf(a.filter(u=>!seen(u))),...shuf(a.filter(seen))]};
+const fresh=part=>{const seen=u=>u.qs.every(q=>P.ans[q.id]);const a=UNITS.filter(u=>u.part==part&&!u.ex);return[...shuf(a.filter(u=>!seen(u))),...shuf(a.filter(seen))]};
 const SIZE={1:6,2:10,3:3,4:3,5:10,6:2,7:2};
 const sessQs=()=>S.ids.flatMap(i=>UM[i].qs);
 function finish(){
@@ -129,7 +130,7 @@ function finish(){
   if(S.mode=="test"){
     q.forEach(x=>{if(S.picks[x.id]!=null)record(x,S.picks[x.id]===x.a)});
     const sc=sec=>{const a=q.filter(x=>PARTS[x.part].sec==sec);return Math.round((5+490*a.filter(x=>S.picks[x.id]===x.a).length/a.length)/5)*5};
-    S.res={t:Date.now(),l:sc("L"),r:sc("R"),ok:ok.length,n:q.length};P.tests.push(S.res);save();
+    S.res={t:Date.now(),l:sc("L"),r:sc("R"),ok:ok.length,n:q.length,e:S.ex||""};P.tests.push(S.res);save();
   }
   keep();render(true);
 }
@@ -148,7 +149,7 @@ const tasksOf=(sk,types)=>TASKS.filter(t=>TYPES[t.type].sk==sk&&(!types||types.i
 // Bài chưa làm trước, rồi đến bài điểm thấp
 const nextTask=type=>[...TASKS.filter(t=>t.type==type)].sort((a,b)=>(P.sw[a.id]?.s??-1)-(P.sw[b.id]?.s??-1)||(P.sw[a.id]?.t||0)-(P.sw[b.id]?.t||0))[0];
 function plan(){
-  const t0=sevDay(),ph=PHASES[phaseNo()],w=new Date().getDay(),at=a=>a[w%a.length],n=sec=>QS.filter(q=>PARTS[q.part].sec==sec&&P.ans[q.id]?.t>=t0).length;
+  const t0=sevDay(),ph=PHASES[phaseNo()],w=new Date().getDay(),at=a=>a[w%a.length],n=sec=>AQ.filter(q=>PARTS[q.part].sec==sec&&P.ans[q.id]?.t>=t0).length;
   const K=KPLAN[phaseNo()],i=Math.floor(w/2),pk=s=>K[s][w%K[s].length],sk=w%2?"S":"W",ty=K[sk][i%K[sk].length],cd=WORDS.filter(x=>P.cards[x.id]?.t>=t0).length,du=due().length;
   const kr=(s,k)=>({h:SKN[s],s:BANK[k].n,ok:ktoday(s,t0)>=Math.min(5,BANK[k].cap||5),b:`data-do="kplan" data-v="${k}"`}),pt=w%2?at(ph.L):at(ph.R);
   return[
@@ -225,23 +226,35 @@ function practice(){
     return`<div class="pt"><h3>Part ${p}: ${x.name}</h3><p class="small soft">Đề thật có ${x.real} câu. Ở đây có ${q.length} câu, bạn đã làm ${dn.length}${dn.length?`, đúng ${pct(ok.length,dn.length)}%`:""}.</p><p>${x.tip}</p><div><button class="btn go" data-do="part" data-v="${p}">Luyện Part ${p}</button></div></div>`}).join("")}</div>
   <p class="small soft">Toàn bộ câu hỏi là bài tự soạn theo dạng đề TOEIC, không phải đề của ETS.</p></section>`;
 }
+function exams(){
+  const b=(e,h,p)=>{const a=P.tests.filter(t=>t.e==e),m=Math.max(...a.map(t=>t.l+t.r));return`<div class="pt"><h3>${h}</h3><p>${p}</p>${a.length?`<p class="small soft">Đã thi ${a.length} lần, cao nhất ${m}/990.</p>`:""}<div><button class="btn ${a.length?"":"go"}" data-do="exam" data-v="${e}">${a.length?"Thi lại":"Thi"} ${h}</button></div></div>`};
+  return`<h2>Đề thi thử Nghe và Đọc</h2><p class="soft">Mỗi bài nghe chỉ phát một lần, đáp án và giải thích hiện sau khi nộp. Đồng hồ vẫn chạy khi bạn đóng trang.</p><div class="cols">${Object.entries(EXAMS).map(([k,x])=>b(k,x.name,`${x.ids.reduce((a,i)=>a+UM[i].qs.length,0)} câu, 30 phút. ${x.lv}. Câu hỏi không có trong phần luyện tập.`)).join("")}${b("f","Đề đầy đủ","200 câu, 120 phút, đủ số câu từng part như đề thật. Lấy từ phần luyện tập, câu chưa làm được ưu tiên.")}</div>`;
+}
+// Đề đầy đủ: đúng số câu mỗi part. Bỏ bớt bài từ cuối danh sách (bài đã làm) sao cho phần dư vừa khít
+function fullIds(){
+  const fits=(us,n)=>{const r=new Set([0]);us.forEach(u=>[...r].forEach(x=>r.add(x+u.qs.length)));return r.has(n)};
+  return Object.keys(PARTS).flatMap(p=>{
+    const all=fresh(+p).reverse(),keep=[];let over=all.reduce((s,u)=>s+u.qs.length,0)-PARTS[p].real;
+    all.forEach((u,i)=>{const n=over-u.qs.length;if(n>=0&&fits(all.slice(i+1),n))over=n;else keep.unshift(u)});
+    return(p>4?UNITS.filter(u=>keep.includes(u)):keep).map(u=>u.id)});
+}
 function testIntro(){
   const c=(h,p,a,go)=>`<div class="pt"><h3>${h}</h3><p>${p}</p><div><button class="btn ${go?"go":""}" ${a}>Thi ${h}</button></div></div>`;
-  return `<section class="stackv"><h1>Luyện đề</h1><p class="soft">Ôn theo đúng dạng câu và thời gian của đề TOEIC. Muốn luyện kĩ một kỹ năng, hãy vào <a href="#kho">Kho bài tập</a>.</p><h2>Thi thử rút gọn</h2><div class="cols">
-  ${c("Nghe và Đọc","40 câu trong 25 phút. Mỗi bài nghe phát một lần, đáp án hiện sau khi nộp.",'data-do="test"',1)}
+  return `<section class="stackv"><h1>Luyện đề</h1><p class="soft">Ôn theo đúng dạng câu và thời gian của đề TOEIC. Muốn luyện kĩ một kỹ năng, hãy vào <a href="#kho">Kho bài tập</a>.</p>${exams()}<h2>Thi thử nhanh</h2><div class="cols">
+  ${c("Nghe và Đọc","40 câu bốc ngẫu nhiên từ phần luyện tập, làm trong 25 phút.",'data-do="test"',1)}
   ${c("Nói","5 phần, khoảng 10 phút: đọc to, tả tranh, trả lời câu hỏi, dùng thông tin, nêu ý kiến.",'data-do="run" data-v="S"')}
   ${c("Viết","5 phần, khoảng 45 phút: ba câu theo tranh, một email, một bài luận.",'data-do="run" data-v="W"')}</div></section>`;
 }
 function pastTests(){
   const t=[...P.tests].reverse(),nm={"":"Nghe và Đọc",S:"Nói",W:"Viết"};
-  return `<section class="stackv"><h2>Các lần thi</h2><div class="cols">${t.length?t.map(x=>{const m=x.k?200:990,v=x.k?x.l:x.l+x.r;return`<div class="sk"><b>${nm[x.k]}: ${v}/${m}</b><span>${new Date(x.t).toLocaleDateString("vi-VN")}</span><span class="soft small">${x.k?`Trung bình ${x.ok}% điểm tối đa`:`Nghe ${x.l}, Đọc ${x.r}, đúng ${x.ok}/${x.n}`}</span><span></span><div class="bar"><i style="width:${pct(v,m)}%"></i></div></div>`}).join(""):`<p class="soft">Bạn chưa thi lần nào. Nên thi Nghe và Đọc trước để biết mình đang ở chặng nào.</p>`}</div>
+  return `<section class="stackv"><h2>Các lần thi</h2><div class="cols">${t.length?t.map(x=>{const m=x.k?200:990,v=x.k?x.l:x.l+x.r;return`<div class="sk"><b>${exName(x.e)||nm[x.k]}: ${v}/${m}</b><span>${new Date(x.t).toLocaleDateString("vi-VN")}</span><span class="soft small">${x.k?`Trung bình ${x.ok}% điểm tối đa`:`Nghe ${x.l}, Đọc ${x.r}, đúng ${x.ok}/${x.n}`}</span><span></span><div class="bar"><i style="width:${pct(v,m)}%"></i></div></div>`}).join(""):`<p class="soft">Bạn chưa thi lần nào. Nên thi Nghe và Đọc trước để biết mình đang ở chặng nào.</p>`}</div>
   <p class="small soft">Điểm chỉ là ước lượng theo tỷ lệ làm đúng. Đề thật dài hơn và ETS có bảng quy đổi riêng.</p></section>`;
 }
 const exam=()=>testIntro()+practice()+skills()+pastTests();
 const swEst=k=>{const d=tasksOf(k).filter(t=>P.sw[t.id]);return d.length<3?null:Math.round(d.reduce((a,t)=>a+P.sw[t.id].s,0)/d.length/5)*10};
 function progress(){
   const ds=[...Array(14)].map((_,i)=>{const d=back(13-i);return[d.getDate(),P.days[dkey(d)]||0]}),mx=Math.max(P.set.goal,...ds.map(d=>d[1]));
-  const tg={};QS.forEach(q=>{const a=P.ans[q.id];if(a){const t=tg[q.tag]??={n:0,ok:0};t.n++;t.ok+=a.ok}});
+  const tg={};AQ.forEach(q=>{const a=P.ans[q.id];if(a){const t=tg[q.tag]??={n:0,ok:0};t.n++;t.ok+=a.ok}});
   const ts=Object.entries(tg).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n),la=lr().at(-1);
   const sk=[["Nghe",la?.l,495,Math.round(P.set.target/2),"thi thử một lần"],["Đọc",la?.r,495,Math.round(P.set.target/2),"thi thử một lần"],["Nói",swEst("S"),200,P.set.ts,"làm ít nhất 3 bài nói"],["Viết",swEst("W"),200,P.set.tw,"làm ít nhất 3 bài viết"]];
   const f=(id,l,a)=>`<label for="${id}">${l}<input id="${id}" ${a} value="${P.set[id]}"></label>`;
@@ -612,21 +625,26 @@ function qHtml(q,u,n,review){
 }
 const numOf=i=>S.ids.slice(0,i).reduce((a,x)=>a+UM[x].qs.length,0);
 const mmss=()=>{const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));return`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+// Phiếu trả lời khi thi: bấm một số để nhảy tới câu đó
+function answerSheet(all,ans){
+  const at=Object.fromEntries(S.ids.map((x,i)=>[x,i]));
+  return`<details><summary>Phiếu trả lời: ${ans}/${all.length} câu</summary>${Object.keys(PARTS).filter(p=>all.some(q=>q.part==p)).map(p=>`<p class="small soft" style="margin:12px 0 6px">Part ${p}</p><div class="bubs">${all.map((q,i)=>q.part!=p?"":`<button class="bub ${S.picks[q.id]!=null?"ok":""}" data-do="jump" data-v="${at[q.u]}" ${at[q.u]==S.i?'aria-current="true" style="outline:2px solid var(--rose);outline-offset:2px"':""} aria-label="Câu ${i+1}, ${S.picks[q.id]!=null?"đã trả lời":"chưa trả lời"}">${i+1}</button>`).join("")}</div>`).join("")}</details>`;
+}
 function session(){
   const all=sessQs(),ans=all.filter(q=>S.picks[q.id]!=null).length;
   if(S.done)return result(all);
   const u=UM[S.ids[S.i]],n0=numOf(S.i),last=S.i==S.ids.length-1,test=S.mode=="test",full=u.qs.every(q=>S.picks[q.id]!=null),aud=u.part<5;
   return`<div class="sess"><div class="top"><button class="btn" data-do="quit">Thoát</button><div class="bar"><i style="width:${pct(ans,all.length)}%"></i></div>${test?`<span class="time" id="time">${mmss()}</span>`:`<span>${ans}/${all.length}</span>`}</div>
-  <div><h2>Part ${u.part}: ${u.title&&!test?u.title:PARTS[u.part].name}</h2></div>
+  <div>${test&&S.title?`<p class="small soft">${S.title}</p>`:""}<h2>Part ${u.part}: ${u.title&&!test?u.title:PARTS[u.part].name}</h2></div>
   ${aud?`<div class="row"><button class="btn go" id="play" data-u="${u.id}" data-do="play">Nghe</button><label for="rate" style="display:flex;align-items:center;gap:8px">Tốc độ<select id="rate" style="width:auto">${[.75,.9,1,1.15].map(r=>`<option value="${r}" ${r==rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label>${!test&&!S.show[u.id]&&!full?`<button class="btn" data-do="show">Xem lời thoại</button>`:""}</div><p id="amsg" class="small" role="status">${S.noAudio?"Trình duyệt này không phát được giọng đọc, nên lời thoại được hiện ra để bạn làm bài.":""}</p>${u.part==1||S.show[u.id]||(full&&!test)?script(u):""}`:""}
   ${u.text?`<div class="pass" lang="en">${u.text.replace(/\[(\d)\]/g,u.part==6?"<b>[$1] ______</b>":"<b>[$1]</b>")}</div>`:""}
   ${u.qs.map((q,k)=>qHtml(q,u,n0+k+1)).join("")}
-  <div class="row" style="justify-content:space-between">${S.i?`<button class="btn" data-do="prev">Quay lại</button>`:"<span></span>"}<button class="btn go" id="next" data-do="next">${last?test?`Nộp bài${ans<all.length?` (còn ${all.length-ans} câu trống)`:""}`:"Xem kết quả":full?"Tiếp theo":"Bỏ qua"}</button></div></div>`;
+  <div class="row" style="justify-content:space-between">${S.i?`<button class="btn" data-do="prev">Quay lại</button>`:"<span></span>"}<button class="btn go" id="next" data-do="next">${last?test?`Nộp bài${ans<all.length?` (còn ${all.length-ans} câu trống)`:""}`:"Xem kết quả":full?"Tiếp theo":"Bỏ qua"}</button></div>${test?answerSheet(all,ans):""}</div>`;
 }
 function result(all){
   const ok=all.filter(q=>S.picks[q.id]===q.a).length,done=all.filter(q=>S.picks[q.id]!=null).length,bad=S.ids.filter(i=>UM[i].qs.some(q=>S.picks[q.id]!==q.a)),t=S.res;
   const byPart=Object.keys(PARTS).map(p=>[p,all.filter(q=>q.part==p)]).filter(x=>x[1].length);
-  return`<div class="sess">${lamb(ok/all.length>=.6?"yay":"hi",150)}<h1>${t?`Ước lượng ${t.l+t.r} điểm`:`Đúng ${ok} trên ${all.length} câu`}</h1>
+  return`<div class="sess">${lamb(ok/all.length>=.6?"yay":"hi",150)}${t&&S.title?`<p class="soft">${S.title}</p>`:""}<h1>${t?`Ước lượng ${t.l+t.r} điểm`:`Đúng ${ok} trên ${all.length} câu`}</h1>
   ${t?`<p>Nghe ${t.l}, Đọc ${t.r}. Bạn đúng ${ok}/${all.length} câu. ${t.l+t.r>=P.set.target?`Bạn đã qua mục tiêu ${P.set.target}.`:`Còn cách mục tiêu ${P.set.target} là ${P.set.target-t.l-t.r} điểm.`} Đây không phải điểm quy đổi chính thức.</p>`:done<all.length?`<p>Bạn bỏ trống ${all.length-done} câu.</p>`:""}
   ${byPart.length>1?`<div>${byPart.map(([p,q])=>{const k=q.filter(x=>S.picks[x.id]===x.a).length;return`<div class="sk"><span>Part ${p}: ${PARTS[p].name}</span><b>${k}/${q.length}</b><div class="bar"><i style="width:${pct(k,q.length)}%"></i></div></div>`}).join("")}</div>`:""}
   <div class="row">${bad.length?`<button class="btn go" data-do="redo">Làm lại ${bad.length} bài chưa đúng</button>`:""}<button class="btn" data-do="quit">Xong</button></div>
@@ -847,8 +865,10 @@ const ACT={
   hear:async v=>{if(playing)return hush();const t=TM[T.id];const ok=await speak([{text:v=="t"?t.text:t.ask[+v],voice:"airy"}],T.id+v);if(ok===false)$("#live"+(v=="t"?0:v)).textContent="Trình duyệt này không phát được giọng đọc."},
   model:()=>{const m=$("#model"),t=TM[T.id];m.hidden=!m.hidden;if(!m.hidden)m.innerHTML=`<h3>${t.outline?"Dàn ý mẫu":"Bài mẫu"}</h3><div class="pass" lang="en">${t.text?esc(t.text):t.model.map((x,i)=>(t.model.length>1?`<b>${i+1}.</b> `:"")+esc(x)).join("\n\n")}</div>`},
   cards:startCards, part:v=>start(fresh(v).slice(0,SIZE[v]).map(u=>u.id)), unit:v=>start([v]), wrong:()=>start(shuf(wrongUnits()).slice(0,10).map(u=>u.id)),
-  weak:v=>start(shuf(UNITS.filter(u=>u.qs.some(q=>q.tag==v))).slice(0,10).map(u=>u.id)),
-  test:()=>start([[1,2],[2,8],[3,1],[4,1],[5,14],[6,1],[7,2]].flatMap(([p,n])=>shuf(UNITS.filter(u=>u.part==p)).slice(0,n).map(u=>u.id)),"test"),
+  weak:v=>start(shuf(UNITS.filter(u=>(!u.ex||u.qs.some(q=>P.ans[q.id]))&&u.qs.some(q=>q.tag==v))).slice(0,10).map(u=>u.id)),
+  test:()=>start([[1,2],[2,8],[3,1],[4,1],[5,14],[6,1],[7,2]].flatMap(([p,n])=>shuf(UNITS.filter(u=>u.part==p&&!u.ex)).slice(0,n).map(u=>u.id)),"test"),
+  exam:v=>v=="f"?start(fullIds(),"test","Đề đầy đủ",120,"f"):start(EXAMS[v].ids,"test",EXAMS[v].name,30,v),
+  jump:v=>{hush();S.i=+v;keep();render(true)},
   redo:()=>start(S.ids.filter(i=>UM[i].qs.some(q=>S.picks[q.id]!==q.a))),
   quit:()=>{if(S&&S.mode=="test"&&!S.done&&!S.ask&&Object.keys(S.picks).length){S.ask=1;const b=main.querySelector('[data-do="quit"]');b.textContent="Bỏ bài thi?";setTimeout(()=>{if(S){S.ask=0;if(b.isConnected)b.textContent="Thoát"}},4000);return}leave();endG();F=null;W=null;stopSession()},
   flip:()=>{const w=WORDS.find(x=>x.id==F.q[F.i]);if(F.mode=="ty")F.typed=$("#fctype").value;F.open=true;render();$(F.mode=="ty"&&!same(F.typed,w.w)?"#b0":"#b1")?.focus({preventScroll:true})},
