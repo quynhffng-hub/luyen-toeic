@@ -597,7 +597,7 @@ const LVN={1:"Dễ",2:"Vừa",3:"Khó"},nl=s=>s.replace(/\\n/g,"\n");
 const pairs=grp(PAIRS,a=>({a})),nums=grp(NUMS,a=>({a})),says=grp(SAYS,a=>({q:a[0],m:a.slice(1)})),asks=grp(ASKS,a=>({q:a[0],m:[a[1]]})),fixes=grp(FIXES,a=>({a})),
  talk1=grp(TALK1,a=>({ti:a[0],q:a[1],h:a[2].split(" / "),m:[a[3]],g:""})),para=grp(PARA,a=>({a})),joins=grp(JOINS,a=>({a})),paras=grp(PARAS,a=>({ti:a[0],a:a.slice(1)})),
  writes=WRITES.trim().split("\n").map((l,id)=>{const[g,x]=l.split("@"),a=x.split("|");return{id,g,ti:a[0],q:a[1],h:a[2].split(" / "),m:[nl(a[3])],min:+a[4]}}),
- hears=HEARS.map((x,id)=>({...x,id,ti:x.title,g:LVN[x.lv]})),reads=READS.map((x,id)=>({...x,id,ti:x.title,g:LVN[x.lv]})),wds=WORDS.map(w=>({...w,g:VOCAB[w.topic].topic}));
+ hears=HEARS.map((x,id)=>({...x,id,ti:x.title,g:LVN[x.lv]})).sort((a,b)=>a.lv-b.lv),reads=READS.map((x,id)=>({...x,id,ti:x.title,g:LVN[x.lv]})).sort((a,b)=>a.lv-b.lv),wds=WORDS.map(w=>({...w,g:VOCAB[w.topic].topic}));
 const gapW=wds.filter(w=>exact(w).test(w.ex));
 const others=(w,f,n)=>{const s=new Set([norm(f(w))]),r=[];for(const x of shuf(WORDS.filter(x=>x.pos==w.pos&&x.topic!=w.topic))){const k=norm(f(x));if(!s.has(k)){s.add(k);r.push(f(x))}if(r.length==n)break}return r};
 const mc=(right,wrong,o)=>{const l=shuf([right,...wrong]);return{t:"mc",o:l,a:l.indexOf(right),...o}};
@@ -744,7 +744,7 @@ function kho(){
 }
 const KACT={
   ksk:v=>{KF.sk=v;write("toeic-kho",KF);render();main.querySelector(`[data-do=ksk][data-v=${v}]`)?.focus({preventScroll:true})},
-  kgo:v=>kgo(v), kplan:v=>kgo(v,"","new"), kgr:v=>kstart("fx",shuf(kpool("fx",v))), kone:v=>{const[k,i]=v.split(":");kstart(k,[BANK[k].x[+i]])},
+  kgo:v=>kgo(v), kplan:v=>kgo(v,"","new"), kgr:v=>kstart("fx",shuf(kpool("fx",v))), kone:v=>{const[k,i]=v.split(":");kstart(k,[BANK[k].x.find(x=>x.id==i)])},
   kmore:()=>kgo(D.k,undefined,KF.mode=="bad"?"new":KF.mode), kredo:()=>kstart(D.k,D.xs.filter((_,i)=>!D.res[i])),
   ksay:v=>ksay(v), knext, kcheck, kskip:()=>{if(D.q.t=="type")D.tx=$("#kin").value;kdone(false);hush();render();$("#knext")?.focus({preventScroll:true})},
   kyes:()=>{D.got=null;P.days[dkey()]--;kdone(true);render();$("#knext")?.focus({preventScroll:true})},
