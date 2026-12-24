@@ -16,6 +16,7 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `data.js` | Từ vựng, câu hỏi Nghe Đọc |
 | `words.js` | Từ vựng mở rộng |
 | `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
+| `chude.js` | Từ và nghĩa theo 14 chủ đề cho trò Đấu chủ đề |
 | `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình |
 | `part12.js` | Thêm tranh Part 1 và câu Part 2 cho Luyện đề |
