@@ -2,7 +2,7 @@
    Điền hai giá trị của dự án Firebase vào FIREBASE. Hai giá trị này được phép công khai: dữ liệu được bảo vệ
    bằng luật trong tệp firestore.rules, mỗi người chỉ đọc và ghi được phần của mình.
    Để trống thì trang ẩn phần đăng nhập và vẫn lưu trên trình duyệt như trước. */
-const FIREBASE={apiKey:"",projectId:""};
+const FIREBASE={apiKey:"AIzaSyAZyPsVZFEhmxkVJuVcqHv4D9VgWqWHm9g",projectId:"toeic-a0a66"};
 const ACC=(()=>{
   const K="toeic-tk",{apiKey:key,projectId:pj}=FIREBASE,on=!!(key&&pj&&!window.claude?.use);
   let u=null,tok="",end=0,renew=null;
