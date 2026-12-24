@@ -72,13 +72,16 @@ const canBrowser=()=>window.speechSynthesis&&speechSynthesis.getVoices().length>
 try{window.speechSynthesis?.getVoices()}catch{}
 function browserSpeak(ls){return new Promise((ok,no)=>{
   const all=speechSynthesis.getVoices(),en=all.filter(v=>/^en/i.test(v.lang)); if(!en.length)return no(Error("none"));
-  speechSynthesis.cancel(); ls=ls.flatMap(l=>(l.text.match(/[^.!?]+[.!?]*\s*/g)||[l.text]).map(text=>({...l,text}))); const names=[...new Set(ls.map(l=>l.voice))];
+  speechSynthesis.cancel(); ls=ls.flatMap(l=>l.text.split(/(?<=[.!?])\s+/).filter(Boolean).map(text=>({...l,text}))); const names=[...new Set(ls.map(l=>l.voice))];
   ls.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l.text);u.voice=en[names.indexOf(l.voice)%en.length];keepU.push(u);u.lang=u.voice.lang;u.rate=rate;u.onerror=no;if(i==ls.length-1)u.onend=ok;speechSynthesis.speak(u)});
 })}
 const keepU={a:[],push(u){this.a.push(u);if(this.a.length>60)this.a.shift()}}; // giữ tham chiếu để Chrome không bỏ sự kiện onend
 let rate=num(read("toeic-rate"),1)||1;
 function hush(){token++;playing="";try{tts?.stop()}catch{}try{window.speechSynthesis?.cancel()}catch{}paintPlay()}
-async function speak(ls,id){ // trả về true nếu nghe hết
+// Viết chữ viết tắt ra đúng cách đọc: Mr. là mister, không phải "em a"
+const SAY=[[/\bMr\b\.?/g,"Mister"],[/\bMrs\b\.?/g,"Missus"],[/\bMs\b\.?/g,"Miz"],[/\bDr\b\.?/g,"Doctor"],[/\b([AaPp])\.[Mm]\.(?=\s+[A-Z]|\s*$)/g,"$1M."],[/\b([AaPp])\.[Mm]\./g,"$1M"]];
+const spoken=t=>SAY.reduce((x,[a,b])=>x.replace(a,b),String(t));
+async function speak(ls,id){ls=ls.map(l=>({...l,text:spoken(l.text)})); // trả về true nếu nghe hết
   hush();const my=token;playing=id;paintPlay();let ok=true;
   try{ if(!tts&&!canBrowser())await Promise.race([ttsReady,new Promise(r=>setTimeout(r,5000))]); if(my!=token)return null;
     if(tts){try{await tts.speak(ls,{language:"en",rate})}catch(e){if(my!=token||/stop/i.test(e?.code||""))throw e;if(!canBrowser())throw e;await browserSpeak(ls)}} else if(canBrowser())await browserSpeak(ls); else throw Error("none") }
@@ -244,7 +247,7 @@ function work(){
   <div id="model" hidden></div><div id="fb" role="status">${f?fbHtml(t,f):""}</div>
   ${W.ids.length>1?`<div class="row" style="justify-content:flex-end"><button class="btn ${f?"go":""}" data-do="wnext">${W.i==W.ids.length-1?"Xem kết quả":f?"Phần tiếp theo":"Bỏ qua phần này"}</button></div>`:""}</div>`;
 }
-const toks=s=>String(s).split(/\s+/).filter(Boolean), nz=w=>w.toLowerCase().replace(/’/g,"'").replace(/[^a-z0-9']/g,"").replace(/^doctor$/,"dr");
+const toks=s=>String(s).split(/\s+/).filter(Boolean), nz=w=>w.toLowerCase().replace(/’/g,"'").replace(/[^a-z0-9']/g,"").replace(/^doctor$/,"dr").replace(/^mister$/,"mr").replace(/^(miss|miz)$/,"ms");
 function compare(target,said){ // chuỗi con chung dài nhất: từ nào trong bài gốc máy không nghe thấy
   const a=toks(target).map(nz),b=toks(said).map(nz).filter(Boolean),m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Uint16Array(n+1));
   for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]==b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
