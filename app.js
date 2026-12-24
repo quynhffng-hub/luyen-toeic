@@ -160,20 +160,29 @@ function home(){
   <section class="stackv"><h2>Lộ trình từ ${P.set.start} đến ${P.set.target}+</h2><ol class="road">${PHASES.map((p,i)=>`<li class="${i<pi?"past":i==pi?"now":""}"><b>${i?PHASES[i-1].to:P.set.start} → ${i==3?Math.max(750,P.set.target)+"+":p.to}</b><h3>${p.name}${i==pi?" (bạn ở đây)":""}</h3><p class="small">${p.goal}</p></li>`).join("")}</ol>
   <p class="small soft">${lr().length>1?`Mốc hiện tại ${level()} là trung bình hai lần thi thử gần nhất.`:"App tự chuyển chặng sau khi bạn thi thử hai lần, dựa trên điểm trung bình."} Kế hoạch mỗi ngày bám theo chặng đang học.</p></section>`;
 }
-const wordRow=w=>{const c=P.cards[w.id];return`<div class="word"><div><b>${w.w}</b> <span class="soft small">${w.ipa} · ${w.pos}</span><br>${w.vi}<br><span class="small soft">${w.ex}</span>${c?`<br><span class="small" style="color:var(--rose)">${c.b>=4?"Đã thuộc":"Đang học"}</span>`:""}</div><button class="say" data-do="say" data-v="${w.id}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`};
+const wordRow=w=>{if(w.basic)return`<div class="word"><div><b>${w.w}</b><br>${w.vi}<br><span class="small soft">Từ thông dụng, chưa có ví dụ</span></div><button class="say" data-do="csay" data-v="${w.w}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`;const c=P.cards[w.id];return`<div class="word"><div><b>${w.w}</b> <span class="soft small">${w.ipa} · ${w.pos}</span><br>${w.vi}<br><span class="small soft"><span lang="en">${w.ex}</span>${find.trim()?`<br>${w.exVi}`:""}</span>${c?`<br><span class="small" style="color:var(--rose)">${c.b>=4?"Đã thuộc":"Đang học"}</span>`:""}</div><button class="say" data-do="say" data-v="${w.id}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`};
 const pool=()=>topic<0?WORDS:VOCAB[topic].words;
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
-const found=()=>pool().filter(w=>norm(w.w+" "+w.vi).includes(norm(find.trim())));
-const listHtml=()=>{const a=found();return a.slice(0,shown).map(wordRow).join("")+(a.length>shown?`<div class="word"><button class="btn" data-do="more">Xem thêm ${Math.min(40,a.length-shown)} từ</button></div>`:"")||`<p>Không có từ nào khớp. Thử từ khác hoặc chọn "Tất cả chủ đề".</p>`};
+// Tìm trong cả kho, không phụ thuộc chủ đề đang chọn. Từ khớp nhất đứng trước.
+const found=()=>{
+  const raw=find.trim().toLowerCase(),q=norm(raw);if(!q)return pool();
+  const has=(t,x)=>(" "+t.replace(/[,;()/]/g," ")+" ").includes(" "+x+" "),rank=w=>{const e=norm(w.w),v=norm(w.vi);
+    return e==q?0:e.startsWith(q)?1:has(w.vi.toLowerCase(),raw)?2:has(v,q)?3:e.includes(q)?4:v.includes(q)?5:9};
+  const basic=[...DICT].filter(([,x])=>!x.id).map(([w,x])=>({w,vi:x.vi,basic:1}));
+  return[...WORDS,...basic].map(w=>[rank(w),w]).filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+};
+const listHtml=()=>{const a=found();return a.slice(0,shown).map(wordRow).join("")+(a.length>shown?`<div class="word"><button class="btn" data-do="more">Xem thêm ${Math.min(40,a.length-shown)} từ</button></div>`:"")||`<p>App chưa có từ này. Thử gõ ngắn hơn, hoặc gõ nghĩa tiếng Việt.</p>`};
+const listHead=()=>find.trim()?`Tìm thấy ${found().length} từ`:"Danh sách từ";
+const refind=()=>{shown=40;$("#vocab").classList.toggle("finding",!!find.trim());$("#wordsh").textContent=listHead();$("#words").innerHTML=listHtml()};
 function vocab(){
   const p=pool(),d=p.filter(w=>P.cards[w.id]?.due<=Date.now()).length,n=p.filter(w=>!P.cards[w.id]).length,k=p.filter(w=>P.cards[w.id]?.b>=4).length;
-  return `<section class="stackv"><h1>Từ vựng</h1><p class="soft">Từ bạn nhớ sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày. Từ quên quay lại ngay.</p>
+  return `<section class="stackv ${find.trim()?"finding":""}" id="vocab"><h1>Từ vựng</h1><p class="soft">Từ bạn nhớ sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày. Từ quên quay lại ngay.</p>
   <div class="set"><label for="topic">Chủ đề<select id="topic"><option value="-1">Tất cả chủ đề (${WORDS.length})</option>${VOCAB.map((t,i)=>`<option value="${i}" ${i==topic?"selected":""}>${t.topic} (${t.words.length})</option>`).join("")}</select></label>
-  <label for="find">Tìm từ<input id="find" type="search" value="${esc(find)}" placeholder="invoice, hợp đồng"></label></div>
-  <h2>Flashcard</h2><div class="set">${[["mode","Kiểu thẻ",MODES],["grp","Từ cần học",GROUPS],["size","Số thẻ",{10:"10 thẻ",20:"20 thẻ",30:"30 thẻ",50:"50 thẻ"}]].map(([k,l,o])=>`<label for="fc-${k}">${l}<select id="fc-${k}">${Object.entries(o).map(([v,t])=>`<option value="${v}" ${FC[k]==v?"selected":""}>${t}</option>`).join("")}</select></label>`).join("")}</div>
+  <label for="find">Tra từ<input id="find" type="search" enterkeyhint="search" autocomplete="off" value="${esc(find)}" placeholder="Gõ tiếng Anh hoặc nghĩa tiếng Việt"></label></div>
+  <div class="stackv unfind"><h2>Flashcard</h2><div class="set">${[["mode","Kiểu thẻ",MODES],["grp","Từ cần học",GROUPS],["size","Số thẻ",{10:"10 thẻ",20:"20 thẻ",30:"30 thẻ",50:"50 thẻ"}]].map(([k,l,o])=>`<label for="fc-${k}">${l}<select id="fc-${k}">${Object.entries(o).map(([v,t])=>`<option value="${v}" ${FC[k]==v?"selected":""}>${t}</option>`).join("")}</select></label>`).join("")}</div>
   <div class="row"><button class="btn go" data-do="cards">Học flashcard</button><span id="fcn">${d} đến hạn, ${n} từ mới, ${k} đã thuộc</span></div><p id="fcmsg" role="status"></p>
-  <h2>Chơi để nhớ từ</h2><div class="games">${Object.entries(GAMES).map(([k,g])=>`<button data-do="game" data-v="${k}">${g.art}<span><b>${g.name}</b><span>${g.tip}</span>${P.best[k]?`<span class="small">Kỷ lục: ${g.best(P.best[k])}</span>`:""}</span></button>`).join("")}</div>
-  <h2>Danh sách từ</h2><div class="words" id="words">${listHtml()}</div></section>`;
+  <h2>Chơi để nhớ từ</h2><div class="games">${Object.entries(GAMES).map(([k,g])=>`<button data-do="game" data-v="${k}">${g.art}<span><b>${g.name}</b><span>${g.tip}</span>${P.best[k]?`<span class="small">Kỷ lục: ${g.best(P.best[k])}</span>`:""}</span></button>`).join("")}</div></div>
+  <h2 id="wordsh" role="status">${listHead()}</h2><div class="words" id="words">${listHtml()}</div></section>`;
 }
 function practice(){
   const wr=wrongUnits().length;
@@ -811,18 +820,19 @@ const ACT={
 UNITS.forEach(u=>{if(u.id)u.title??=""});
 main.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(b&&!b.disabled)ACT[b.dataset.do](b.dataset.v,b)});
 main.addEventListener("keydown",e=>{if(e.target.id=="kin"&&e.target.tagName=="INPUT"&&e.key=="Enter"&&!e.isComposing){e.preventDefault();e.stopPropagation();D.got==null?kcheck():knext()}});
+main.addEventListener("keydown",e=>{if(e.target.id=="find"&&e.key=="Enter"&&!e.isComposing)e.target.blur()}); // đóng bàn phím điện thoại để thấy kết quả
 main.addEventListener("keydown",e=>{if(e.target.id=="cin"&&e.key=="Enter"&&!e.isComposing){e.preventDefault();csend()}});
 main.addEventListener("keydown",e=>{if(e.target.id=="fctype"&&e.key=="Enter"&&!e.isComposing){e.preventDefault();e.stopPropagation();ACT.flip()}});
 main.addEventListener("change",e=>{const t=e.target;
   if(t.id.startsWith("fc-")){FC[t.id.slice(3)]=t.value;write("toeic-fc",FC);$("#fcmsg").textContent=""}
   if(t.id.startsWith("kf-")){KF[t.id.slice(3)]=t.value;write("toeic-kho",KF);render()}
   if(t.id.startsWith("kg-")){KF.g[t.dataset.k]=t.value;write("toeic-kho",KF);render()}
-  if(t.id=="topic"){topic=+t.value;shown=40;render()}
+  if(t.id=="topic"){topic=+t.value;find="";shown=40;render()}
   if(t.id=="lv"){lv=t.value;write("toeic-chain",lv);startGame("c")}
   if(t.id=="rate"){rate=+t.value;write("toeic-rate",rate);try{if(playing)tts?.setRate(rate)}catch{}}
   if(["goal","start","target","ts","tw","exam"].includes(t.id)){P.set=clean({set:{...P.set,[t.id]:t.value||undefined,t:Date.now()}}).set;t.value=P.set[t.id];save()}
 });
-main.addEventListener("input",e=>{if(e.target.id=="kin"&&D){if(D.got==null)D.tx=e.target.value;const c=$("#kwc");if(c)c.textContent=wc(D.tx)+" từ"+(D.q.min?`, nên viết ít nhất ${D.q.min}`:"");if(D.k=="wr")write("toeic-kho-wr"+D.xs[D.i].id,D.tx)}else if(e.target.tagName=="TEXTAREA"&&T){const i=+e.target.dataset.i;T.texts[i]=e.target.value;$("#wc"+i).textContent=wcTxt(TM[T.id],e.target.value);draft()}if(e.target.id=="find"){find=e.target.value;shown=40;$("#words").innerHTML=listHtml()}});
+main.addEventListener("input",e=>{if(e.target.id=="kin"&&D){if(D.got==null)D.tx=e.target.value;const c=$("#kwc");if(c)c.textContent=wc(D.tx)+" từ"+(D.q.min?`, nên viết ít nhất ${D.q.min}`:"");if(D.k=="wr")write("toeic-kho-wr"+D.xs[D.i].id,D.tx)}else if(e.target.tagName=="TEXTAREA"&&T){const i=+e.target.dataset.i;T.texts[i]=e.target.value;$("#wc"+i).textContent=wcTxt(TM[T.id],e.target.value);draft()}if(e.target.id=="find"){find=e.target.value;refind()}});
 addEventListener("keydown",e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if(F&&F.i<F.q.length){if(!F.open&&e.key==" "&&!e.target.closest("button,a")){e.preventDefault();ACT.flip()}else if(F.open&&(e.key=="1"||e.key=="2"))grade(e.key=="2")}
@@ -832,8 +842,8 @@ addEventListener("keydown",e=>{
     else if(e.key=="ArrowRight"&&S.i<S.ids.length-1)go(1);else if(e.key=="ArrowLeft"&&S.i)go(-1)}
 });
 $("#nav").addEventListener("click",e=>{const x=e.target.closest("a");if(x&&x.hash==location.hash&&(S||F||W||G||D)&&!(S&&S.mode=="test"&&!S.done)){e.preventDefault();ACT.quit()}});
-addEventListener("hashchange",()=>{if(S&&S.mode=="test"&&!S.done){render();return}hush();leave();endG();S=null;F=null;W=null;keep();render(true)});
-addEventListener("claude:export",e=>{if($("#words"))e.detail.setRows("#words",found().map(w=>({"Từ":w.w,"Phiên âm":w.ipa,"Nghĩa":w.vi,"Ví dụ":w.ex,"Dịch":w.exVi})))});
+addEventListener("hashchange",()=>{if(S&&S.mode=="test"&&!S.done){render();return}hush();find="";leave();endG();S=null;F=null;W=null;keep();render(true)});
+addEventListener("claude:export",e=>{if($("#words"))e.detail.setRows("#words",found().map(w=>({"Từ":w.w,"Phiên âm":w.ipa||"","Nghĩa":w.vi,"Ví dụ":w.ex||"","Dịch":w.exVi||""})))});
 const old=read(SK);if(old&&Array.isArray(old.ids)&&old.ids.length&&old.ids.every(i=>UM[i])&&old.picks&&!old.done){S={played:{},show:{},...old,ask:0};S.i=Math.min(num(S.i),S.ids.length-1)}
 ttsReady=(async()=>{try{tts=await window.claude?.use?.("tts")||null}catch{}})();
 render();connect();
