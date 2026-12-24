@@ -22,6 +22,7 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `part34.js` | Thêm hội thoại Part 3 và bài nói Part 4 |
 | `part567.js` | Thêm Part 5, 6, 7 và đề Nói, Viết |
 | `de.js` | Ba đề thi thử 50 câu, câu hỏi riêng không có trong phần luyện tập |
+| `denv.js` | Ba đề thi thử Nói và ba đề thi thử Viết |
 | `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
 | `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
