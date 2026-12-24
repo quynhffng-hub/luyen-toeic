@@ -384,5 +384,229 @@ restore|/rɪˈstɔː(r)/|v|phục hồi|Sleep helps restore your energy.|Giấc 
 suitable|/ˈsuːtəbl/|adj|phù hợp|The film is suitable for children.|Bộ phim phù hợp với trẻ em.
 procedure|/prəˈsiːdʒə(r)/|n|thủ tục, quy trình|The procedure takes ten minutes.|Thủ tục mất mười phút.
 consult|/kənˈsʌlt/|v|tham khảo ý kiến|Consult a lawyer before you sign.|Hãy hỏi ý kiến luật sư trước khi ký.
-volunteer|/ˌvɒlənˈtɪə(r)/|n|tình nguyện viên|Each volunteer gets a free shirt.|Mỗi tình nguyện viên được một áo miễn phí.`]
+volunteer|/ˌvɒlənˈtɪə(r)/|n|tình nguyện viên|Each volunteer gets a free shirt.|Mỗi tình nguyện viên được một áo miễn phí.`],
+["Làm việc với người khác",`
+engage|/ɪnˈɡeɪdʒ/|v|thu hút, tham gia vào|Good speakers engage the whole room.|Diễn giả giỏi thu hút được cả căn phòng.
+hold|/həʊld/|v|tổ chức; cầm, giữ|We hold a team lunch every month.|Mỗi tháng chúng tôi tổ chức bữa trưa cho cả nhóm.
+select|/sɪˈlekt/|v|chọn ra|Please select a seat near the front.|Vui lòng chọn chỗ ngồi gần phía trước.
+matter|/ˈmætə(r)/|n|vấn đề, việc|This is a private matter.|Đây là việc riêng.
+open to|/ˈəʊpən tuː/|adj|sẵn sàng đón nhận|Our manager is open to new ideas.|Quản lý của chúng tôi sẵn sàng đón nhận ý tưởng mới.
+bring together|/ˌbrɪŋ təˈɡeðə(r)/|phr v|tập hợp lại, gắn kết|The festival will bring together artists from ten countries.|Lễ hội sẽ quy tụ nghệ sĩ từ mười nước.
+deal with|/ˈdiːl wɪð/|phr v|xử lý, đối phó|I have to deal with an angry caller.|Tôi phải xử lý một người gọi đang tức giận.
+inconsiderately|/ˌɪnkənˈsɪdərətli/|adv|thiếu ý tứ|He inconsiderately blocked the doorway.|Anh ấy thiếu ý tứ chắn ngay lối cửa.
+encouragement|/ɪnˈkʌrɪdʒmənt/|n|sự động viên|A few words of encouragement can help.|Vài lời động viên có thể giúp ích.
+interaction|/ˌɪntərˈækʃn/|n|sự tương tác|The job involves daily interaction with children.|Công việc đòi hỏi tương tác hằng ngày với trẻ em.
+personnel|/ˌpɜːsəˈnel/|n|toàn thể nhân sự|All personnel must wear a badge.|Toàn thể nhân sự phải đeo thẻ.
+joint|/dʒɔɪnt/|adj|chung, cùng nhau|The two schools ran a joint project.|Hai trường thực hiện một dự án chung.
+favor|/ˈfeɪvə(r)/|v|thiên về, ủng hộ|Most voters favor the new plan.|Phần lớn cử tri ủng hộ kế hoạch mới.
+urge|/ɜːdʒ/|v|thúc giục, khuyên mạnh|Doctors urge people to drink more water.|Bác sĩ khuyên mọi người uống nhiều nước hơn.
+spouse|/spaʊs/|n|vợ hoặc chồng|You may bring your spouse to the dinner.|Bạn có thể đưa vợ hoặc chồng đến bữa tối.`],
+["Nghề nghiệp & tay nghề",`
+apprentice|/əˈprentɪs/|n|người học việc|The apprentice learned to cut glass.|Người học việc đã học cách cắt kính.
+profession|/prəˈfeʃn/|n|nghề chuyên môn|Teaching is a demanding profession.|Dạy học là một nghề nhiều áp lực.
+training|/ˈtreɪnɪŋ/|n|sự đào tạo|New drivers get two weeks of training.|Tài xế mới được đào tạo hai tuần.
+assignment|/əˈsaɪnmənt/|n|bài tập, nhiệm vụ được giao|My first assignment was to check the files.|Nhiệm vụ đầu tiên của tôi là kiểm tra hồ sơ.
+position|/pəˈzɪʃn/|n|vị trí công việc|She was offered a position in Tokyo.|Cô ấy được mời vào một vị trí ở Tokyo.
+commensurate|/kəˈmenʃərət/|adj|tương xứng|The pay is commensurate with experience.|Mức lương tương xứng với kinh nghiệm.
+experience|/ɪkˈspɪəriəns/|n|kinh nghiệm, trải nghiệm|He has ten years of experience as a cook.|Anh ấy có mười năm kinh nghiệm làm đầu bếp.
+specialize|/ˈspeʃəlaɪz/|v|chuyên về (+ in)|We specialize in small gardens.|Chúng tôi chuyên về các khu vườn nhỏ.
+set up|/ˌset ˈʌp/|phr v|dựng lên, thiết lập|It took an hour to set up the tent.|Mất một giờ để dựng lều.
+move up|/ˌmuːv ˈʌp/|phr v|thăng tiến|She wants to move up in the company.|Cô ấy muốn thăng tiến trong công ty.
+promote|/prəˈməʊt/|v|thăng chức; quảng bá|They will promote Ken to team leader.|Họ sẽ thăng chức Ken làm trưởng nhóm.
+attainment|/əˈteɪnmənt/|n|sự đạt được|The attainment of this goal took years.|Đạt được mục tiêu này mất nhiều năm.
+prerequisite|/ˌpriːˈrekwəzɪt/|n|điều kiện tiên quyết|Basic math is a prerequisite for the course.|Toán cơ bản là điều kiện tiên quyết của khóa học.
+instrument|/ˈɪnstrəmənt/|n|dụng cụ; nhạc cụ|The dentist cleaned each instrument.|Nha sĩ làm sạch từng dụng cụ.
+manage|/ˈmænɪdʒ/|v|quản lý; xoay xở được|I can manage two projects at once.|Tôi có thể quản lý hai dự án cùng lúc.`],
+["Suy nghĩ & quyết định",`
+consider|/kənˈsɪdə(r)/|v|cân nhắc|You should consider the smaller model.|Bạn nên cân nhắc mẫu nhỏ hơn.
+choose|/tʃuːz/|v|chọn lấy|It was hard to choose a color.|Thật khó để chọn một màu.
+decision|/dɪˈsɪʒn/|n|quyết định|We need a decision by tonight.|Chúng tôi cần quyết định trước tối nay.
+judge|/dʒʌdʒ/|v|phán đoán, đánh giá|Don't judge a restaurant by its sign.|Đừng đánh giá nhà hàng qua biển hiệu.
+opt|/ɒpt/|v|chọn (+ for / to)|Many guests opt for the set lunch.|Nhiều khách chọn suất ăn trưa.
+reason|/ˈriːzn/|n|lý do|What is the reason for the change?|Lý do của sự thay đổi là gì?
+perceptive|/pəˈseptɪv/|adj|tinh ý, sâu sắc|That was a perceptive question.|Đó là một câu hỏi tinh ý.
+subjective|/səbˈdʒektɪv/|adj|chủ quan|Beauty is subjective.|Vẻ đẹp mang tính chủ quan.
+wisely|/ˈwaɪzli/|adv|một cách khôn ngoan|Use your free time wisely.|Hãy dùng thời gian rảnh một cách khôn ngoan.
+obviously|/ˈɒbviəsli/|adv|rõ ràng là|She was obviously tired after the trip.|Rõ ràng là cô ấy mệt sau chuyến đi.
+evident|/ˈevɪdənt/|adj|hiển nhiên|It was evident that he loved his work.|Hiển nhiên là anh ấy yêu công việc.
+instinct|/ˈɪnstɪŋkt/|n|bản năng, trực giác|Trust your instinct in this case.|Trong trường hợp này hãy tin vào trực giác.
+regardless|/rɪˈɡɑːdləs/|adv|bất kể (+ of)|Everyone is welcome regardless of age.|Mọi người đều được chào đón bất kể tuổi tác.
+alternative|/ɔːlˈtɜːnətɪv/|n|phương án khác|The bus is a cheap alternative to a taxi.|Xe buýt là phương án rẻ thay cho taxi.
+expect|/ɪkˈspekt/|v|mong đợi, dự kiến|We expect about fifty guests.|Chúng tôi dự kiến khoảng năm mươi khách.`],
+["Nguyên nhân & tác động",`
+consequence|/ˈkɒnsɪkwəns/|n|hậu quả|Losing the key had a serious consequence.|Việc mất chìa khóa gây hậu quả nghiêm trọng.
+impact|/ˈɪmpækt/|n|tác động|The new road had a big impact on the town.|Con đường mới có tác động lớn đến thị trấn.
+result|/rɪˈzʌlt/|n|kết quả|The test result will come tomorrow.|Kết quả xét nghiệm sẽ có vào ngày mai.
+occur|/əˈkɜː(r)/|v|xảy ra|Most accidents occur at home.|Phần lớn tai nạn xảy ra ở nhà.
+incur|/ɪnˈkɜː(r)/|v|gánh chịu (chi phí)|Late payers incur an extra fee.|Người trả muộn phải chịu thêm phí.
+preclude|/prɪˈkluːd/|v|loại trừ, làm cho không thể|A small budget does not preclude good design.|Ngân sách nhỏ không loại trừ thiết kế đẹp.
+offset|/ˈɒfset/|v|bù lại|Lower rent will offset the cost of moving.|Tiền thuê thấp hơn sẽ bù lại phí chuyển nhà.
+broaden|/ˈbrɔːdn/|v|mở mang, làm rộng ra|Travel can broaden your mind.|Du lịch có thể mở mang đầu óc.
+build up|/ˌbɪld ˈʌp/|phr v|tăng dần, bồi đắp|Exercise will build up your strength.|Tập thể dục sẽ bồi đắp sức khỏe cho bạn.
+conducive|/kənˈdjuːsɪv/|adj|thuận lợi cho (+ to)|A quiet room is conducive to study.|Phòng yên tĩnh thuận lợi cho việc học.
+demand|/dɪˈmɑːnd/|n|nhu cầu|Demand for electric bikes is rising.|Nhu cầu xe đạp điện đang tăng.
+influx|/ˈɪnflʌks/|n|dòng đổ vào ồ ạt|Summer brings an influx of tourists.|Mùa hè mang đến một lượng lớn du khách.
+situation|/ˌsɪtʃuˈeɪʃn/|n|tình huống, tình hình|The situation is under control.|Tình hình đang được kiểm soát.
+serious|/ˈsɪəriəs/|adj|nghiêm trọng, nghiêm túc|The leak is not a serious problem.|Chỗ rò rỉ không phải vấn đề nghiêm trọng.
+concern|/kənˈsɜːn/|n|mối lo ngại|Noise is the main concern of the neighbors.|Tiếng ồn là mối lo chính của hàng xóm.`],
+["Mô tả đồ vật",`
+characteristic|/ˌkærəktəˈrɪstɪk/|n|đặc điểm|A long tail is a characteristic of this bird.|Đuôi dài là đặc điểm của loài chim này.
+description|/dɪˈskrɪpʃn/|n|sự mô tả|The description online was accurate.|Phần mô tả trên mạng rất đúng.
+element|/ˈelɪmənt/|n|thành phần, yếu tố cấu thành|Color is a key element of the design.|Màu sắc là một thành phần chính của thiết kế.
+basic|/ˈbeɪsɪk/|adj|cơ bản|The room has only basic furniture.|Căn phòng chỉ có đồ đạc cơ bản.
+advanced|/ədˈvɑːnst/|adj|nâng cao, tiên tiến|This is a class for advanced swimmers.|Đây là lớp cho người bơi trình độ nâng cao.
+be made of|/bi ˈmeɪd əv/|phr|được làm bằng|The bag seems to be made of paper.|Chiếc túi có vẻ được làm bằng giấy.
+sharp|/ʃɑːp/|adj|sắc, sắc nét|Be careful, the knife is sharp.|Cẩn thận, con dao sắc đấy.
+smooth|/smuːð/|adj|mịn, suôn sẻ|The table has a smooth surface.|Cái bàn có bề mặt mịn.
+narrow|/ˈnærəʊ/|adj|hẹp|A truck cannot pass through this narrow street.|Xe tải không thể đi qua con phố hẹp này.
+deluxe|/dɪˈlʌks/|adj|cao cấp, sang trọng|They upgraded us to a deluxe room.|Họ nâng chúng tôi lên phòng cao cấp.
+elegance|/ˈelɪɡəns/|n|sự thanh lịch|White flowers add elegance to the hall.|Hoa trắng tăng thêm vẻ thanh lịch cho sảnh.
+delicately|/ˈdelɪkətli/|adv|một cách tinh tế, nhẹ nhàng|The cake was delicately decorated.|Chiếc bánh được trang trí tinh tế.
+strong|/strɒŋ/|adj|mạnh, chắc chắn|You need a strong box for these books.|Bạn cần một cái hộp chắc cho đống sách này.
+convenient|/kənˈviːniənt/|adj|tiện lợi|Is Friday convenient for you?|Thứ Sáu có tiện cho bạn không?
+function|/ˈfʌŋkʃn/|n|chức năng|This button has only one function.|Nút này chỉ có một chức năng.`],
+["Số lượng & mức độ",`
+portion|/ˈpɔːʃn/|n|phần, khẩu phần|A large portion of the money goes to schools.|Phần lớn số tiền dành cho trường học.
+remainder|/rɪˈmeɪndə(r)/|n|phần còn lại|Pay half now and the remainder in June.|Trả một nửa bây giờ và phần còn lại vào tháng Sáu.
+limit|/ˈlɪmɪt/|n|giới hạn|The speed limit here is forty.|Giới hạn tốc độ ở đây là bốn mươi.
+variety|/vəˈraɪəti/|n|sự đa dạng, nhiều loại|The market sells a variety of cheeses.|Chợ bán nhiều loại phô mai.
+individual|/ˌɪndɪˈvɪdʒuəl/|adj|riêng lẻ, từng cái|Each guest gets an individual pie.|Mỗi khách được một chiếc bánh riêng.
+general|/ˈdʒenrəl/|adj|chung, tổng quát|I have a general idea of the plan.|Tôi nắm ý chung của kế hoạch.
+relatively|/ˈrelətɪvli/|adv|tương đối|The exam was relatively easy.|Bài thi tương đối dễ.
+commonly|/ˈkɒmənli/|adv|thường, phổ biến|Rice is commonly served with fish.|Cơm thường được dọn cùng cá.
+frequently|/ˈfriːkwəntli/|adv|thường xuyên|Buses run frequently in the morning.|Buổi sáng xe buýt chạy thường xuyên.
+regularly|/ˈreɡjələli/|adv|đều đặn|Water the plants regularly.|Hãy tưới cây đều đặn.
+usually|/ˈjuːʒuəli/|adv|thường thường|I usually wake up at six.|Tôi thường dậy lúc sáu giờ.
+separately|/ˈseprətli/|adv|riêng ra|Wash dark clothes separately.|Giặt riêng quần áo tối màu.
+value|/ˈvæljuː/|n|giá trị|The painting has gone up in value.|Bức tranh đã tăng giá trị.
+tier|/tɪə(r)/|n|tầng, bậc, hạng|The top tier of seats is sold out.|Hạng ghế cao nhất đã bán hết.
+chain|/tʃeɪn/|n|chuỗi (cửa hàng)|He owns a chain of coffee shops.|Anh ấy sở hữu một chuỗi quán cà phê.`],
+["Hành động thường gặp",`
+acquire|/əˈkwaɪə(r)/|v|có được, mua lại|Children acquire new words quickly.|Trẻ em học được từ mới rất nhanh.
+allow|/əˈlaʊ/|v|cho phép|The hotel does not allow smoking.|Khách sạn không cho phép hút thuốc.
+combine|/kəmˈbaɪn/|v|kết hợp|Combine the flour and sugar in a bowl.|Trộn chung bột và đường trong bát.
+continue|/kənˈtɪnjuː/|v|tiếp tục|We will continue after lunch.|Chúng ta sẽ tiếp tục sau bữa trưa.
+divide|/dɪˈvaɪd/|v|chia ra|Let's divide the work into four parts.|Hãy chia công việc thành bốn phần.
+draw|/drɔː/|v|thu hút; vẽ|The show will draw a large crowd.|Buổi diễn sẽ thu hút đông người.
+cover|/ˈkʌvə(r)/|v|bao gồm, che phủ|The price does not cover drinks.|Giá không bao gồm đồ uống.
+perform|/pəˈfɔːm/|v|thực hiện, biểu diễn|Students will perform two songs.|Học sinh sẽ biểu diễn hai bài hát.
+protect|/prəˈtekt/|v|bảo vệ|A case will protect your phone.|Ốp lưng sẽ bảo vệ điện thoại của bạn.
+require|/rɪˈkwaɪə(r)/|v|đòi hỏi, yêu cầu phải có|These plants require a lot of sun.|Loại cây này cần nhiều nắng.
+incorporate|/ɪnˈkɔːpəreɪt/|v|đưa vào, tích hợp|We tried to incorporate your ideas.|Chúng tôi đã cố đưa ý tưởng của bạn vào.
+relinquish|/rɪˈlɪŋkwɪʃ/|v|từ bỏ, nhường lại|He refused to relinquish control.|Ông ấy không chịu nhường quyền kiểm soát.
+identify|/aɪˈdentɪfaɪ/|v|nhận diện|Can you identify this flower?|Bạn có nhận ra loài hoa này không?
+control|/kənˈtrəʊl/|v|kiểm soát|This dial lets you control the volume.|Núm này giúp bạn điều chỉnh âm lượng.
+remember|/rɪˈmembə(r)/|v|nhớ|Remember to turn off the lights.|Nhớ tắt đèn nhé.`],
+["Cụm động từ hay gặp",`
+bring in|/ˌbrɪŋ ˈɪn/|phr v|thuê vào, mang vào|We may bring in extra staff for the holidays.|Chúng tôi có thể thuê thêm nhân viên dịp lễ.
+catch up|/ˌkætʃ ˈʌp/|phr v|bắt kịp|I stayed late to catch up on my work.|Tôi ở lại muộn để làm cho kịp việc.
+fall to|/ˈfɔːl tuː/|phr v|thuộc trách nhiệm của|The cleaning will fall to the last person here.|Việc dọn dẹp sẽ thuộc về người ở lại cuối cùng.
+give up|/ˌɡɪv ˈʌp/|phr v|bỏ cuộc, từ bỏ|Don't give up after one mistake.|Đừng bỏ cuộc sau một lỗi.
+lock into|/ˌlɒk ˈɪntuː/|phr v|ràng buộc vào|Do not lock into a long contract.|Đừng tự ràng buộc vào hợp đồng dài.
+look to|/ˈlʊk tuː/|phr v|trông cậy vào|Small shops look to locals for support.|Cửa hàng nhỏ trông cậy vào sự ủng hộ của dân địa phương.
+out of|/ˈaʊt əv/|prep|hết; ra khỏi|We are out of milk again.|Chúng ta lại hết sữa rồi.
+pick up|/ˌpɪk ˈʌp/|phr v|đón, lấy|Can you pick up the cake at five?|Bạn lấy bánh lúc năm giờ được không?
+sell out|/ˌsel ˈaʊt/|phr v|bán hết sạch|Tickets always sell out in an hour.|Vé luôn bán hết trong một giờ.
+stay on top of|/ˌsteɪ ɒn ˈtɒp əv/|phr|nắm sát tình hình|I make lists to stay on top of my tasks.|Tôi lập danh sách để nắm sát công việc.
+take back|/ˌteɪk ˈbæk/|phr v|trả lại (hàng), nhận lại|You can take back the shoes within a week.|Bạn có thể trả lại giày trong vòng một tuần.
+take out|/ˌteɪk ˈaʊt/|phr v|lấy ra, rút ra|I need to take out some cash.|Tôi cần rút ít tiền mặt.
+accustom|/əˈkʌstəm/|v|làm cho quen (+ to)|It takes time to accustom yourself to a new city.|Cần thời gian để quen với thành phố mới.
+check in|/ˌtʃek ˈɪn/|phr v|làm thủ tục nhận phòng, lên máy bay|You can check in after two o'clock.|Bạn có thể nhận phòng sau hai giờ.
+in depth|/ˌɪn ˈdepθ/|phr|một cách chuyên sâu|The book covers the topic in depth.|Cuốn sách trình bày chủ đề rất chuyên sâu.`],
+["Di chuyển & lịch trình",`
+arrive|/əˈraɪv/|v|đến nơi|The guests will arrive before noon.|Khách sẽ đến trước buổi trưa.
+depart|/dɪˈpɑːt/|v|khởi hành|Trains to the coast depart every hour.|Tàu đi biển khởi hành mỗi giờ.
+board|/bɔːd/|v|lên (tàu, máy bay)|Families may board the plane first.|Gia đình có trẻ em được lên máy bay trước.
+embarkation|/ˌembɑːˈkeɪʃn/|n|sự lên tàu, lên máy bay|Embarkation starts at noon at Pier 4.|Việc lên tàu bắt đầu lúc trưa tại cầu cảng 4.
+blanket|/ˈblæŋkɪt/|n|cái chăn|May I have a blanket, please?|Cho tôi xin một cái chăn được không?
+schedule|/ˈʃedjuːl/|n|lịch trình, thời gian biểu|The bus schedule changes in winter.|Lịch xe buýt thay đổi vào mùa đông.
+housekeeper|/ˈhaʊskiːpə(r)/|n|nhân viên dọn phòng|The housekeeper left clean towels.|Nhân viên dọn phòng đã để lại khăn sạch.
+service|/ˈsɜːvɪs/|n|dịch vụ|The service at the hotel was excellent.|Dịch vụ ở khách sạn rất tuyệt.
+quote|/kwəʊt/|v|báo giá|The agent will quote a price by phone.|Nhân viên sẽ báo giá qua điện thoại.
+busy|/ˈbɪzi/|adj|bận rộn|The airport is busy on Fridays.|Sân bay đông đúc vào thứ Sáu.
+nervously|/ˈnɜːvəsli/|adv|một cách hồi hộp|He nervously checked his passport again.|Anh ấy hồi hộp kiểm tra lại hộ chiếu.
+thrill|/θrɪl/|n|cảm giác phấn khích|The boat ride was a real thrill.|Chuyến đi thuyền thật sự phấn khích.
+economize|/ɪˈkɒnəmaɪz/|v|tiết kiệm chi tiêu|We economize by cooking at home.|Chúng tôi tiết kiệm bằng cách nấu ăn ở nhà.
+system|/ˈsɪstəm/|n|hệ thống|The city has a good subway system.|Thành phố có hệ thống tàu điện ngầm tốt.
+run|/rʌn/|v|chạy, vận hành|The machine can run all night.|Máy có thể chạy suốt đêm.`],
+["Tiền bạc & giấy tờ",`
+market|/ˈmɑːkɪt/|n|thị trường, chợ|There is a market for used furniture.|Có thị trường cho đồ nội thất cũ.
+profitably|/ˈprɒfɪtəbli/|adv|có lãi|The farm has run profitably for years.|Nông trại hoạt động có lãi nhiều năm nay.
+reconcile|/ˈrekənsaɪl/|v|đối chiếu cho khớp; hòa giải|Please reconcile the bank statement.|Vui lòng đối chiếu bản sao kê ngân hàng.
+record|/ˈrekɔːd/|n|hồ sơ, bản ghi|Keep a record of your spending.|Hãy ghi lại các khoản chi tiêu.
+file|/faɪl/|v|nộp, lưu hồ sơ|You must file the form by April.|Bạn phải nộp mẫu đơn trước tháng Tư.
+statement|/ˈsteɪtmənt/|n|bản sao kê, lời tuyên bố|The bank sends a statement every month.|Ngân hàng gửi bản sao kê mỗi tháng.
+order|/ˈɔːdə(r)/|v|đặt mua, gọi món|I would like to order two pizzas.|Tôi muốn gọi hai cái pizza.
+mistake|/mɪˈsteɪk/|n|lỗi sai|There is a mistake in the total.|Có một lỗi trong tổng số.
+restricted|/rɪˈstrɪktɪd/|adj|bị hạn chế|Access to this area is restricted.|Khu vực này hạn chế ra vào.
+registered|/ˈredʒɪstəd/|adj|có đăng ký; bảo đảm (thư)|Send the letter by registered mail.|Hãy gửi thư bằng đường bảo đảm.
+return|/rɪˈtɜːn/|n|lợi nhuận; sự trở lại|The investment gave a good return.|Khoản đầu tư cho lợi nhuận tốt.
+vested|/ˈvestɪd/|adj|được hưởng trọn quyền lợi|Employees are fully vested after five years.|Nhân viên được hưởng trọn quyền lợi sau năm năm.
+preparation|/ˌprepəˈreɪʃn/|n|sự chuẩn bị|Good preparation saves time later.|Chuẩn bị tốt giúp tiết kiệm thời gian về sau.
+secure|/sɪˈkjʊə(r)/|adj|an toàn, chắc chắn|Keep your documents in a secure place.|Hãy cất giấy tờ ở nơi an toàn.
+policy|/ˈpɒləsi/|n|chính sách; hợp đồng bảo hiểm|The store has a clear return policy.|Cửa hàng có chính sách trả hàng rõ ràng.`],
+["Quy tắc & quyền hạn",`
+obligate|/ˈɒblɪɡeɪt/|v|bắt buộc về pháp lý|The contract does not obligate you to buy.|Hợp đồng không bắt buộc bạn phải mua.
+conform|/kənˈfɔːm/|v|làm đúng theo (+ to)|Toys must conform to safety rules.|Đồ chơi phải đúng theo quy định an toàn.
+permit|/pəˈmɪt/|v|cho phép (trang trọng)|The rules do not permit pets.|Nội quy không cho phép mang thú cưng.
+authorize|/ˈɔːθəraɪz/|v|ủy quyền, phê chuẩn|Only the owner can authorize repairs.|Chỉ chủ sở hữu mới có thể phê chuẩn việc sửa chữa.
+entitle|/ɪnˈtaɪtl/|v|cho quyền được (+ to)|This ticket will entitle you to a free drink.|Vé này cho bạn quyền nhận một đồ uống miễn phí.
+designate|/ˈdezɪɡneɪt/|v|chỉ định|We will designate a smoking area.|Chúng tôi sẽ chỉ định một khu hút thuốc.
+constitute|/ˈkɒnstɪtjuːt/|v|cấu thành, chiếm|Women constitute half of the team.|Phụ nữ chiếm một nửa nhóm.
+scrutiny|/ˈskruːtəni/|n|sự xem xét kỹ|The deal is under close scrutiny.|Thương vụ đang được xem xét kỹ.
+admit|/ədˈmɪt/|v|thừa nhận; cho vào|He had to admit his error.|Anh ấy phải thừa nhận lỗi của mình.
+escort|/ɪˈskɔːt/|v|hộ tống, đi cùng|A guard will escort you to the door.|Bảo vệ sẽ đi cùng bạn ra cửa.
+mission|/ˈmɪʃn/|n|sứ mệnh|Our mission is to feed hungry families.|Sứ mệnh của chúng tôi là giúp các gia đình có cái ăn.
+pertinent|/ˈpɜːtɪnənt/|adj|liên quan, thích đáng|Please bring all pertinent papers.|Vui lòng mang mọi giấy tờ liên quan.
+waste|/weɪst/|n|sự lãng phí, rác thải|Buying two would be a waste of money.|Mua hai cái sẽ là lãng phí tiền.
+overview|/ˈəʊvəvjuː/|n|cái nhìn tổng quan|She gave us an overview of the course.|Cô ấy cho chúng tôi cái nhìn tổng quan về khóa học.
+method|/ˈmeθəd/|n|phương pháp|This cooking method keeps the meat soft.|Phương pháp nấu này giữ thịt mềm.`],
+["Ăn uống & cửa hàng",`
+culinary|/ˈkʌlɪnəri/|adj|thuộc về ẩm thực|He studied at a culinary school in Italy.|Anh ấy học trường ẩm thực ở Ý.
+taste|/teɪst/|n|gu, khẩu vị; vị|My sister has good taste in music.|Chị tôi có gu âm nhạc tốt.
+outlet|/ˈaʊtlet/|n|cửa hàng bán lẻ; ổ cắm|The brand opened an outlet near the station.|Thương hiệu mở một cửa hàng gần nhà ga.
+theme|/θiːm/|n|chủ đề|The theme of the party is the sea.|Chủ đề bữa tiệc là biển.
+approach|/əˈprəʊtʃ/|n|cách tiếp cận|Let's try a different approach.|Hãy thử một cách tiếp cận khác.
+list|/lɪst/|n|danh sách|Put eggs on the shopping list.|Hãy ghi trứng vào danh sách mua sắm.
+mix-up|/ˈmɪks ʌp/|n|sự nhầm lẫn lẫn lộn|There was a mix-up with our orders.|Có sự nhầm lẫn giữa các món chúng tôi gọi.
+guide|/ɡaɪd/|n|sách hướng dẫn, người hướng dẫn|I bought a guide to local food.|Tôi mua sách hướng dẫn về món ăn địa phương.
+daringly|/ˈdeərɪŋli/|adv|một cách táo bạo|The chef daringly mixed fish and fruit.|Đầu bếp táo bạo trộn cá với trái cây.
+excite|/ɪkˈsaɪt/|v|làm háo hức|New dishes excite our regular guests.|Món mới làm khách quen háo hức.
+suit|/suːt/|v|hợp với|Does this color suit me?|Màu này có hợp với tôi không?
+sample|/ˈsɑːmpl/|n|mẫu thử|Try a free sample of the soup.|Hãy nếm thử miễn phí món súp.
+offer|/ˈɒfə(r)/|v|đưa ra, mời|They offer free coffee in the morning.|Họ mời cà phê miễn phí vào buổi sáng.
+everyday|/ˈevrideɪ/|adj|thường ngày|These plates are for everyday use.|Những chiếc đĩa này để dùng thường ngày.
+enterprise|/ˈentəpraɪz/|n|doanh nghiệp|The bakery is a family enterprise.|Tiệm bánh là doanh nghiệp gia đình.`],
+["Nghệ thuật & thời gian rảnh",`
+entertainment|/ˌentəˈteɪnmənt/|n|sự giải trí|There is live entertainment on Fridays.|Có chương trình giải trí trực tiếp vào thứ Sáu.
+leisure|/ˈleʒə(r)/|n|thời gian rảnh rỗi|She reads in her leisure time.|Cô ấy đọc sách lúc rảnh rỗi.
+relaxation|/ˌriːlækˈseɪʃn/|n|sự thư giãn|Music is my favorite form of relaxation.|Âm nhạc là cách thư giãn tôi thích nhất.
+collection|/kəˈlekʃn/|n|bộ sưu tập|The museum has a collection of old maps.|Bảo tàng có bộ sưu tập bản đồ cổ.
+criticism|/ˈkrɪtɪsɪzəm/|n|lời phê bình|The film received some criticism.|Bộ phim nhận một số lời phê bình.
+fashion|/ˈfæʃn/|n|thời trang|Long coats are back in fashion.|Áo khoác dài đang thịnh hành trở lại.
+spectrum|/ˈspektrəm/|n|dải, phổ (màu, ý kiến)|The show covers a wide spectrum of styles.|Triển lãm bao quát một dải phong cách rộng.
+representation|/ˌreprɪzenˈteɪʃn/|n|sự thể hiện, đại diện|The painting is a representation of winter.|Bức tranh là sự thể hiện mùa đông.
+successive|/səkˈsesɪv/|adj|liên tiếp|The team won three successive games.|Đội thắng ba trận liên tiếp.
+action|/ˈækʃn/|n|hành động|The story is full of action.|Câu chuyện đầy hành động.
+disperse|/dɪˈspɜːs/|v|giải tán, tản ra|The crowd began to disperse after the show.|Đám đông bắt đầu tản ra sau buổi diễn.
+disparate|/ˈdɪspərət/|adj|khác biệt hẳn nhau|The band mixes disparate kinds of music.|Ban nhạc trộn những thể loại rất khác nhau.
+disseminate|/dɪˈsemɪneɪt/|v|phổ biến, lan truyền|Radio helps disseminate the news.|Đài phát thanh giúp phổ biến tin tức.
+link|/lɪŋk/|n|mối liên kết, đường dẫn|Click the link to watch the video.|Bấm vào đường dẫn để xem video.
+translation|/trænzˈleɪʃn/|n|bản dịch|I read the book in translation.|Tôi đọc bản dịch của cuốn sách.`],
+["Sức khỏe & kỹ thuật",`
+aware|/əˈweə(r)/|adj|có nhận thức, biết rõ|Few people are aware of the danger.|Ít người biết rõ mối nguy hiểm.
+distraction|/dɪˈstrækʃn/|n|điều gây mất tập trung|My phone is a big distraction.|Điện thoại là thứ làm tôi mất tập trung nhiều.
+illuminate|/ɪˈluːmɪneɪt/|v|chiếu sáng|Small lamps illuminate the path.|Những ngọn đèn nhỏ chiếu sáng lối đi.
+physically|/ˈfɪzɪkli/|adv|về mặt thể chất|The work is physically hard.|Công việc nặng về mặt thể chất.
+aspect|/ˈæspekt/|n|khía cạnh|Cost is only one aspect of the problem.|Chi phí chỉ là một khía cạnh của vấn đề.
+emphasize|/ˈemfəsaɪz/|v|nhấn mạnh|Coaches emphasize the need for rest.|Huấn luyện viên nhấn mạnh sự cần thiết của nghỉ ngơi.
+sense|/sens/|n|giác quan, cảm giác|Dogs have a strong sense of smell.|Chó có khứu giác nhạy.
+disk|/dɪsk/|n|ổ đĩa|Save a copy on a separate disk.|Hãy lưu một bản sao trên ổ đĩa riêng.
+revolution|/ˌrevəˈluːʃn/|n|cuộc cách mạng|The Internet started a revolution in shopping.|Internet mở ra cuộc cách mạng trong mua sắm.
+reflection|/rɪˈflekʃn/|n|sự phản ánh, hình phản chiếu|I saw my reflection in the window.|Tôi thấy hình phản chiếu của mình trong cửa sổ.
+project|/ˈprɒdʒekt/|n|dự án|The project needs three more people.|Dự án cần thêm ba người.
+plan|/plæn/|v|lên kế hoạch|Plan your meals for the week.|Hãy lên kế hoạch bữa ăn cho cả tuần.
+ship|/ʃɪp/|v|gửi hàng đi|We can ship the parts tomorrow.|Chúng tôi có thể gửi linh kiện đi vào ngày mai.
+clinic|/ˈklɪnɪk/|n|phòng khám|The clinic opens at eight.|Phòng khám mở cửa lúc tám giờ.
+nutrition|/njuˈtrɪʃn/|n|dinh dưỡng|Good nutrition helps you heal faster.|Dinh dưỡng tốt giúp bạn mau lành hơn.`]
 ].forEach(([topic,t])=>{const i=VOCAB.length;VOCAB.push({topic,words:t.trim().split("\n").map((l,j)=>{const[w,ipa,pos,vi,ex,exVi]=l.split("|");return{id:`v${i}-${j}`,topic:i,w,ipa,pos,vi,ex,exVi}})})});

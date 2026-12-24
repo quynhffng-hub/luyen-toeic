@@ -1,6 +1,6 @@
 # Luyện TOEIC 4 kỹ năng
 
-Website học TOEIC bằng tiếng Việt: Nghe và Đọc Part 1 đến 7, Nói, Viết, từ vựng ôn ngắt quãng, trò chơi nối chữ, thi thử và lộ trình 400 lên 750+.
+Website học TOEIC bằng tiếng Việt: kho bài tập theo kỹ năng (Nghe, Nói, Đọc, Viết), mục Luyện đề riêng theo Part 1 đến 7, từ vựng ôn ngắt quãng, trò chơi nối chữ, thi thử và lộ trình 400 lên 750+.
 
 ## Chạy
 
@@ -18,6 +18,7 @@ Mở `index.html` bằng Chrome. Không cần cài đặt.
 | `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
 | `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình, linh vật Bông |
+| `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |
 | `build.py` | Gộp thành một tệp `luyen-toeic.html` để gửi hoặc mở ngoại tuyến |
 

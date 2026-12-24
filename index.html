@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Luyện TOEIC 4 kỹ năng</title>
-<meta name="claude:search" content="Website học TOEIC 4 kỹ năng bằng tiếng Việt: Nghe và Đọc Part 1 đến 7, Nói qua mic, Viết email và bài luận được Claude chấm và sửa lỗi, thẻ từ vựng, trò chơi nối chữ và nối cặp, ngữ pháp, thi thử và lộ trình 400 lên 750+. Giao diện hồng pastel dễ thương với linh vật cừu Bông và phiếu tô đáp án. TOEIC speaking and writing practice, mock test, flashcards.">
+<meta name="claude:search" content="Website học TOEIC 4 kỹ năng bằng tiếng Việt: Nghe và Đọc Part 1 đến 7, kho bài tập theo từng kỹ năng, Nói qua mic, Viết email và bài luận được Claude chấm và sửa lỗi, thẻ từ vựng, trò chơi nối chữ và nối cặp, ngữ pháp, thi thử và lộ trình 400 lên 750+. Giao diện hồng pastel dễ thương với linh vật cừu Bông và phiếu tô đáp án. TOEIC speaking and writing practice, mock test, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap">
 <style>
@@ -68,6 +68,9 @@ mark{background:var(--yel);color:#24191d;border-radius:4px;padding:0 3px}ul,ol{m
 .card.open{animation:pop .22s ease-out}@keyframes pop{from{transform:rotateY(70deg)}}@media(prefers-reduced-motion:reduce){.card.open{animation:none}}
 .chain{gap:14px}.log{display:grid;gap:8px;max-height:min(44vh,420px);overflow-y:auto;align-content:start;padding:4px}.turn{display:flex}.turn.me{justify-content:flex-end}.wd{border:0;background:var(--band);border-radius:22px 22px 22px 6px;padding:9px 18px;font-size:20px;font-weight:700;min-height:46px;max-width:100%;overflow-wrap:anywhere}.me .wd{background:var(--yel);border-radius:22px 22px 6px 22px}.wd u{color:var(--rose);text-underline-offset:4px;font-weight:800}
 .cbar{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}.big3{font-size:24px;color:var(--rose);line-height:1}.lk{border:0;background:none;color:var(--rose);text-decoration:underline;font-weight:700;padding:6px 2px}a{color:var(--rose)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.seg button{border:2px solid var(--edge);background:var(--bg);border-radius:20px;padding:10px 4px;display:grid;justify-items:center;min-height:60px}.seg b{font-size:19px}.seg [aria-pressed=true]{background:var(--btn);border-color:var(--rose)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles.col{display:grid}.tiles.in{min-height:64px;border:2px dashed var(--edge);border-radius:20px;padding:10px;align-items:center}.tile{border:2px solid var(--edge);background:var(--bg);border-radius:14px;padding:8px 14px;min-height:46px;font-weight:700;font-size:17px;text-align:left}.in .tile{background:var(--yel);border-color:#efc95a}.tile:disabled{cursor:default}
+.btn svg{vertical-align:-4px}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.games button{display:flex;gap:14px;align-items:center;text-align:left;background:var(--pale);border:2px solid var(--edge);border-radius:24px;padding:14px}.games button:hover{background:var(--band)}.games svg{flex:none}.games span{display:grid}.games b{font-size:19px}
 .match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,12vw,110px);touch-action:none}.match>div{display:grid;gap:10px;grid-auto-rows:1fr}.match svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .chip{border:2px solid var(--edge);background:var(--bg);border-radius:18px;min-height:58px;padding:8px 10px;font-weight:700;line-height:1.25;user-select:none;-webkit-user-select:none;overflow-wrap:break-word;width:100%}.match .chip{touch-action:none}.chip.sel{background:var(--btn);border-color:var(--rose)}.chip.done{background:var(--yel);border-color:#efc95a;cursor:default}.chip.bad{background:#fff;border:2px dashed var(--rose);color:var(--rose)}
@@ -84,5 +87,6 @@ mark{background:var(--yel);color:#24191d;border-radius:4px;padding:0 3px}ul,ol{m
 <script src="basic.js"></script>
 <script src="lexicon.js"></script>
 <script src="skills.js"></script>
+<script src="kho.js"></script>
 <script src="app.js"></script>
 </body></html>
