@@ -42,6 +42,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
 | `khode.js` | Bài theo dạng đề TOEIC chỉ có trong Kho bài |
 | `doc.js` | Bài đọc hiểu Part 7 loại 1, 2 và 3 đoạn văn |
+| `noiviet.js` | Kho Nói và Viết: bài luyện từng bước cho mỗi dạng câu, và bài theo dạng đề (tự soạn) |
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
 | `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
