@@ -34,11 +34,11 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `part12.js` | Thêm tranh Part 1 và câu Part 2 cho Luyện đề |
 | `part34.js` | Thêm hội thoại Part 3 và bài nói Part 4 |
 | `part567.js` | Thêm Part 5, 6, 7 và đề Nói, Viết |
-| `tranh.js` | 20 tranh mới và câu hỏi tranh chỉ có trong Kho bài |
+| `tranh.js` | 28 tranh (8 tranh cuối dành cho đề Nói và Viết số 5-8) và câu hỏi tranh chỉ có trong Kho bài |
 | `de.js` | Ba đề thi thử 50 câu, câu hỏi riêng không có trong phần luyện tập |
 | `de2.js` | Đề thi thử số 4, 5, 6, cùng cấu trúc với `de.js` |
 | `de3.js` | Đề thi thử số 7, 8, 9, cùng cấu trúc với `de.js` |
-| `denv.js` | Bốn đề thi thử Nói và bốn đề thi thử Viết |
+| `denv.js` | Tám đề thi thử Nói và tám đề thi thử Viết |
 | `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
 | `khode.js` | Bài theo dạng đề TOEIC chỉ có trong Kho bài |
 | `doc.js` | Bài đọc hiểu Part 7 loại 1, 2 và 3 đoạn văn |

@@ -9,6 +9,7 @@ const flower=(x,y,c,r=9)=>[0,72,144,216,288].map(a=>`<circle cx="${x+r*.85*Math.
 const bike=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-46,46].map(k=>`<circle cx="${k}" cy="0" r="33" fill="none" stroke="#2b2f36" stroke-width="6"/>`+ln(`M${k-30} 0h60M${k} -30v60M${k-21} -21l42 42M${k+21} -21l-42 42`,"#9aa1a8",1.5)).join("")}${ln("M-46 0L-22 -50H30L46 0M-22 -50L-4 0H-46M-4 0L30 -50M30 -50l-5-20h18",OL,9)}${ln("M-46 0L-22 -50H30L46 0M-22 -50L-4 0H-46M-4 0L30 -50",c,5)}${ln("M30 -50l-5-20h18","#59626e",5)}${pa("M-36 -60h28q4 8-6 9h-16z","#2b2f36",1)}${cb(-4,0,7,"#aab0b6")}</g>`;
 const seat=(x,y,c)=>rb(x-20,y-40,40,40,c,7)+rb(x-23,y,46,11,"#59626e",3)+ln(`M${x-16} ${y+11}v24M${x+16} ${y+11}v24`,"#59626e",5);
 const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 14q-22-2-16-20 6-14 22-10 8-24 34-18 20 4 22 20 24-6 28 12 0 16-18 16z" fill="#fff"/></g>`;
+const shoe=(x,y,c,f=1)=>`<g transform="translate(${x+(f<0?54:0)} ${y}) scale(${f} 1)">${pa("M2 -2v-26q10 6 18-2l16 16q18 2 18 12z",c)}${ln("M2 -2h52","#fff",4)}${ln("M22 -20l7-5M28 -14l7-5",OL,2)}</g>`;
 const roomy=(a,b)=>wall(a,b,350)+bx(0,344,800,9,"#fff");
 Object.assign(SCENES,{
 laundry:{vi:"Tranh một tiệm giặt",desc:"In a laundromat, a woman with long hair puts clothes into a washing machine. The door of the machine is open. Two other machines are closed. There is a basket full of clothes on the floor, and bottles of detergent stand on a shelf.",
@@ -139,7 +140,72 @@ orchard:{vi:"Tranh một vườn táo",desc:"In an orchard, a woman stands on a 
  +ln("M276 430L336 150M350 430L352 150",OL,13)+ln("M276 430L336 150M350 430L352 150","#d9a566",8)+[190,230,270,310,350,390].map(y=>ln(`M${336-(y-150)*.214} ${y}h${16+(y-150)*.205}`,"#c08a52",8)).join("")
  +man({x:318,y:262,s:.95,long:1,top:"#ffcb2e",leg:"#4a78b0",arms:[[34,-16,62,-40],[26,30,44,8]],legs:[[-4,42,-2,88],[14,40,18,48]]})
  +man({x:618,y:314,top:"#e0672a",cap:"#e6c98a",beard:1,hair:"#6b3a1f",arms:[[-28,34,-62,44],[-18,42,-34,54]],face:-1})+pa("M520 280h72l-10 46h-52z","#c08a52")+ln("M524 294h64M528 308h56","#8d6430",3)+[[534,274],[554,268],[576,274]].map(([x,y])=>cb(x,y,11,"#e0483c")).join("")
- +[[60,372],[170,372],[114,318]].map(([x,y])=>[0,1,2,3].map(i=>cb(x+16+i*24,y,12,i%2?"#e0483c":"#c9d85a")).join("")+rb(x,y,104,50,"#d9a566",2)+ln(`M${x+2} ${y+17}h100M${x+2} ${y+34}h100`,"#8d6430",3)).join("")}
+ +[[60,372],[170,372],[114,318]].map(([x,y])=>[0,1,2,3].map(i=>cb(x+16+i*24,y,12,i%2?"#e0483c":"#c9d85a")).join("")+rb(x,y,104,50,"#d9a566",2)+ln(`M${x+2} ${y+17}h100M${x+2} ${y+34}h100`,"#8d6430",3)).join("")},
+// 8 tranh chỉ dùng cho đề thi thử Nói và Viết số 5-8 (câu tả tranh không có trong phần luyện tập)
+postoff:{vi:"Tranh một bưu điện",desc:"In a post office, a clerk in a blue cap stands behind the counter next to a package on a scale. A woman with long hair stands in front of the counter and hands the clerk an envelope. Behind her, a man with a beard is holding a large cardboard box. Shelves full of packages stand behind the clerk, and a clock hangs on the wall.",
+ art:()=>roomy("#fdf0d8","#c7ab90")+rb(60,46,230,56,"#c23b5e",6)+tx(175,84,"POST OFFICE",28,"#fff")+cb(355,78,34,"#fff")+ln("M355 78V56M355 78l14 9",OL,4)
+ +rb(560,50,214,250,"#e9d2b0",3)+[122,196,270].map(y=>rb(560,y,214,9,"#a06a43",1)).join("")+[[572,78,56,44],[640,90,40,32],[694,72,62,50],[576,158,40,38],[628,146,62,50],[704,162,48,34],[570,230,66,40],[650,222,42,48],[704,236,54,34]].map(a=>box(...a)).join("")
+ +man({x:510,y:306,top:"#5a86b8",cap:"#2f4f7a",arms:[[-22,28,-52,30],[-12,36,-6,56]],legs:[],face:-1})
+ +rb(396,310,384,106,"#c08a52",3)+rb(382,296,412,18,"#8d6430",4)+[470,560,650].map(x=>ln(`M${x} 326v78`,"#8d6430",3)).join("")+rb(610,284,96,12,"#59626e",3)+rb(618,276,80,9,"#c9ced4",2)+box(626,228,62,48)+rb(716,262,40,34,"#59626e",4)+tx(736,285,"2 kg",15,"#8ff0a8")
+ +man({x:342,y:314,long:1,hair:"#6b3a1f",top:"#f28bb1",skirt:"#7b4fa0",arms:[[34,22,84,14],[-12,38,-6,68]]})+rb(420,232,44,28,"#fff",2)+ln("M421 233l21 14 21-14",OL,2)
+ +man({x:176,y:314,beard:1,top:"#58a05b",skin:SK2,arms:[[28,34,64,46],[14,40,40,60]]})+box(196,226,86,76)+cb(206,300,9,SK2)+cb(240,303,9,SK2)},
+bakery:{vi:"Tranh một lò bánh mì",desc:"In a bakery, a man in a white hat and an apron takes a tray of bread out of a large oven. On the right, a woman in an apron rolls out dough on a table. There is a bag of flour and a bowl of eggs on the table. Loaves of bread are lined up on two shelves on the wall.",
+ art:()=>roomy("#fbe6d3","#b98d6b")+rb(40,110,196,304,"#8b949d",8)+rb(56,126,164,34,"#59626e",4)+[78,108,138].map(x=>cb(x,143,8,"#fff")).join("")+rb(166,133,44,20,"#2b2f36",2)+tx(188,149,"220",14,"#ff9b6a")+rb(60,176,156,112,"#3a2622",4)+rb(68,184,140,96,"#ff9b4a",3)+ln("M72 214h132M72 246h132","#59626e",4)+[92,128,164].map(x=>el(x,236,16,10,"#d98d45")).join("")+rb(56,304,164,92,"#a9b1b8",4)+rb(110,316,56,8,"#59626e",3)
+ +[[430,96],[430,168]].map(([x,y])=>rb(x,y,330,10,"#a06a43",2)+[0,1,2,3,4].map(i=>pa(`M${x+12+i*64} ${y}q-4-34 26-34t26 34z`,i%2?"#c97b3a":"#e0a05a")+ln(`M${x+28+i*64} ${y-26}l6 10M${x+40+i*64} ${y-28}l6 10`,"#8d5426",3)).join("")).join("")
+ +man({x:362,y:314,top:"#fff",leg:"#59626e",apron:"#f3f3f0",down:1,arms:[[-36,30,-84,34],[-24,38,-66,44]],face:-1})+pa("M340 178q-20-6-16-24 6-16 22-12 6-14 20-12 14 0 18 14 18-2 20 14 0 14-18 20z","#fff")+rb(339,176,46,14,"#fff",3)
+ +rb(196,266,104,12,"#59626e",3)+[214,240,266].map(x=>pa(`M${x-13} 266q-2-20 13-20t13 20z`,"#e0a05a")).join("")
+ +man({x:566,y:312,long:1,bun:1,hair:"#8a4b25",top:"#5a86b8",apron:"#f9b9cd",down:1,arms:[[34,36,62,62],[12,42,30,64]]})
+ +rb(470,322,310,16,"#d9a566",3)+rb(486,338,14,82,"#a06a43",2)+rb(748,338,14,82,"#a06a43",2)+el(616,319,54,8,"#fff3df")+rb(576,298,80,14,"#e0a05a",7)+rb(562,302,14,6,"#8d6430",3)+rb(656,302,14,6,"#8d6430",3)+cb(596,300,9,SKIN)+cb(630,298,9,SKIN)
+ +rb(712,256,56,66,"#fff",6)+tx(740,296,"FLOUR",14,"#8d6430")+[[493,302],[507,298],[521,302]].map(([x,y])=>el(x,y,9,11,"#fbe3c8")).join("")+pa("M476 304h62q-4 19-20 19h-22q-16 0-20-19z","#7fc4c0")},
+museum:{vi:"Tranh một viện bảo tàng",desc:"In a museum, a guide with glasses points at a large painting of a sailboat on the sea. Two visitors, a man with a backpack and a woman with long hair, stand on the left and look at the painting. On the right, a blue and white vase stands on a pedestal behind a red rope.",
+ art:()=>roomy("#ece7f3","#b58e6c")+rb(286,40,226,170,"#c79a3a",4)+rb(300,54,198,142,"#bfe6f5",1)+bx(301,130,196,65,"#4f9cc4")+pa("M356 146h92l-14 22h-64z","#b4483c")+ln("M400 146V74",OL,5)+pa("M405 78q38 26 34 60h-34z","#fff")+pa("M395 88q-26 22-28 50h28z","#f9b9cd")+cb(470,82,13,"#ffd95a")+ln("M312 178h40M440 182h44M330 160h16","#fff",4)
+ +rb(536,130,34,24,"#fff",2)+ln("M542 138h22M542 146h16","#8b95a0",3)+rb(60,60,110,80,"#6f452b",3)+rb(70,70,90,60,"#fbe6a8",1)+cb(115,100,22,"#e0672a")
+ +rb(640,276,84,136,"#fff",3)+rb(630,264,104,16,"#e8e4e0",3)+pa("M664 178h36q-6 14 10 28 22 26-4 58h-48q-26-32-4-58 16-14 10-28z","#fff")+ln("M654 224q12-12 24 0t24 0 10-4M660 246q12-10 22 0t22 0","#3c6fb8",5)+rb(660,170,44,10,"#3c6fb8",3)
+ +[[596,300],[768,300]].map(([x,y])=>rb(x-5,y,10,112,"#d9a92e",2)+cb(x,y-4,9,"#d9a92e")+el(x,416,20,7,"#a87f1c")).join("")+ln("M600 312q82 62 164 0",OL,13)+ln("M600 312q82 62 164 0","#c23b5e",8)
+ +rb(118,238,28,56,"#e0a526",9)+man({x:160,y:314,top:"#4a78b0",skin:SK2,arms:[[16,40,30,70],[-14,38,-8,68]]})
+ +man({x:262,y:314,long:1,top:"#f28bb1",skirt:"#33465e",arms:[[20,38,14,18],[-14,38,-10,66]]})
+ +man({x:510,y:314,glasses:1,bun:1,long:1,hair:"#8b8580",top:"#2f7f86",arms:[[-24,2,-52,-28],[14,38,8,68]],face:-1})},
+snow:{vi:"Tranh sân nhà ngày tuyết rơi",desc:"On a snowy day, a man in a red hat clears snow from the path in front of a house with a shovel. On the right, a child puts a scarf on a snowman. The roof of the house and the trees are covered with snow.",
+ art:()=>bx(0,0,800,300,"#c4d6e4")+pa("M-10 300q180-60 400-20t420-20v200H-10z","#eef4f9")+[[470,290,.8],[742,284,.95]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${rb(-8,-20,16,24,"#8a5a3c",1)}${pa("M0 -170l40 60h-18l34 48h-20l30 46h-132l30-46h-20l34-48h-18z","#4c8f55")}${pa("M0 -170l24 36q-10 10-22 0t-26 0zM-34 -94q14 12 28 0t26 2 16-2l14 20q-14 10-26 0t-28 2-28-2-14 2z","#fff",2)}</g>`).join("")
+ +rb(40,150,230,160,"#e8b98a",2)+pa("M16 156L155 60 294 156z","#b4583a")+pa("M16 156L155 60 294 156q-14 14-28-2-16 16-34 0-16 14-36 0-18 16-40 0-18 14-38 0-20 14-38 0-16 14-28 0-14 14-36 2z","#fff")+rb(60,190,62,54,"#ffe9a8",2)+ln("M91 190v54M60 217h62","#fff",5)+rb(172,206,60,104,"#8b3a3a",3)+cb(220,260,4,"#ffcb2e")+rb(214,74,28,48,"#8d6430",1)+pa("M210 76q16-18 36 0z","#fff")
+ +pa("M176 312h56l110 140H120z","#b9b3ac",2)
+ +man({x:344,y:314,top:"#33608c",leg:"#4a4038",cap:"#d8413c",brim:0,lean:-14,down:1,face:-1,arms:[[-30,32,-58,50],[-14,36,-32,28]]})+ln("M316 256L236 376",OL,11)+ln("M316 256L236 376","#c08a52",6)+pa("M252 362l-30-14-34 40q18 24 46 16z","#8b949d")+pa("M184 384q8-30 30-22 22 2 22 34-26 18-52-12z","#fff")
+ +pa("M286 424q10-34 40-26 24-20 44 6 30 0 32 24z","#fff")
+ +cb(590,366,54,"#fff")+cb(590,284,38,"#fff")+cb(590,226,28,"#fff")+rb(562,196,56,9,"#2b2f36",2)+rb(570,160,40,38,"#2b2f36",3)+bx(571,186,38,8,"#c23b5e")+[[580,221],[599,221]].map(([x,y])=>ci(x,y,3.5,"#2b2f36")).join("")+pa("M590 228l26 5-26 5z","#ff8a3c",2)+[270,286,302].map(y=>ci(590,y,4,"#2b2f36")).join("")+ln("M556 280L508 252M514 256l-4-14","#8a5a3c",6)
+ +pa("M562 246q28 16 56 0l4 13q-32 16-64 0z","#58a05b")+pa("M610 256l14-3 8 40-16 3z","#58a05b")
+ +man({x:668,y:344,s:.78,top:"#ffcb2e",leg:"#7b4fa0",cap:"#f28bb1",brim:0,arms:[[-30,12,-54,2],[-24,28,-50,24]],face:-1})
+ +[...Array(46)].map((_,i)=>ci((i*113)%795,(i*71)%430,i%3+2.4,"#fff")).join("")},
+camp:{vi:"Tranh một khu cắm trại",desc:"At a campsite in the mountains, a woman sits on a log and stirs a pot over a campfire. On the right, a man carries some firewood. There is an orange tent with a backpack next to it. A lake and mountains can be seen in the background.",
+ art:()=>bx(0,0,800,260,"#cdeaf5")+cloud(560,54)+cloud(230,44,.8)+pa("M-10 250L130 90l90 100L330 60l150 180L600 110l210 150z","#8fa9b8")+pa("M130 90l34 38q-14 12-28 0t-34 0zM330 60l38 46q-18 12-34 0t-40 2zM600 110l36 24q-18 12-32 2t-30 2z","#fff",2)+bx(0,240,800,40,"#5fb0d2")+ln("M80 258h60M360 262h70M600 256h50","#fff",3)+pa("M-10 276q200-20 420 0t400-6v190H-10z","#9ccb82")+tree(756,290,.9)+tree(38,290,.8)
+ +pa("M70 392L176 226 306 392z","#f0862e")+pa("M176 226L306 392H352L214 232z","#c9641c")+pa("M176 250L132 392h92z","#5b3521")+pa("M176 250L132 392h20zM176 250l48 142h-20z","#ffb26b",2)+ln("M70 392l-24 16M352 392l22 14","#59626e",4)
+ +rb(292,350,48,62,"#3c6fb8",12)+rb(298,374,36,28,"#2f5690",5)+ln("M304 352q12-20 24 0",OL,4)
+ +[[-34,8],[34,8],[-18,14],[18,14],[0,16]].map(([a,b])=>el(450+a,404+b,11,8,"#a9a39c")).join("")+ln("M424 408l52-14M476 408l-52-14","#8a5a3c",11)+pa("M426 398q-6-24 12-38 0 12 8 14 0-20 14-28-2 18 12 26 8 12 2 26z","#ff8a3c")+pa("M438 398q0-14 12-22 12 10 10 22z","#ffe08a",2)
+ +ln("M396 412L432 306M504 412L468 306","#59626e",6)+ln("M450 304v22",OL,4)+ln("M390 306h120","#59626e",6)+pa("M418 326h64l-6 32q-26 8-52 0z","#3f464e")+rb(412,320,76,9,"#59626e",4)
+ +rb(520,372,116,28,"#8a5a3c",13)+el(634,386,10,14,"#d9a566")+el(634,386,4,6,"#d9a566")
+ +man({x:566,y:368,long:1,top:"#c23b5e",leg:"#4a78b0",down:1,arms:[[-34,20,-72,8],[-16,34,-36,52]],legs:[[-40,2,-44,40],[-30,8,-26,44]],face:-1})+ln("M496 300L462 330",OL,8)+ln("M496 300L462 330","#d9a566",4)
+ +man({x:712,y:316,beard:1,cap:"#58a05b",top:"#e0a526",skin:SK2,arms:[[-14,40,-48,48],[0,42,-26,54]],face:-1})+[0,1,2,3].map(i=>rb(640+(i%2)*6,270-i*13,86,13,"#a06a43",6)+el(642+(i%2)*6,276.5-i*13,5,6.5,"#e9bd8c")).join("")+cb(664,284,9,SK2)},
+shoes:{vi:"Tranh một tiệm giày",desc:"In a shoe store, a woman with long hair sits on a bench and tries on a pair of shoes. A salesman kneels in front of her and holds a red shoe. Many shoes are displayed on the shelves behind them. Several shoe boxes are stacked on the floor on the right.",
+ art:()=>roomy("#f1ecf8","#cbb19a")+[96,168,240].map((y,r)=>rb(60,y,470,10,"#a06a43",2)+[0,1,2,3,4,5].map(i=>shoe(76+i*76,y,["#5a86b8","#f28bb1","#2b2f36","#58a05b","#e0a526","#c23b5e","#fff"][(i*2+r)%7])).join("")).join("")
+ +rb(580,44,180,64,"#f28bb1",8)+tx(670,86,"SALE 30%",30,"#fff")
+ +rb(160,336,220,20,"#7b4fa0",8)+rb(176,356,12,54,"#59626e",2)+rb(352,356,12,54,"#59626e",2)+rb(182,306,42,32,"#ffcb2e",5)+ln("M192 306q11-22 22 0","#8d6430",4)
+ +man({x:290,y:334,long:1,hair:"#6b3a1f",top:"#2f7f86",leg:"#4a78b0",shoe:"#c23b5e",arms:[[14,40,34,66],[-12,40,0,72]],legs:[[48,2,78,44],[36,8,38,66]]})
+ +man({x:492,y:352,top:"#fff",vest:"#33465e",down:1,arms:[[-32,26,-70,34],[-18,36,-52,46]],legs:[[-34,8,-32,56],[-6,50,34,54]],face:-1})+shoe(388,312,"#c23b5e",-1)
+ +[[590,376,92,38,"#5a86b8"],[600,338,84,38,"#f28bb1"],[692,376,88,38,"#ffcb2e"],[698,338,78,38,"#58a05b"],[640,300,86,38,"#e0672a"]].map(([x,y,w,h,c])=>rb(x,y,w,h,c,2)+rb(x-3,y-1,w+6,12,c,2)+rb(x+w/2-14,y+17,28,13,"#fff",1)).join("")+rb(420,404,70,12,"#e8e4e0",2)},
+studio:{vi:"Tranh một trường quay tin tức",desc:"In a television studio, a man and a woman sit behind a long desk and read the news. There are some papers and two cups on the desk. A large screen behind them shows a weather map. On the left, a woman wearing headphones is operating a camera. Bright lights hang from the ceiling.",
+ art:()=>bx(0,0,800,350,"#33405e")+bx(0,350,800,100,"#59607c")+rb(300,50,440,170,"#1f2a44",6)+rb(310,60,420,150,"#7fc4e8",3)+pa("M400 90q40-24 90 0t100-8 60 30-30 50-90 20-90-6-60-24z","#8cc474")+cb(440,120,14,"#ffd95a")+cloud(560,120,.5)+ln("M546 140l-4 12M560 140l-4 12M574 140l-4 12","#3c6fb8",4)+tx(376,196,"24°",26,"#fff")+tx(672,196,"17°",26,"#fff")
+ +rb(0,10,800,10,"#8b949d",1)+[200,330,560,720].map(x=>ln(`M${x} 18v14`,"#8b949d",6)+pa(`M${x-20} 32h40l8 26h-56z`,"#2b2f36")+el(x,58,24,5,"#fff3a8")).join("")
+ +man({x:470,y:322,top:"#4a78b0",coat:"#2c3550",arms:[[-26,38,-10,58],[24,38,8,58]],legs:[]})+man({x:624,y:322,long:1,hair:"#8a4b25",top:"#e0483c",skin:SK2,arms:[[-26,38,-14,58],[22,38,8,58]],legs:[],face:-1})
+ +rb(370,310,370,18,"#f28bb1",6)+pa("M384 328h342l-22 92H406z","#fff")+tx(555,388,"NEWS",42,"#c23b5e")+[[430,302],[586,302]].map(([x,y])=>rb(x,y,58,8,"#fff",1)).join("")+[[532,290],[690,290]].map(([x,y])=>rb(x,y,18,21,"#ffcb2e",3)).join("")
+ +ln("M242 262L196 420M242 262L288 420M242 262v150",OL,12)+ln("M242 262L196 420M242 262L288 420M242 262v150","#8b949d",7)+rb(188,196,96,62,"#2b2f36",7)+rb(284,208,34,38,"#59626e",4)+el(318,227,7,17,"#bfe6f5")+cb(204,210,5,"#e0483c")+rb(196,176,60,14,"#59626e",5)
+ +man({x:126,y:314,long:1,top:"#58a05b",arms:[[34,24,74,20],[16,38,50,36]]})+ln("M102 192q22-56 46-2","#59626e",7)+rb(97,186,15,24,"#e0a526",6)},
+gas:{vi:"Tranh một trạm xăng",desc:"At a gas station, a man puts gas into a red car. On the right, a woman cleans the front window of the car with a cloth. There are two gas pumps under a large roof. A small shop is on the left, and the sky is clear.",
+ art:()=>bx(0,0,800,300,"#bfe6f5")+cloud(90,40,.8)+pa("M-10 290q200-40 420-10t400-10v80H-10z","#8cc474")+bx(0,320,800,130,"#8a939b")+bx(0,314,800,8,"#d9d3ca")
+ +rb(20,170,170,148,"#fdf1dc",2)+rb(12,150,186,24,"#c23b5e",3)+tx(105,169,"SHOP",18,"#fff")+rb(34,196,72,58,"#bfe6f5",2)+rb(126,206,46,112,"#5a86b8",2)+cb(164,264,3,"#fff")
+ +rb(256,120,20,220,"#c9ced4",1)+rb(720,120,20,220,"#c9ced4",1)+rb(220,66,560,56,"#fff",5)+bx(222,98,556,14,"#f28bb1")+tx(500,93,"GAS",26,"#c23b5e")
+ +rb(284,390,120,18,"#d9d3ca",3)+[286,346].map((x,i)=>rb(x,240,50,152,["#58a05b","#ffcb2e"][i],6)+rb(x+8,250,34,26,"#2b2f36",2)+tx(x+25,269,["12","15"][i],15,"#8ff0a8")+rb(x+12,292,26,34,"#fff",2)).join("")
+ +car(604,384,"#e0483c",1.75,1)
+ +man({x:436,y:318,cap:"#33465e",top:"#e0a526",arms:[[24,38,56,74],[-14,38,-8,68]]})+ln("M392 300q20 110 66 56 12-26 28-36",OL,10)+ln("M392 300q20 110 66 56 12-26 28-36","#3f464e",5)+rb(486,308,28,13,"#2b2f36",3)+cb(490,316,8,SKIN)
+ +man({x:754,y:318,long:1,hair:"#8a4b25",top:"#7b4fa0",arms:[[-34,32,-72,50],[14,38,10,68]],face:-1})+pa("M660 286l18-8 12 24-20 9z","#ffe08a")+cb(684,292,8,SKIN)}
 });
 }
 rowsOf(`
