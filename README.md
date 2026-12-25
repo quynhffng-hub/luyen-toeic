@@ -46,6 +46,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
 | `tuvung.js` | 390 từ và cụm từ thêm sau, 26 chủ đề (tự soạn) |
 | `nangcao.js` | Part 3, 4, 7 mức khó, có bảng biểu và bài đọc 1-3 văn bản dài (tự soạn) |
+| `nghe.js` | Bài nghe thêm: 8 tranh tự vẽ cho Part 1, Part 2, 3, 4 (tự soạn) |
 | `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `firestore.rules` | Luật bảo vệ dữ liệu, dán vào Firebase |
