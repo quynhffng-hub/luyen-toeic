@@ -44,6 +44,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `doc.js` | Bài đọc hiểu Part 7 loại 1, 2 và 3 đoạn văn |
 | `noiviet.js` | Kho Nói và Viết: bài luyện từng bước cho mỗi dạng câu, và bài theo dạng đề (tự soạn) |
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
+| `tuvung.js` | 390 từ và cụm từ thêm sau, 26 chủ đề (tự soạn) |
 | `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `firestore.rules` | Luật bảo vệ dữ liệu, dán vào Firebase |

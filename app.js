@@ -573,9 +573,12 @@ const LEVELS=(()=>{
   // trong một ván không có hai từ cùng nghĩa hoặc cùng gốc, để mỗi thẻ chỉ có một thẻ đi đôi
   const keys=w=>[...norm(w.vi).split(/[,;]/).map(x=>"v"+x.replace(/\(.*?\)/g,"").trim()),"e"+norm(w.w).slice(0,5)];
   const fits=(l,w)=>!keys(w).some(k=>l.k.has(k)),put=(l,w)=>{l.w.push(w);keys(w).forEach(k=>l.k.add(k))},cap=i=>Math.min(10,5+i),a=[];
-  const all=[...WORDS].sort((x,y)=>h(x.w)-h(y.w)||(x.w<y.w?-1:1));
+  // từ thêm sau (chủ đề thứ 55 trở đi) xếp vào các ván phía sau, để các ván đã chơi giữ nguyên. Lần sau thêm từ thì thêm mốc vào đây
+  for(const[lo,hi]of[[0,54],[54,1e9]]){
+  const all=WORDS.filter(w=>w.topic>=lo&&w.topic<hi).sort((x,y)=>h(x.w)-h(y.w)||(x.w<y.w?-1:1));
   for(const w of all){let i=a.findIndex((l,i)=>l.w.length<cap(i)&&fits(l,w));if(i<0){i=a.length;a.push({w:[],k:new Set()})}put(a[i],w)}
   a.forEach((l,i)=>{for(const w of all){if(l.w.length>=cap(i))break;if(fits(l,w))put(l,w)}}); // ván cuối thiếu thì ôn lại từ cũ
+  }
   return a.map(l=>l.w);
 })();
 const wonT=()=>Object.keys(P.flip).filter(k=>k<=LEVELS.length), sumT=()=>wonT().reduce((a,k)=>a+P.flip[k],0);
