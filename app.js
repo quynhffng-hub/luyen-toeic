@@ -27,7 +27,7 @@ function clean(o){ // dữ liệu đọc về luôn được ép kiểu trước
   for(const k in o.flip||{})if(/^[1-9]\d{0,3}$/.test(k))r.flip[k]=lim(o.flip[k],0,999,0); // số ván Lật thẻ: điểm cao nhất
   for(const k of Object.keys(o.own||{}).slice(0,100)){const x=o.own[k];if(!x||typeof x!="object"||!k.trim()||k.length>60||k=="__proto__")continue; // đề nghe của riêng bạn: chỉ có đáp án và điểm, không có âm thanh
     const s=v=>String(v||"").replace(/[^A-D-]/g,"").slice(0,100).padEnd(100,"-");
-    r.own[k]=x.x?{t:num(x.t),x:1}:{t:num(x.t),f:x.f=="o"?"o":"m",a:s(x.a),k:s(x.k),g:x.g?1:0,h:(Array.isArray(x.h)?x.h:[]).map(y=>({t:num(y?.t),ok:lim(y?.ok,0,100,0),n:lim(y?.n,1,100,100)})).slice(-10)}}
+    r.own[k]=x.x?{t:num(x.t),x:1}:{t:num(x.t),f:x.f=="o"||x.f=="r"?x.f:"m",a:s(x.a),k:s(x.k),g:x.g?1:0,h:(Array.isArray(x.h)?x.h:[]).map(y=>({t:num(y?.t),ok:lim(y?.ok,0,100,0),n:lim(y?.n,1,100,100)})).slice(-10)}}
   const dt=o.det;if(dt&&typeof dt=="object"){const z=r.det;for(const k of["t","et"])z[k]=num(dt[k]);z.en=lim(dt.en,0,6,0);for(const k of["tea","cake","st","x","sp"])z[k]=lim(dt[k],0,99999,0);
     for(const k in PLACES){if(dt.n?.[k])z.n[k]=num(dt.n[k]);if(dt.hi?.[k])z.hi[k]=num(dt.hi[k])}
     VUAN.forEach((v,i)=>{const c=dt.cs?.[i];if(!c)return;const q={r:{},i:{},m:{},w:num(c.w),s:c.s?1:0,d:lim(c.d,0,3,0),b:c.b?1:0};v.clues.forEach((_,j)=>q.r[j]=lim(c.r?.[j],0,2,0));v.sus.forEach((_,j)=>{q.i[j]=lim(c.i?.[j],0,2,0);v.clues.forEach((_,k)=>q.m[j+"-"+k]=lim(c.m?.[j+"-"+k],0,2,0))});z.cs[i]=q})}
@@ -970,7 +970,7 @@ function result(all){
 }
 
 /* ---------- Nghe đề của mình: phát file âm thanh có sẵn trên máy. File nằm trong IndexedDB của trình duyệt, không gửi đi đâu ---------- */
-const NPOS="toeic-nghe",NLAY={m:[[1,6],[7,31],[32,70],[71,100]],o:[[1,10],[11,40],[41,70],[71,100]]},NB="-".repeat(100);
+const NPOS="toeic-nghe",NLAY={m:[[1,6],[7,31],[32,70],[71,100]],o:[[1,10],[11,40],[41,70],[71,100]],r:[[1,30],[31,46],[47,100]]},NB="-".repeat(100);
 const nmem=new Map();let nhas=new Set(),nbook=[],nmsg="",nbu="";const NBK="pdf:"; // sách PDF nằm cùng kho file, khóa bắt đầu bằng "pdf:"
 const nst=(mode,f)=>new Promise((ok,no)=>{const r=indexedDB.open("toeic-nghe",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onerror=()=>no(r.error);
   r.onsuccess=()=>{const d=r.result,t=d.transaction("f",mode),q=f(t.objectStore("f"));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}});
@@ -978,20 +978,21 @@ const nst=(mode,f)=>new Promise((ok,no)=>{const r=indexedDB.open("toeic-nghe",1)
 const nrec=n=>Object.hasOwn(P.own,n)&&!P.own[n].x?P.own[n]:{t:0,f:"m",a:NB,k:NB,g:0,h:[]};
 const nput=o=>{P.own[N.n]={...nrec(N.n),...o,t:Date.now()};save()};
 const npos=n=>{const o=read(NPOS)||{};return Object.hasOwn(o,n)&&o[n]?{p:num(o[n].p),at:o[n].at||{},bk:String(o[n].bk||""),pg:lim(o[n].pg,1,5000,1)}:{p:0,at:{},bk:"",pg:1}};
-const nkeep=()=>{if(!N)return;write(NPOS,{...(read(NPOS)||{}),[N.n]:{p:N.au&&N.au.currentTime?Math.floor(N.au.currentTime):N.p,at:N.at,bk:N.bk,pg:N.pg}})};
+const nkeep=()=>{if(!N)return;write(NPOS,{...(read(NPOS)||{}),[N.n]:{p:N.au&&N.au.currentTime?Math.floor(N.au.currentTime):Math.floor(N.p),at:N.at,bk:N.bk,pg:N.pg}})};
+const nrd=()=>nrec(N.n).f=="r",noff=()=>nrd()?100:0; // f "r": đề Đọc, câu 101 đến 200
 const nset=(s,i,c)=>s.slice(0,i)+c+s.slice(i+1),ncnt=s=>s.replace(/-/g,"").length;
 const nscore=(r,a=1,b=100)=>{let ok=0,n=0;for(let i=a-1;i<b;i++)if(r.k[i]!="-"){n++;if(r.a[i]==r.k[i])ok++}return{ok,n}};
 const nclock=s=>clockTxt(Math.floor(s||0));
 // Đọc đáp án dán vào: "1. A 2. B", "1A 2B" hoặc chỉ toàn chữ "ABCDA..."
-function nparse(s){
+function nparse(s,rd){
   s=s.toUpperCase();const r=[...NB];
-  if(/\d/.test(s))for(const m of s.matchAll(/(?<!\d)(\d{1,3})\s*[.):,=|\-–]*\s*\(?([A-D])(?![A-ZÀ-Ỹ])/g)){if(+m[1]>0&&+m[1]<101)r[m[1]-1]=m[2]}
+  if(/\d/.test(s))for(const m of s.matchAll(/(?<!\d)(\d{1,3})\s*[.):,=|\-–]*\s*\(?([A-D])(?![A-ZÀ-Ỹ])/g)){const n=m[1]-(rd&&/(?<!\d)(1[1-9]\d|200)(?!\d)/.test(s)?100:0);if(n>0&&n<101)r[n-1]=m[2]}
   else[...(s.match(/(?<![A-ZÀ-Ỹ])[A-D]+(?![A-ZÀ-Ỹ])/g)||[]).join("")].slice(0,100).forEach((c,i)=>r[i]=c);
   return r.join("")}
-const nkeyTxt=k=>{const n=ncnt(k),miss=[...k].flatMap((c,i)=>c=="-"?[i+1]:[]);return!n?"Chưa có đáp án nào.":n==100?"Đã đủ đáp án 100 câu.":`Đọc được ${n}/100 câu, còn thiếu câu ${miss.slice(0,8).join(", ")}${miss.length>8?"...":""}.`};
-function nkeyIn(v){const k=nparse(v),r=nrec(N.n);let h=r.h;
+const nkeyTxt=(k,off=0)=>{const n=ncnt(k),miss=[...k].flatMap((c,i)=>c=="-"?[i+1+off]:[]);return!n?"Chưa có đáp án nào.":n==100?"Đã đủ đáp án 100 câu.":`Đọc được ${n}/100 câu, còn thiếu câu ${miss.slice(0,8).join(", ")}${miss.length>8?"...":""}.`};
+function nkeyIn(v){const r=nrec(N.n),k=nparse(v,r.f=="r");let h=r.h;
   if(r.g&&h.length){const s=nscore({...r,k});h=[...h.slice(0,-1),{...h.at(-1),ok:s.ok,n:s.n||1}]}
-  nput({k,h});$("#nks").textContent=nkeyTxt(k)}
+  nput({k,h});$("#nks").textContent=nkeyTxt(k,noff())}
 // Lấy các file âm thanh trong một file zip (không cần giải nén trước)
 async function nzip(f){
   const buf=async(a,b)=>new DataView(await f.slice(a,b).arrayBuffer()),tl=Math.max(0,f.size-65557),t=await buf(tl,f.size);let e=t.byteLength-22;
@@ -1017,12 +1018,13 @@ async function nadd(fs){
   }
   if(ok){save();try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}}
   nmsg=ok||bk?`Đã thêm ${[ok&&ok+" bài nghe",bk&&bk+" sách PDF"].filter(Boolean).join(" và ")}.${tmp?` Trình duyệt không lưu lại được ${tmp} file, nên lần sau bạn cần chọn lại file.`:""}${bad?` Có ${bad} file không mở được.`:""}`:"Không tìm thấy file âm thanh nào mở được. Hãy chọn file mp3, file zip chứa mp3 hoặc sách PDF.";
-  if(N){nkeep();if(nhas.has(N.n)||bk)return nopen(N.n)}else if(!idle()&&(S||F||W||G||D))return;render()}
-function nstop(){if(!N)return;nkeep();const n=N;N=null;if(n.au){n.au.pause();n.au.removeAttribute("src");n.au.load()}if(n.url)URL.revokeObjectURL(n.url);if(nbu)URL.revokeObjectURL(nbu);nbu=""}
+  if(N){nkeep();if(nhas.has(N.n)||bk||nrd())return nopen(N.n)}else if(!idle()&&(S||F||W||G||D))return;render()}
+function nstop(){if(!N)return;nkeep();const n=N;N=null;clearInterval(n.tm);if(n.au){n.au.pause();n.au.removeAttribute("src");n.au.load()}if(n.url)URL.revokeObjectURL(n.url);if(nbu)URL.revokeObjectURL(nbu);nbu=""}
 async function nopen(n){
   hush();nstop();const me=N={n,...npos(n),au:null,url:"",err:""};render(true);
   if(!nbook.includes(me.bk))me.bk=nbook[0]||"";
   if(me.bk){let k=nmem.get(NBK+me.bk);if(!k)try{k=await nst("readonly",s=>s.get(NBK+me.bk))}catch{}if(N!==me)return;if(k)nbu=URL.createObjectURL(k)}
+  if(nrd())return render();
   let b=nmem.get(n);if(!b&&nhas.has(n))try{b=await nst("readonly",s=>s.get(n))}catch{}
   if(N!==me)return;if(!b){nhas.delete(n);return render()}
   me.url=URL.createObjectURL(b);const a=me.au=new Audio();a.preload="metadata";a.src=me.url;a.playbackRate=a.defaultPlaybackRate=rate;let w=0;
@@ -1030,45 +1032,49 @@ async function nopen(n){
   a.ontimeupdate=()=>{if(N!==me)return;npaint();if(Date.now()-w>5e3){w=Date.now();nkeep()}};
   a.onplay=a.onpause=a.onended=()=>{if(N===me){npaint();nkeep()}};
   a.onerror=()=>{if(N!==me)return;me.err="Trình duyệt không phát được file này. Hãy thử file mp3 khác, hoặc mở web bằng Chrome.";render()};render()}
-function npaint(){const a=N?.au,b=$("#nplay");if(!a||!b)return;b.textContent=a.paused?"Nghe":"Tạm dừng";const d=a.duration||0,s=$("#nseek");s.max=Math.floor(d)||1;s.value=a.currentTime;s.setAttribute("aria-valuetext",`${nclock(a.currentTime)} trên ${nclock(d)}`);$("#ntime").textContent=`${nclock(a.currentTime)} / ${nclock(d)}`}
+function npaint(){if(N&&nrd()){const e=$("#ntime"),s=Math.max(0,4500-N.p);if(e){e.textContent=nclock(s);$("#nplay").textContent=N.tm?"Tạm dừng":N.p?"Tiếp tục":"Bấm giờ 75 phút"}return}const a=N?.au,b=$("#nplay");if(!a||!b)return;b.textContent=a.paused?"Nghe":"Tạm dừng";const d=a.duration||0,s=$("#nseek");s.max=Math.floor(d)||1;s.value=a.currentTime;s.setAttribute("aria-valuetext",`${nclock(a.currentTime)} trên ${nclock(d)}`);$("#ntime").textContent=`${nclock(a.currentTime)} / ${nclock(d)}`}
 const nnames=()=>[...new Set([...nhas,...Object.keys(P.own).filter(k=>!P.own[k].x)])].sort((a,b)=>a.localeCompare(b,"vi",{numeric:true}));
+const nrn=(b,i)=>`${b.slice(0,44)}, Đọc ${i}`,nnext=b=>{let i=1;while(i<99&&nrec(nrn(b,i)).g)i++;return i}; // đề Đọc tiếp theo chưa chấm
 const npick=t=>`<label class="btn nfl" for="nfile">${t}<input class="vh" id="nfile" type="file" multiple accept="audio/*,.mp3,.m4a,.zip,.pdf"></label>`;
 function nlist(){
   const a=nnames();
-  return`<section class="stackv" id="nghe-de"><h2>Nghe đề của mình</h2><p class="soft">Mở đề nghe có sẵn trên máy bạn, xem sách PDF ngay bên cạnh, chọn đáp án trên phiếu 100 câu rồi để web chấm. File chỉ nằm trên máy này, web không tải lên mạng.</p>
+  return`<section class="stackv" id="nghe-de"><h2>Luyện đề từ file của mình</h2><p class="soft">Mở file nghe và sách PDF có sẵn trên máy bạn, xem sách ngay bên cạnh, chọn đáp án trên phiếu 100 câu rồi để web chấm. File chỉ nằm trên máy này, web không tải lên mạng.</p>
   <div class="row">${npick(a.length?"Thêm file nghe":"Chọn file mp3, zip hoặc PDF")}<span id="nmsg" class="small" role="status">${esc(nmsg)}</span></div>
-  ${a.length?`<div class="tlist nl">${a.map(n=>{const r=nrec(n),h=r.h.at(-1),m=ncnt(r.a);return`<div><button data-do="nopen" data-v="${esc(n)}"><span style="flex:1"><b>${esc(n)}</b><br><span class="small soft">${r.g&&h?`Lần gần nhất đúng ${h.ok}/${h.n}`:m?`Đang làm, đã chọn ${m}/100 câu`:h?`Đang làm lại, lần trước đúng ${h.ok}/${h.n}`:"Chưa làm"}${nhas.has(n)?"":". Máy này chưa có file nghe"}</span></span></button><button class="nx" data-do="ndel" data-v="${esc(n)}" aria-label="Bỏ ${esc(n)} khỏi danh sách">Bỏ</button></div>`}).join("")}</div>`:""}${nbook.length?`<div class="tlist nl"><h3>Sách PDF</h3>${nbook.map(n=>`<div><span style="flex:1;padding:12px 0">${esc(n)}</span><button class="nx" data-do="ndelb" data-v="${esc(n)}" aria-label="Bỏ sách ${esc(n)}">Bỏ</button></div>`).join("")}</div>`:""}</section>`}
+  ${a.length?`<div class="tlist nl">${a.map(n=>{const r=nrec(n),h=r.h.at(-1),m=ncnt(r.a);return`<div><button data-do="nopen" data-v="${esc(n)}"><span style="flex:1"><b>${esc(n)}</b><br><span class="small soft">${r.g&&h?`Lần gần nhất đúng ${h.ok}/${h.n}`:m?`Đang làm, đã chọn ${m}/100 câu`:h?`Đang làm lại, lần trước đúng ${h.ok}/${h.n}`:"Chưa làm"}${nhas.has(n)||r.f=="r"?"":". Máy này chưa có file nghe"}</span></span></button><button class="nx" data-do="ndel" data-v="${esc(n)}" aria-label="Bỏ ${esc(n)} khỏi danh sách">Bỏ</button></div>`}).join("")}</div>`:""}${nbook.length?`<div class="tlist nl"><h3>Sách PDF</h3><p class="small soft">Đề Đọc 100 câu (101 đến 200) làm trực tiếp từ sách, không cần file nghe.</p>${nbook.map((n,i)=>`<div class="nb"><span style="flex:1 1 200px">${esc(n)}</span><label for="nbn${i}">Đề số<input id="nbn${i}" type="number" inputmode="numeric" min="1" max="99" value="${nnext(n)}"></label><button class="btn" data-do="nread" data-v="${esc(n)}" data-i="${i}">Làm đề Đọc</button><button class="nx" data-do="ndelb" data-v="${esc(n)}" aria-label="Bỏ sách ${esc(n)}">Bỏ</button></div>`).join("")}</div>`:""}</section>`}
 // Sách PDF cạnh phiếu trả lời: dùng trình xem PDF có sẵn của trình duyệt. Điện thoại thường không xem được trong trang nên có nút mở thẻ mới
 const nbkHtml=()=>!nbu?`<div class="row nbk0">${npick("Mở sách PDF của đề này")}<span class="small soft">Để xem tranh và câu hỏi ngay cạnh phiếu trả lời.</span></div>`:`<section class="nbk"><div class="row">${nbook.length>1?`<label for="nbks">Sách<select id="nbks">${nbook.map(b=>`<option ${b==N.bk?"selected":""}>${esc(b)}</option>`).join("")}</select></label>`:""}<label for="npg">Trang bắt đầu của đề<input id="npg" type="number" inputmode="numeric" min="1" value="${N.pg}"></label><a class="btn" id="nbo" href="${nbu}#page=${N.pg}" target="_blank" rel="noopener">Mở sách ở thẻ mới</a></div>${navigator.pdfViewerEnabled===false?`<p class="small soft">Trình duyệt này không hiện được PDF trong trang. Hãy mở sách ở thẻ mới.</p>`:`<iframe id="nbf" title="Sách ${esc(N.bk)}" src="${nbu}#page=${N.pg}&navpanes=0&view=FitH"></iframe>`}</section>`;
 function nview(){
-  const r=nrec(N.n),a=N.au,m=ncnt(r.a),kn=ncnt(r.k),tot=nscore(r),lay=NLAY[r.f];
-  const row=i=>{const c=r.a[i],k=r.k[i],p2=i+1>=lay[1][0]&&i+1<=lay[1][1],at=N.at[i+1];
-    return`<div class="nq" role="group" aria-label="Câu ${i+1}"><b>${i+1}</b>${[..."ABCD"].slice(0,p2?3:4).map(l=>`<button class="bub ${r.g?l==k?"ok":l==c&&k!="-"?"no":"":l==c?"ok":""}" data-do="nans" data-q="${i}" data-v="${l}" aria-pressed="${l==c}" ${r.g?`disabled aria-label="${l}${l==k?", đáp án đúng":""}${l==c?", bạn chọn":""}"`:""}>${l}</button>`).join("")}${r.g?`<span class="small ${c==k?"soft":""}">${k=="-"?"":c==k?"Đúng":c=="-"?"Trống":"Sai"}</span>${a&&at!=null&&c!=k?`<button class="lk" data-do="njump" data-v="${i+1}">Nghe lại</button>`:""}`:""}</div>`};
+  const r=nrec(N.n),a=N.au,m=ncnt(r.a),kn=ncnt(r.k),tot=nscore(r),lay=NLAY[r.f],rd=r.f=="r",off=rd?100:0,pn=rd?5:1;
+  const row=i=>{const c=r.a[i],k=r.k[i],p2=!rd&&i+1>=lay[1][0]&&i+1<=lay[1][1],at=N.at[i+1];
+    return`<div class="nq" role="group" aria-label="Câu ${i+1+off}"><b>${i+1+off}</b>${[..."ABCD"].slice(0,p2?3:4).map(l=>`<button class="bub ${r.g?l==k?"ok":l==c&&k!="-"?"no":"":l==c?"ok":""}" data-do="nans" data-q="${i}" data-v="${l}" aria-pressed="${l==c}" ${r.g?`disabled aria-label="${l}${l==k?", đáp án đúng":""}${l==c?", bạn chọn":""}"`:""}>${l}</button>`).join("")}${r.g?`<span class="small ${c==k?"soft":""}">${k=="-"?"":c==k?"Đúng":c=="-"?"Trống":"Sai"}</span>${a&&at!=null&&c!=k?`<button class="lk" data-do="njump" data-v="${i+1}">Nghe lại</button>`:""}`:""}</div>`};
   return`<div class="sess nsess ${nbu&&navigator.pdfViewerEnabled!==false?"nw":""}"><div class="top"><button class="btn" data-do="quit">Thoát</button><div class="bar"><i id="nbar" style="width:${m}%"></i></div><span id="ncount">${m}/100</span></div>
   <h2>${esc(N.n)}</h2>
-  ${N.err?`<p role="alert">${N.err}</p>`:""}${!nhas.has(N.n)||N.err?`<div class="row">${npick("Chọn file nghe của đề này")}<span id="nmsg" class="small" role="status">${nhas.has(N.n)?"":"Máy này chưa có file nghe. Đáp án và điểm của bạn vẫn còn."}</span></div>`:""}
+  ${N.err?`<p role="alert">${N.err}</p>`:""}${!rd&&(!nhas.has(N.n)||N.err)?`<div class="row">${npick("Chọn file nghe của đề này")}<span id="nmsg" class="small" role="status">${nhas.has(N.n)?"":"Máy này chưa có file nghe. Đáp án và điểm của bạn vẫn còn."}</span></div>`:""}
   <div class="ncols">${nbkHtml()}<div class="stackv nans">
-  ${r.g?`<div class="stackv" style="gap:10px"><h3 style="font-size:24px">Đúng ${tot.ok}/${tot.n} câu${tot.n==100?`, ước lượng ${Math.round((5+4.9*tot.ok)/5)*5}/495 điểm Nghe`:""}</h3><div>${lay.map(([x,y],i)=>{const s=nscore(r,x,y);return s.n?`<div class="sk"><span>Part ${i+1}: ${PARTS[i+1].name}</span><b>${s.ok}/${s.n}</b><div class="bar"><i style="width:${pct(s.ok,s.n)}%"></i></div></div>`:""}).join("")}</div>
-  <p class="small soft">${tot.n<100?`Chỉ chấm ${tot.n} câu có đáp án. `:""}${tot.n==100?"Điểm ước lượng theo tỷ lệ làm đúng, không phải bảng quy đổi của ETS. ":""}Ô tô đậm là đáp án đúng, ô gạch chéo là ô bạn chọn sai. Bấm "Nghe lại" để về đoạn trước lúc bạn chọn câu đó.</p>${r.h.length>1?`<p class="small soft">Các lần trước: ${r.h.slice(0,-1).map(h=>`${h.ok}/${h.n}`).join(", ")}.</p>`:""}<div><button class="btn go" data-do="nredo">Làm lại từ đầu</button></div></div>`
-  :m||kn?"":`<label for="nfmt" style="max-width:420px">Kiểu đề<select id="nfmt"><option value="m" ${r.f=="m"?"selected":""}>Đề từ 2018: Part 1 có 6 câu</option><option value="o" ${r.f=="o"?"selected":""}>Đề cũ hơn: Part 1 có 10 câu</option></select></label>`}
-  ${lay.map(([x,y],i)=>`<section><h3>Part ${i+1}: câu ${x} đến ${y}</h3><div class="ngrid ${r.g?"g":""}">${Array.from({length:y-x+1},(_,j)=>row(x-1+j)).join("")}</div></section>`).join("")}
-  <details id="nkd" ${N.kd||!kn?"open":""}><summary>Đáp án của đề</summary><div class="stackv" style="gap:8px;margin-top:10px"><label for="nkey">Dán hoặc gõ đáp án, ví dụ "1A 2C 3B" hoặc "ACB..."<textarea id="nkey" rows="4" autocomplete="off" autocapitalize="characters" spellcheck="false">${kn?[...r.k].flatMap((c,i)=>c=="-"?[]:[i+1+c]).join(" "):""}</textarea></label><p id="nks" class="small" role="status">${nkeyTxt(r.k)}</p></div></details>
+  ${r.g?`<div class="stackv" style="gap:10px"><h3 style="font-size:24px">Đúng ${tot.ok}/${tot.n} câu${tot.n==100?`, ước lượng ${Math.round((5+4.9*tot.ok)/5)*5}/495 điểm ${rd?"Đọc":"Nghe"}`:""}</h3><div>${lay.map(([x,y],i)=>{const s=nscore(r,x,y);return s.n?`<div class="sk"><span>Part ${i+pn}: ${PARTS[i+pn].name}</span><b>${s.ok}/${s.n}</b><div class="bar"><i style="width:${pct(s.ok,s.n)}%"></i></div></div>`:""}).join("")}</div>
+  <p class="small soft">${tot.n<100?`Chỉ chấm ${tot.n} câu có đáp án. `:""}${tot.n==100?"Điểm ước lượng theo tỷ lệ làm đúng, không phải bảng quy đổi của ETS. ":""}Ô tô đậm là đáp án đúng, ô gạch chéo là ô bạn chọn sai.${rd?"":` Bấm "Nghe lại" để về đoạn trước lúc bạn chọn câu đó.`}</p>${r.h.length>1?`<p class="small soft">Các lần trước: ${r.h.slice(0,-1).map(h=>`${h.ok}/${h.n}`).join(", ")}.</p>`:""}<div><button class="btn go" data-do="nredo">Làm lại từ đầu</button></div></div>`
+  :m||kn||rd?"":`<label for="nfmt" style="max-width:420px">Kiểu đề<select id="nfmt"><option value="m" ${r.f=="m"?"selected":""}>Đề từ 2018: Part 1 có 6 câu</option><option value="o" ${r.f=="o"?"selected":""}>Đề cũ hơn: Part 1 có 10 câu</option></select></label>`}
+  ${lay.map(([x,y],i)=>`<section><h3>Part ${i+pn}: câu ${x+off} đến ${y+off}</h3><div class="ngrid ${r.g?"g":""}">${Array.from({length:y-x+1},(_,j)=>row(x-1+j)).join("")}</div></section>`).join("")}
+  <details id="nkd" ${N.kd||!kn?"open":""}><summary>Đáp án của đề</summary><div class="stackv" style="gap:8px;margin-top:10px"><label for="nkey">Dán hoặc gõ đáp án, ví dụ "${rd?"101A 102C 103B":"1A 2C 3B"}" hoặc "ACB..."<textarea id="nkey" rows="4" autocomplete="off" autocapitalize="characters" spellcheck="false">${kn?[...r.k].flatMap((c,i)=>c=="-"?[]:[i+1+off+c]).join(" "):""}</textarea></label><p id="nks" class="small" role="status">${nkeyTxt(r.k,off)}</p></div></details>
   ${r.g?"":`<div class="row"><button class="btn go" data-do="ngrade">Chấm điểm</button><span id="ngm" class="small" role="status"></span></div>`}</div></div>
-  ${a&&!N.err?`<div class="nbar"><input id="nseek" type="range" min="0" max="1" step="1" value="0" aria-label="Vị trí trong bài nghe"><div class="row"><button class="btn" data-do="nskip" data-v="-5" aria-label="Lùi 5 giây">−5 giây</button><button class="btn go" id="nplay" data-do="nplay">Nghe</button><button class="btn" data-do="nskip" data-v="5" aria-label="Tới 5 giây">+5 giây</button><span id="ntime" class="time"></span><label for="nrate" class="nr">Tốc độ<select id="nrate">${[.75,.9,1,1.15].map(x=>`<option value="${x}" ${x==rate?"selected":""}>${String(x).replace(".",",")}×</option>`).join("")}</select></label></div></div>`:""}</div>`}
+  ${rd&&!r.g?`<div class="nbar"><div class="row"><button class="btn go" id="nplay" data-do="nplay"></button><span id="ntime" class="time" role="timer"></span></div></div>`:""}${a&&!N.err?`<div class="nbar"><input id="nseek" type="range" min="0" max="1" step="1" value="0" aria-label="Vị trí trong bài nghe"><div class="row"><button class="btn" data-do="nskip" data-v="-5" aria-label="Lùi 5 giây">−5 giây</button><button class="btn go" id="nplay" data-do="nplay">Nghe</button><button class="btn" data-do="nskip" data-v="5" aria-label="Tới 5 giây">+5 giây</button><span id="ntime" class="time"></span><label for="nrate" class="nr">Tốc độ<select id="nrate">${[.75,.9,1,1.15].map(x=>`<option value="${x}" ${x==rate?"selected":""}>${String(x).replace(".",",")}×</option>`).join("")}</select></label></div></div>`:""}</div>`}
 const NACT={
   nopen:v=>{nmsg="";nopen(v)},
   ndel:async(v,b)=>{if(!b.dataset.ask){b.dataset.ask=1;b.textContent="Bỏ hẳn?";setTimeout(()=>{if(b.isConnected){b.textContent="Bỏ";delete b.dataset.ask}},4000);return}
     P.own[v]={t:Date.now(),x:1};save();nhas.delete(v);nmem.delete(v);const o=read(NPOS)||{};delete o[v];write(NPOS,o);nmsg=`Đã bỏ ${v}.`;render();try{await nst("readwrite",s=>s.delete(v))}catch{}},
   ndelb:async(v,b)=>{if(!b.dataset.ask){b.dataset.ask=1;b.textContent="Bỏ hẳn?";setTimeout(()=>{if(b.isConnected){b.textContent="Bỏ";delete b.dataset.ask}},4000);return}
     nbook=nbook.filter(x=>x!=v);nmem.delete(NBK+v);nmsg=`Đã bỏ sách ${v}.`;render();try{await nst("readwrite",s=>s.delete(NBK+v))}catch{}},
-  nplay:()=>{const a=N.au;if(!a)return;a.paused?a.play().catch(()=>{}):a.pause()},
+  nread:(v,b)=>{const i=lim($("#nbn"+b.dataset.i).value,1,99,1),n=nrn(v,i);if(!Object.hasOwn(P.own,n)||P.own[n].x){P.own[n]={t:Date.now(),f:"r",a:NB,k:NB,g:0,h:[]};save()}
+    const o=read(NPOS)||{};if(!Object.hasOwn(o,n))write(NPOS,{...o,[n]:{p:0,at:{},bk:v,pg:1}});nopen(n)},
+  nplay:()=>{if(nrd()){const me=N;if(me.tm){clearInterval(me.tm);me.tm=0;nkeep()}else{let l=Date.now();me.tm=setInterval(()=>{if(N!==me)return clearInterval(me.tm);const d=Date.now(),was=me.p;me.p+=(d-l)/1000;l=d;if(was<4500&&me.p>=4500){clearInterval(me.tm);me.tm=0;toast("hi","Hết 75 phút! Bạn chấm điểm được rồi.")}if(Math.floor(me.p/10)!=Math.floor(was/10))nkeep();npaint()},500)}return npaint()}
+    const a=N.au;if(!a)return;a.paused?a.play().catch(()=>{}):a.pause()},
   nskip:v=>{const a=N.au;if(a)a.currentTime=Math.max(0,Math.min(a.duration||0,a.currentTime+ +v));npaint()},
   njump:v=>{const a=N.au,l=NLAY[nrec(N.n).f];a.currentTime=Math.max(0,N.at[v]-(+v<l[2][0]?20:45));a.play().catch(()=>{})},
   nans:(v,b)=>{const i=+b.dataset.q,r=nrec(N.n);if(r.g)return;const c=r.a[i]==v?"-":v,a=nset(r.a,i,c);nput({a});if(N.au?.currentTime>0&&c!="-")N.at[i+1]=Math.floor(N.au.currentTime);nkeep();
     b.parentElement.querySelectorAll(".bub").forEach(x=>{const y=x.dataset.v==c;x.classList.toggle("ok",y);x.setAttribute("aria-pressed",y)});const m=ncnt(a);$("#ncount").textContent=m+"/100";$("#nbar").style.width=m+"%"},
   ngrade:()=>{const r=nrec(N.n),m=ncnt(r.a),s=nscore(r);if(!m||!s.n){$("#ngm").textContent=m?"Bạn cần nhập đáp án của đề ở ô phía trên trước.":"Bạn chưa chọn câu nào.";if(m){$("#nkd").open=true;$("#nkey").focus()}return}
-    N.au?.pause();nput({g:1,h:[...r.h,{t:Date.now(),ok:s.ok,n:s.n}].slice(-10)});P.days[dkey()]=(P.days[dkey()]||0)+m-1;bump();save();N.kd=0;render(true)},
-  nredo:()=>{nput({a:NB,g:0});N.at={};N.p=0;if(N.au){N.au.pause();N.au.currentTime=0}nkeep();render(true)}
+    N.au?.pause();clearInterval(N.tm);N.tm=0;nput({g:1,h:[...r.h,{t:Date.now(),ok:s.ok,n:s.n}].slice(-10)});P.days[dkey()]=(P.days[dkey()]||0)+m-1;bump();save();N.kd=0;render(true)},
+  nredo:()=>{nput({a:NB,g:0});N.at={};N.p=0;clearInterval(N.tm);N.tm=0;if(N.au){N.au.pause();N.au.currentTime=0}nkeep();render(true)}
 };
 
 /* ---------- Vẽ và sự kiện ---------- */
