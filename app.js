@@ -961,7 +961,7 @@ function result(all){
   ${t?`<p>Nghe ${t.l}, Đọc ${t.r}. Bạn đúng ${ok}/${all.length} câu. ${t.l+t.r>=P.set.target?`Bạn đã qua mục tiêu ${P.set.target}.`:`Còn cách mục tiêu ${P.set.target} là ${P.set.target-t.l-t.r} điểm.`} Đây không phải điểm quy đổi chính thức.</p>`:done<all.length?`<p>Bạn bỏ trống ${all.length-done} câu.</p>`:""}
   ${byPart.length>1?`<div>${byPart.map(([p,q])=>{const k=q.filter(x=>S.picks[x.id]===x.a).length;return`<div class="sk"><span>Part ${p}: ${PARTS[p].name}</span><b>${k}/${q.length}</b><div class="bar"><i style="width:${pct(k,q.length)}%"></i></div></div>`}).join("")}</div>`:""}
   <div class="row">${bad.length?`<button class="btn go" data-do="redo">Làm lại ${bad.length} bài chưa đúng</button>`:""}${S.more?`<button class="btn ${bad.length?"":"go"}" data-do="tpart" data-v="${S.more}">Luyện tiếp Part ${S.more}</button>`:""}<button class="btn" data-do="quit">Xong</button></div>
-  ${bad.length?`<h2>Xem lại câu chưa đúng</h2>${bad.map(i=>{const u=UM[i],n=numOf(S.ids.indexOf(i));return`<div>${u.part<5?script(u):u.text?`<details><summary>Đọc lại bài: ${u.title}</summary>${passHtml(u)}</details>`:""}<div class="stackv" style="margin-top:12px">${u.qs.map((q,k)=>S.picks[q.id]!==q.a?qHtml(q,u,n+k+1,true):"").join("")}</div></div>`}).join("")}`:"<p>Không sai câu nào. Rất tốt!</p>"}</div>`;
+  ${bad.length?`<h2>Xem lại câu chưa đúng</h2>${bad.map(i=>{const u=UM[i],n=numOf(S.ids.indexOf(i));return`<div>${u.part<5?(u.text?passHtml(u):"")+script(u):u.text?`<details><summary>Đọc lại bài: ${u.title}</summary>${passHtml(u)}</details>`:""}<div class="stackv" style="margin-top:12px">${u.qs.map((q,k)=>S.picks[q.id]!==q.a?qHtml(q,u,n+k+1,true):"").join("")}</div></div>`}).join("")}`:"<p>Không sai câu nào. Rất tốt!</p>"}</div>`;
 }
 
 /* ---------- Vẽ và sự kiện ---------- */
@@ -1122,7 +1122,7 @@ function drill(){
 /* ---------- Kho bài tập: bài theo dạng đề TOEIC, chọn được dạng câu. Câu của đề thi thử chỉ vào kho sau khi đã thi đề đó ---------- */
 const TPART={L:[1,2,3,4],R:[5,6,7],S:[],W:[]},exDone=e=>P.tests.some(t=>t.e==e);
 const ASK2=[["Đề nghị, nhờ, mời",/^let's|^shall we|^how about/i],["Câu trần thuật",/\.$/],["Câu hỏi đuôi",/, (is|are|was|were|do|does|did|has|have|can|will|would|should)(n't)? \w+\?$/i],["Câu lựa chọn (or)",/ or /],["Đề nghị, nhờ, mời",/^(could|can) (you|i|we)|^would you (mind|like)|^why don't (we|you)|^let's|^should we/i],["Who, Whose",/^who/i],["When, What time",/^(when|what time)/i],["Where",/^where/i],["Why",/^why/i],["How",/^how/i],["What, Which",/^(what|which)/i],["Yes/No",/./]];
-const ASK34=[["Hàm ý câu nói",/\bmean\b|imply|\bsay, "|"[^"]+"\?$/],["Việc sắp làm",/\bwill\b.*\b(do|visit|send|happen|hear)\b|do next|plan to do|want to tell/i],["Đề nghị, yêu cầu",/\b(asked|told|offer|suggest|recommend|encouraged|remind|ask for|ask about)\b|\b(tell|ask) .* to do|advice|should .* (do|contact|press)|must .* (do|show)/i],["Ý chính, mục đích",/main|purpose|discussing|talking about|\babout\?|^why is .*(call|phon)|kind of event|preparing/i],["Người nói, nơi chốn",/^who\b|^where do|most likely (work|are|is)/i],["Vấn đề, lý do",/problem|^why|dislike|disadvantage|caused|unable/i],["Chi tiết",/./]];
+const ASK34=[["Có bảng, sơ đồ",/^Look at the graphic/],["Hàm ý câu nói",/\bmean\b|imply|\bsay, "|"[^"]+"\?$/],["Việc sắp làm",/\bwill\b.*\b(do|visit|send|happen|hear)\b|do next|plan to do|want to tell/i],["Đề nghị, yêu cầu",/\b(asked|told|offer|suggest|recommend|encouraged|remind|ask for|ask about)\b|\b(tell|ask) .* to do|advice|should .* (do|contact|press)|must .* (do|show)/i],["Ý chính, mục đích",/main|purpose|discussing|talking about|\babout\?|^why is .*(call|phon)|kind of event|preparing/i],["Người nói, nơi chốn",/^who\b|^where do|most likely (work|are|is)/i],["Vấn đề, lý do",/problem|^why|dislike|disadvantage|caused|unable/i],["Chi tiết",/./]];
 const kindOf=(q,u)=>{const f=(a,t)=>a.find(x=>x[1].test(t))[0];
   if(u.part==1){const o=q.o[q.a];return/^(Some (people|travelers|students)|They|The (men|travelers|workers)|Two men|Each)/.test(o)?"Nhiều người":/^(A|The) (man|woman|waiter|worker|person|teacher|doctor|mechanic|customer)\b/.test(o)?"Một người":"Đồ vật, cảnh vật"}
   return u.part==2?f(ASK2,u.ask):u.part<5?(/is (suggested|indicated|mentioned|said)/.test(q.q)?"Chi tiết":f(ASK34,q.q)):q.tag.replace(/^Đọc: (.)/,(_,c)=>c.toUpperCase())};
@@ -1130,7 +1130,9 @@ const tkinds=Object.fromEntries(UNITS.map(u=>[u.id,new Set(u.qs.map(q=>kindOf(q,
 const tpool=(p,g="")=>UNITS.filter(u=>u.part==p&&(!u.ex||exDone(u.ex))&&(!g||tkinds[u.id].has(g)));
 const npass=u=>u.part==7?passes(u).length:1;
 // Bài đang chọn của một Part: theo dạng câu, riêng Part 7 lọc thêm theo số đoạn văn
-const tsel=p=>{const n=+KF.g.p7n;return tpool(p,KF.g["p"+p]||"").filter(u=>p!=7||!n||npass(u)==n)};
+const thas=[3,4,7],tlev=p=>{const h=thas.includes(p)&&KF.g["h"+p];return tpool(p).filter(u=>!h||(h=="k")==!!u.hard)}; // h: "k" mức khó, "b" còn lại
+const tbase=p=>{const n=+KF.g.p7n;return tlev(p).filter(u=>p!=7||!n||npass(u)==n)};
+const tsel=p=>{const g=KF.g["p"+p]||"";return tbase(p).filter(u=>!g||tkinds[u.id].has(g))};
 const ttasks=ty=>TASKS.filter(t=>t.type==ty&&(!t.ex||exDone(t.ex)));
 // Lấy bài cho một lượt: đủ khoảng KF.n câu, theo cách chọn bài đang đặt
 function tpick(p){
@@ -1142,9 +1144,9 @@ function tgoP(p){const a=tpick(p);if(!a.length){const m=$("#tm-"+p);if(m)m.textC
 const tdone=k=>TPART[k].length?TPART[k].flatMap(p=>tpool(p)).flatMap(u=>u.qs).filter(q=>P.ans[q.id]).length:Object.keys(TYPES).filter(t=>TYPES[t].sk==k).flatMap(ttasks).filter(t=>P.sw[t.id]).length;
 function toeicL(sel){
   const s=KF.sk,dot=(d,v,ok,h,x="")=>`<button data-do="${d}" data-v="${v}"><span class="bub ${ok==null?"":ok?"ok":"no"}" role="img" aria-label="${ok==null?"Chưa làm":ok?"Đã đạt":"Cần làm lại"}"></span><span style="flex:1">${h}</span>${x}</button>`;
-  const parts=TPART[s].map(p=>{const x=PARTS[p],g=KF.g["p"+p]||"",all=tpool(p),us=tsel(p),pn=p==7?+KF.g.p7n||"":"",np=[1,2,3].map(n=>all.filter(u=>npass(u)==n).length),qs=us.flatMap(u=>u.qs),dn=qs.filter(q=>P.ans[q.id]),ok=dn.filter(q=>P.ans[q.id].ok).length,c={};
-    all.forEach(u=>{if(!pn||npass(u)==pn)tkinds[u.id].forEach(k=>c[k]=(c[k]||0)+1)});const nb=p==3||p==4||p>5,w=nb?"bài":"câu";
-    return`<div class="pt"><h3>Part ${p}: ${x.name}</h3><p>${x.tip}</p>${p==7?sel("kg-p7n","Số đoạn văn",[["",`Tất cả (${all.length} bài)`],...np.map((k,i)=>[i+1,`${i+1} đoạn văn (${k} bài)`])],pn,`data-k="p7n"`):""}${sel("kg-p"+p,"Dạng câu",[["",`Tất cả (${pn?np[pn-1]:all.length} ${w})`],...Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,`${k} (${n} ${w})`])],g,`data-k="p${p}"`)}
+  const parts=TPART[s].map(p=>{const x=PARTS[p],g=KF.g["p"+p]||"",all=tlev(p),bs=tbase(p),us=tsel(p),pn=p==7?+KF.g.p7n||"":"",np=[1,2,3].map(n=>all.filter(u=>npass(u)==n).length),qs=us.flatMap(u=>u.qs),dn=qs.filter(q=>P.ans[q.id]),ok=dn.filter(q=>P.ans[q.id].ok).length,c={};
+    bs.forEach(u=>tkinds[u.id].forEach(k=>c[k]=(c[k]||0)+1));const ph=tpool(p),nh=ph.filter(u=>u.hard).length;const nb=p==3||p==4||p>5,w=nb?"bài":"câu";
+    return`<div class="pt"><h3>Part ${p}: ${x.name}</h3><p>${x.tip}</p>${thas.includes(p)?sel("kg-h"+p,"Mức độ",[["",`Tất cả (${ph.length} bài)`],["b",`Cơ bản và vừa (${ph.length-nh} bài)`],["k",`Khó, dài hơn, hướng tới 750+ (${nh} bài)`]],KF.g["h"+p]||"",`data-k="h${p}"`):""}${p==7?sel("kg-p7n","Số đoạn văn",[["",`Tất cả (${all.length} bài)`],...np.map((k,i)=>[i+1,`${i+1} đoạn văn (${k} bài)`])],pn,`data-k="p7n"`):""}${sel("kg-p"+p,"Dạng câu",[["",`Tất cả (${bs.length} ${w})`],...Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,`${k} (${n} ${w})`])],g,`data-k="p${p}"`)}
     <div class="bar"><i style="width:${pct(dn.length,qs.length)}%"></i></div><p class="small soft">Đã làm ${dn.length}/${qs.length} câu${dn.length?`, đúng ${pct(ok,dn.length)}%`:""}</p>
     <div class="row"><button class="btn go" data-do="tpart" data-v="${p}">Luyện Part ${p}</button><span id="tm-${p}" class="small" role="status"></span></div>
     ${nb?`<details><summary>Chọn từng bài</summary><div class="tlist">${us.map(u=>{const d=u.qs.filter(q=>P.ans[q.id]);return dot("unit",u.id,d.length?d.length==u.qs.length&&d.every(q=>P.ans[q.id].ok):null,u.title,`<span class="small soft">${u.qs.length} câu</span>`)}).join("")}</div></details>`:""}</div>`});
@@ -1269,7 +1271,7 @@ main.addEventListener("change",e=>{const t=e.target;
   if(t.id=="acc-s")$("#acc-p").type=t.checked?"text":"password";
   if(t.id.startsWith("fc-")){FC[t.id.slice(3)]=t.value;write("toeic-fc",FC);$("#fcmsg").textContent=""}
   if(t.id.startsWith("kf-")){KF[t.id.slice(3)]=t.value;write("toeic-kho",KF);render()}
-  if(t.id.startsWith("kg-")){KF.g[t.dataset.k]=t.value;if(t.dataset.k=="p7n"&&!tsel(7).length)KF.g.p7="";write("toeic-kho",KF);render()}
+  if(t.id.startsWith("kg-")){KF.g[t.dataset.k]=t.value;const m=/^h([347])$/.exec(t.dataset.k),q=m?+m[1]:t.dataset.k=="p7n"?7:0;if(q){if(!tbase(q).length)KF.g.p7n="";if(!tsel(q).length)KF.g["p"+q]=""}write("toeic-kho",KF);render()}
   if(t.id=="petname"){P.pet.name=t.value.trim().slice(0,14)||"Bông";petSave();render()}
   if(t.id=="topic"){topic=+t.value;find="";shown=40;render()}
   if(t.id=="dmode"){G.md=t.value;return}
