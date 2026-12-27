@@ -15,10 +15,16 @@ nam:["Mũ nấm tím",80,
 ech:["Mũ ếch con",120,
   [72,128].map(x=>ci(x,36,14.500,"#a5d99a").replace("/>",` ${e("#74b56d")}/>`)).join("")+pa("M52 81C43 54 62 33 100 33S157 54 148 81Q100 62 52 81Z","#a5d99a",e("#74b56d"))+[72,128].map(x=>ci(x,36,11.500,"#a5d99a")+ci(x,35,8.500,"#fff")+ci(x,36,5,"#4d3a4d")+ci(x-1.800,34,1.800,"#fff")).join("")
   +line("M84 57Q92 64 100 58 108 64 116 57","#4f8f55",2.400)+el(72,60,6,3.500,"#ffb9c4",-8)+el(128,60,6,3.500,"#ffb9c4",8)+ci(96,49,1.200,"#4f8f55")+ci(104,49,1.200,"#4f8f55")+rim("#8dcb84","#74b56d")],
-// Mũ beanie len mềm: bè ngang ôm trán, đỉnh hơi lệch, có một nếp gấp. Len sáng đan thành ô nhỏ trên nền sẫm
-dan:["Mũ beanie đan ô",140,id=>{const K="#3a3743",M="#aea5b1",E="#2c2a35",hat="M50 95C46 90 46 78 50 69 55 58 66 51 77 44 87 38 92 32 97 25 101 19 109 17.500 115 22 123 28 130 38 138 47 147 57 154 72 153 88 153 92 152 95 150 95 147 95 146 91 144 87 134 77 118 72 100 72S66 77 56 87C54 91 53 95 50 95Z",fold="M66 51C79 44 90 37 99 23 101 34 95 43 84 47 77 49.500 71 50 66 51Z";
-  const rows=[...Array(23)].map((_,i)=>`M24 ${(8+i*4.600+16).toFixed(1)}Q100 ${(8+i*4.600-15).toFixed(1)} 176 ${(8+i*4.600+16).toFixed(1)}`).join(""),cols=[...Array(27)].map((_,i)=>i-13).map(k=>`M${(108+k*1.700).toFixed(1)} 13Q${(104+k*3.800).toFixed(1)} 42 ${(100+k*4.600).toFixed(1)} 108`).join("");
-  return`<clipPath id="${id}b"><path d="${hat}"/></clipPath><g clip-path="url(#${id}b)">${pa(hat,K)}${line(cols,M,1.500)}${line(rows,M,1.900)}${line(rows,"#d3ccd4",.6)}${pa(fold,E,'opacity=".5"')}${line("M66 51C77 50 87 48 93 42 98 37 100 30 99 23",E,1.500)}</g>${pa(hat,"none",e(E,2))}`}]
+// Mũ len caro: vẽ lại theo ảnh người dùng gửi, chỉ dùng màu có trong ảnh. Bè ngang ôm trán, chỏm rủ sang phải, ô len bo tròn xếp theo dáng đầu
+dan:["Mũ len caro",140,id=>{const K="#4a4446",G="#8b8185",L="#aca1a5",V="#3f2c2a";
+  // đường viền hơi gợn như len: mỗi đoạn phồng ra một chút
+  const pt=[[54,88],[46.500,79],[47.500,68.500],[52,57],[59,46],[69,36],[80,27.500],[92,21],[105.500,14],[119,10.500],[131,13.500],[138.500,21.500],[140,29],[144,35.500],[141.500,41],[147,50],[150,60],[152.500,70.500],[153.500,80],[146,88.500]];
+  const hat="M54 88"+pt.slice(1).map(([x,y],i)=>{const[a,b]=pt[i],dx=x-a,dy=y-b,l=Math.hypot(dx,dy),q=[2.600,1.500,1.300,1.300,1.200,1,.8,.6,1.400,2.200,2.200,1.200,1.800,2,1,1.200,1.200,1.500,3.400][i];return`Q${((a+x)/2+dy/l*q*1.300).toFixed(1)} ${((b+y)/2-dx/l*q*1.300).toFixed(1)} ${x} ${y}`}).join("")+"Q124 73.500 100 73.500T54 88Z";
+  const at=(t,a)=>[100+20*t**3+54*Math.sqrt(Math.max(0,1-t*t))*Math.sin(a),77-64*t+(1-Math.cos(a))*15*(1-t*.55)],dark=[],hi=[];
+  for(let r=0;r<10;r++)for(let k=-8;k<=8;k++){const t=r*.097+.012,a=k*.168,[x,y]=at(t,a),[x2,y2]=at(t,a+.05),[x1,y1]=at(t,a-.05),g=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/g,uy=(y2-y1)/g,w=Math.max(.35,g*1.680*.5-2.350),h=1.250*(1-t*.35),f=(m,n)=>`${(x+ux*m-uy*n).toFixed(1)} ${(y+uy*m+ux*n).toFixed(1)}`;
+    dark.push(`M${f(-w,-h)}L${f(w,-h)} ${f(w,h)} ${f(-w,h)}Z`);hi.push(`M${f(-w-.6,-3.200)}L${f(w+.6,-3.200)}`)}
+  const flap="M126 25C132 28 138 34 141.500 41L149 38 143 26 137 20 128 20Z";
+  return`<clipPath id="${id}b"><path d="${hat}"/></clipPath><g clip-path="url(#${id}b)">${pa(hat,G)}${line(hi.join(""),L,1.600)}${pa(dark.join(""),K,e(K,1.600))}${pa(flap,K,'opacity=".35"')}</g>${line("M126 25C132 28 138 34 141.500 41",V,2.300)}${pa(hat,"none",e(V,2.600))}`}]
 };
 for(const k in HAT){const[n,p,d]=HAT[k];ITEMS["h2"+k]={k:"hc",s:"head",big:1,n,p,d};const w=x=>`<g transform="translate(100 74.500) scale(.76) translate(-100 -81)">${x}</g>`;ITEMS["t2"+k]={k:"tho",s:"head",n,p,d:typeof d=="function"?id=>w(d(id)):w(d)}}
 // Mũ len vàng ba gai hồng: vẽ lại theo ảnh người dùng gửi, chỉ dùng màu có trong ảnh. tall là điểm cao nhất, để khung hình nới lên cho đủ chóp
