@@ -15,11 +15,10 @@ nam:["Mũ nấm tím",80,
 ech:["Mũ ếch con",120,
   [72,128].map(x=>ci(x,36,14.500,"#a5d99a").replace("/>",` ${e("#74b56d")}/>`)).join("")+pa("M52 81C43 54 62 33 100 33S157 54 148 81Q100 62 52 81Z","#a5d99a",e("#74b56d"))+[72,128].map(x=>ci(x,36,11.500,"#a5d99a")+ci(x,35,8.500,"#fff")+ci(x,36,5,"#4d3a4d")+ci(x-1.800,34,1.800,"#fff")).join("")
   +line("M84 57Q92 64 100 58 108 64 116 57","#4f8f55",2.400)+el(72,60,6,3.500,"#ffb9c4",-8)+el(128,60,6,3.500,"#ffb9c4",8)+ci(96,49,1.200,"#4f8f55")+ci(104,49,1.200,"#4f8f55")+rim("#8dcb84","#74b56d")],
-// Mũ len đan ô: chóp gập nhẹ, hai bên thả xuống che tai. Len sáng đan thành lưới trên nền sẫm
-dan:["Mũ beanie đan ô",140,id=>{const K="#3a3743",M="#aea5b1",E="#2c2a35",hat="M42 106C38 86 42 63 56 46 68 32 84 25 101 25 124 25 143 42 152 62 158 76 160 91 160 107 153 104 149 97 147 88 139 77 121 71 100 71S61 77 53 88C51 97 48 103 42 106Z",tip="M90 28C95 19 108 16 121 20 133 25 139 35 138 47 126 35 108 28 90 28Z";
-  const net=(y0,n,dx)=>line([...Array(n)].map((_,i)=>`M24 ${y0+i*7.500+16}Q${100+dx} ${y0+i*7.500-15} 176 ${y0+i*7.500+16}`).join(""),M,3.100)+line([...Array(19)].map((_,i)=>i-9).map(k=>`M${100+dx+k*4.200} 8Q${100+dx+k*8.200} 46 ${100+dx+k*9} 112`).join(""),M,2.500)+line([...Array(n)].map((_,i)=>`M24 ${y0+i*7.500+16}Q${100+dx} ${y0+i*7.500-15} 176 ${y0+i*7.500+16}`).join(""),"#d3ccd4",.9);
-  return`<clipPath id="${id}a"><path d="${tip}"/></clipPath><clipPath id="${id}b"><path d="${hat}"/></clipPath><g clip-path="url(#${id}a)">${pa(tip,K)}<g transform="rotate(24 112 24)">${net(6,6,8)}</g></g>${pa(tip,"none",e(E,1.800))}
-  <g clip-path="url(#${id}b)">${pa(hat,K)}${net(24,12,0)}${pa("M88 25C106 25 124 30 134 42 128 40 108 30 88 32Z",E,'opacity=".35"')}</g>${pa(hat,"none",e(E,2))}`}]
+// Mũ beanie trơn ôm đầu, hai bên thả xuống che tai. Len sáng đan thành ô nhỏ trên nền sẫm
+dan:["Mũ beanie đan ô",140,id=>{const K="#3a3743",M="#aea5b1",E="#2c2a35",hat="M42 106C38 86 41 62 55 44 67 29 84 22 100 22S133 29 145 44C159 62 162 86 158 106 151 103 149 97 147 88 139 77 121 71 100 71S61 77 53 88C51 97 49 103 42 106Z";
+  const rows=[...Array(22)].map((_,i)=>`M24 ${(14+i*4.600+16).toFixed(1)}Q100 ${(14+i*4.600-15).toFixed(1)} 176 ${(14+i*4.600+16).toFixed(1)}`).join(""),cols=[...Array(33)].map((_,i)=>i-16).map(k=>`M${(100+k*2.200).toFixed(1)} 10Q${(100+k*4.700).toFixed(1)} 46 ${(100+k*5).toFixed(1)} 112`).join("");
+  return`<clipPath id="${id}b"><path d="${hat}"/></clipPath><g clip-path="url(#${id}b)">${pa(hat,K)}${line(cols,M,1.500)}${line(rows,M,1.900)}${line(rows,"#d3ccd4",.6)}</g>${pa(hat,"none",e(E,2))}`}]
 };
 for(const k in HAT){const[n,p,d]=HAT[k];ITEMS["h2"+k]={k:"hc",s:"head",big:1,n,p,d};const w=x=>`<g transform="translate(100 74.500) scale(.76) translate(-100 -81)">${x}</g>`;ITEMS["t2"+k]={k:"tho",s:"head",n,p,d:typeof d=="function"?id=>w(d(id)):w(d)}}
 
