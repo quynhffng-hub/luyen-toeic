@@ -8,14 +8,6 @@ const shirt=(f,hem=164)=>band(127,hem,f),starf=(x,y,s,f="#ffb59e")=>star5(x,y,s,
 const shellP=(x,y,s,f="#ffc8b8",e="#eb9f8d",r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${pa("M-14 5C-20-8-8-17 0-17S20-8 14 5Q8 11 5 12H-5Q-8 11-14 5Z",f,`stroke="${e}" stroke-width="1.8" stroke-linejoin="round"`)}${line("M0-12V7M-8-9L-3 7M8-9L3 7",e,1.5)}</g>`;
 const fishP=(x,y,s,f="#8fc4ea",r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${pa("M-14 0Q-4-11 9-1L18-8Q16 0 18 8L9 1Q-4 11-14 0Z",f)}${ci(-7,-1.500,1.700,INK)}${line("M0-4Q3 0 0 4","#fff",1.8)}</g>`;
 const wave=(y,n,a,c,w)=>line(`M20 ${y}`+`q${160/n/4} ${-a} ${160/n/2} 0t${160/n/2} 0`.repeat(n),c,w);
-const XK=(()=>{const G="#d9d8e2",L="#f1f0f6",S="#c6c4d3",E="#918ea6",D="#676379",e=`stroke="${E}" stroke-width="2.2" stroke-linejoin="round"`; // phần chung của hai mũ khủng long
-  const tooth=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M-5.500-4V1C-5.500 8 5.500 8 5.500 1V-4Z","#fff",`stroke="${E}" stroke-width="1.6" stroke-linejoin="round"`)}</g>`;
-  // xương sống kiểu thú nhồi bông: thân to bè, sườn là múi mập bo tròn xếp tầng hai bên, nhỏ dần xuống chóp tròn; vẽ lớp viền trước, lớp ruột sau
-  const ribs=[[28.500,113.500,32,14,8.200],[21.500,129,12,13.800,8.200],[20.500,144.500,0,11,7.600],[21.500,158,-6,7.500,6.600]];
-  const core=o=>pa("M56 94C36 99 20 114 15.500 131 14 146 16 164 20 175.500 21.500 180 26 180 27 175.500 28.500 162 27 148 28.500 137 32 124 42 116 56 112Z",o?E:G,`stroke="${o?E:G}" stroke-width="${o||.1}" stroke-linejoin="round"`);
-  const bones=(c,o)=>core(o)+ribs.map(([x,y,r,w,t])=>`<g transform="translate(${x} ${y}) rotate(${r})">${line(`M${-w} 3.500Q${-w*.5}-1.500 0-1.500 ${w*.5}-1.500 ${w} 3.500`,c,t+o)}</g>`).join("");
-  const spine=bones(E,4.400)+bones(G,0)+ribs.slice(1).map(([x,y,r,w])=>`<g transform="translate(${x} ${y-7.500}) rotate(${r})">${line("M-4.500 .8Q0-.8 4.500 .8",S,1.800)}</g>`).join("")+line("M22.500 169l.8 4",L,2.400);
-  return{G,L,S,E,D,e,tooth,b:spine}})();
 Object.assign(ITEMS,{
 hno:{k:"hc",s:"head",tuft:1,n:"Nơ vỏ sò",p:10,d:shellP(125,68,.72,"#ffc8b8","#eb9f8d",-38)+shellP(143,82,.72,"#ffc8b8","#eb9f8d",108)+ci(133,74,4.500,"#ffe6a8")},
 hbo:{k:"hc",s:"head",n:"Mũ bơi",p:30,u:pa("M30 90Q100 68 170 90V40H30Z","#ff9fbc")+line("M78 50Q70 62 68 78M122 50Q130 62 132 78M100 48V74","#ffc4d6",4),d:line("M57 82.500Q100 72 143 82.500","#fff",4)+flo(130,64,6,"#fff")+flo(119,57,4,"#ffe6a8")},
@@ -33,24 +25,7 @@ hbr:{k:"hc",s:"head",n:"Mũ nồi lưỡi trai",p:100,d:(()=>{const O="#55545c",
   return pa(c,"#e4e4e6")+pa("M118 33.500C146 38 158 60 148 81 141 78 134 75.500 126 74 137 62 134 44 118 33.500Z","#cbcbcf")+pa(c,"none",e)
    +line("M97 33C84 41 76 53 74 66M101 33C107 43 110 54 110 65M112 34C127 42 136 56 137 70",O,1.6)+pa("M52 81Q100 62 148 81L147 86.500Q100 68 53 86.500Z","#d2d2d6",e)
    +pa("M53 85C66 77 84 73 106 73.500 105 82 88 82 74 86 62 90 50 95 45 91 43 88 47 87 53 85Z","#dcdcdf",e)+line("M54 88.500C66 82 80 79 94 78","#f3f3f5",2)+el(98,32.500,4,2.600,"#cbcbcf",0,e)+el(72,46,9,3.600,"#fff",-38,'opacity=".6"')})()},
-hxk:{k:"hc",s:"head",top:1,n:"Mũ khủng long tròn",p:320,...(()=>{const{G,L,S,E,D,e,tooth}=XK; // tự thiết kế: mũ trùm tròn liền khối kiểu thú bông, năm gai mào bo tròn, mõm phồng; xương sống có sườn hai bên
-  return{b:XK.b,
-  d:[[62,29,-36,.8],[79,20,-18,.95],[100,16.500,0,1.080],[121,20,18,.95],[138,29,36,.8]].map(([x,y,r,k])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M-10 6C-9-3-5-13 0-13S9-3 10 6Z",S,e)}</g>`).join("")
-   +[[78,82],[92.500,80.500],[107.500,80.500],[122,82]].map(a=>tooth(...a)).join("")+[[80,130.500],[93.500,133],[106.500,133],[120,130.500]].map(([x,y])=>tooth(x,y,180,.86)).join("")
-   +pa("M100 15C143 15 168 43 167 84 166 127 140 152 100 152S34 127 33 84C32 43 57 15 100 15ZM100 80C74 79 54 86 54 105 54 124 74 133 100 133S146 124 146 105C146 86 126 79 100 80Z",G,'fill-rule="evenodd" '+e)
-   +pa("M37 98C40 128 64 148 100 148S160 128 163 98C158 126 136 142.500 100 142.500S42 126 37 98Z",S)
-   +el(100,64,25,13,L)+el(92.500,59,2.600,3.200,D,-14)+el(107.500,59,2.600,3.200,D,14)
-   +el(65,51,11.500,11,D,-20)+el(135,51,11.500,11,D,20)+el(66,55.500,6.500,5,"#7b7790")+el(134,55.500,6.500,5,"#7b7790")
-   +el(46,75,4.500,6,D,16)+el(154,75,4.500,6,D,-16)+el(74,28,11,4.500,"#fff",-26,'opacity=".8"')}})()},
-hxd:{k:"hc",s:"head",top:1,wide:1,n:"Mũ khủng long mõm dài",p:320,...(()=>{const{G,L,S,E,D,e,tooth}=XK; // tự thiết kế: đầu tròn, mõm dài chìa sang phải, mặt ló ra trong miệng
-  return{b:XK.b,d:`<g transform="translate(8 7) scale(.92)">`+[[62,23,-24,.8],[80,16.500,-6,.95],[99,17.500,12,.85]].map(([x,y,r,k])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M-10 6C-9-3-5-13 0-13S9-3 10 6Z",S,e)}</g>`).join("")
-   +[[76,129],[97,133.500],[118,131.500],[138,123.500],[154,113]].map(([x,y],i)=>tooth(x,y,[158,178,194,210,216][i])).join("")
-   +pa("M37 74C33 122 60 153 100 153 136 153 164 143 176 126 184 113 171 101 158 109 145 121 126 132.500 101 132.500 74 132 55 114 55.500 82Z",G,e)+line("M47 108C56 133 76 145.500 102 145.500 128 145.500 150 139 164 128",S,3)
-   +[[67,85.500],[84,84.500],[101,84],[118,84.500],[135,85.500],[152,86],[168,85.500]].map(a=>tooth(...a)).join("")
-   +pa("M36 74C31 40 54 17 86 17 104 17 116 24 128 29 142 33 158 33 170 40 184 47 190 61 185 73 181 83 170 85 158 84 130 84 98 80 68 85 56 88 40 92 36 74Z",G,e)
-   +pa("M128 62C142 58 172 58 187 63 187 67 186.500 70 185 73 181 83 170 85 158 84 146 84 134 83.500 122 82.800 114 76 118 66 128 62Z",L)
-   +el(82,52,14,13.500,D,-8)+el(84,57.500,8.500,6.500,"#7b7790")+el(117,53,9.500,7.500,D,10)+el(56,62,5.500,8,D,14)+el(170,54,5,3.600,D,20)
-   +el(68,30,10,4,"#fff",-30,'opacity=".8"')+"</g>"}})()},
+hxk:{k:"hc",s:"head",top:1,n:"Mũ khủng long",p:320}, // hình nằm trong dothem.js
 cbm:{k:"hc",s:"back",n:"Cánh bướm xanh",p:200,b:(()=>{const B="#8fc1f3",I="#c5e1fb",N="#4f73b0",e=`stroke="${N}" stroke-width="2.3" stroke-linejoin="round"`; // hình tự thiết kế: cánh tròn, có ngôi sao và chấm kem
   return[1,-1].map(m=>`<g transform="translate(100 0) scale(${m} 1)">${line("M74 156C84 162 86 172 79 176 73 179 70 172 75 170",N,2.800)}${ci(75,170,2.600,"#fff6dc")}
   ${pa("M36 118C58 108 88 112 93 128 97 142 88 150 80 151 80 161 68 166 60 160 48 156 40 150 36 144Z",B,e)}${pa("M50 124C64 117 82 119 86 130 88 139 81 144 74 145 72 153 64 155 58 150 52 143 50 134 50 124Z",I)}${star5(70,133,.72,"#fff6dc")}
@@ -87,7 +62,7 @@ const NET={"dauF":"M99.5 58.8C99.1 58.9 98.5 58.9 98 58.9C96.5 59 93.7 59.3 93.2
 const NL="#7a5757",ND="#5e3f3e",SHD="#f6ecef",PX="translate(100 190) scale(.145) translate(-645 -1177)"; // PX: toạ độ điểm ảnh gốc
 const net=(k,f)=>pa(NET[k],f,'fill-rule="evenodd"');
 // Đồ được vẽ theo khung người cũ, các phép dời hình này đưa đồ về đúng đầu, mắt, thân của hải cẩu
-const FIT={head:"translate(0 5)",hood:"translate(0 6)",spine:"translate(2 14)",face:"translate(100 112) scale(1.3) translate(-100 -99.500)",body:"translate(102 190) scale(.72 .78) translate(-100 -191)",back:"translate(1 20)",neck:"translate(102 195.500) scale(.72 .78) translate(-100 -191)",wing:"translate(102 46) scale(.78) translate(-100 0)"};
+const FIT={head:"translate(0 5)",hood:"translate(0 6)",face:"translate(100 112) scale(1.3) translate(-100 -99.500)",body:"translate(102 190) scale(.72 .78) translate(-100 -191)",back:"translate(1 20)",neck:"translate(102 195.500) scale(.72 .78) translate(-100 -191)",wing:"translate(102 46) scale(.78) translate(-100 0)"};
 const sealSvg=(st,wear={},mood="hi",w=150,label="")=>{
   const I=s=>{const x=ITEMS[wear[s]];return x?.s==s&&fits(wear[s],"hc")?x:null},b=I("body"),h=I("hand"),H=I("head"),yay=mood=="yay",s=STAGES[st][2],id="sl"+ ++sealN;
   const lay=(k,p,f=k)=>{let v=I(k)?.[p]||"";if(typeof v=="function")v=v(id+k);return v&&`<g transform="${FIT[f]}">${v}</g>`},clip=(c,v)=>v&&`<g clip-path="url(#${id}${c})">${v}</g>`;
@@ -96,7 +71,7 @@ const sealSvg=(st,wear={},mood="hi",w=150,label="")=>{
   const hx=yay?153:149,hy=yay?155:163;
   return`<svg viewBox="${vbox(st,wear)}" width="${w}" height="${w}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}><clipPath id="${id}t"><path d="${NET.thanF}"/><path d="${NET.tayTF}"/><path d="${NET.tayPF}"/></clipPath><clipPath id="${id}d"><path d="${NET.dauF}"/></clipPath><radialGradient id="${id}m"><stop offset="0" stop-color="#ffc9cd"/><stop offset=".45" stop-color="#ffd3d6" stop-opacity=".8"/><stop offset="1" stop-color="#ffe1e2" stop-opacity="0"/></radialGradient>
   <g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${el(96,186.500,43,6.800,"#f0e7ea")}
-  ${lay("back","b")}${lay("body","b","wing")}${lay("head","b",H?.top?"spine":"head")}${b?.t?`<g transform="${FIT.body}">${b.t(id)}</g>`:net("duoiF","#fff")+`<g transform="${PX}">${pa("M384 1112Q432 1092 440 1050L468 1106 420 1130Z",SHD)}</g>`+net("duoiL",NL)}
+  ${lay("back","b")}${lay("body","b","wing")}${lay("head","b")}${b?.t?`<g transform="${FIT.body}">${b.t(id)}</g>`:net("duoiF","#fff")+`<g transform="${PX}">${pa("M384 1112Q432 1092 440 1050L468 1106 420 1130Z",SHD)}</g>`+net("duoiL",NL)}
   ${net("thanF","#fff")}${clip("t",(b?"":`<g transform="${PX}">${pa("M846 955C850 1062 762 1130 640 1135 545 1138 482 1108 452 1040L420 1060 430 1200H900V955Z",SHD)}</g>`)+lay("body","u"))}${net("thanL",NL)}${b?.t?line("M70.500 171Q71.500 176 75 181",NL,3):""}
   ${arm("tayT","M384 952Q430 985 482 955 476 985 452 990L400 992Z")}${arm("tayP","M842 955Q890 975 930 958L915 990 870 990Z")}
   ${lay("body","d")}${clip("t",lay("neck","u"))}${lay("neck","d")}
