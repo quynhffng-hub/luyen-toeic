@@ -87,7 +87,7 @@ const sealSvg=(st,wear={},mood="hi",w=150,label="")=>{
   const eye=I("face")?.hide?"":{hi:el(79,100,5.200,6,INK)+el(121,100,5.200,6,INK)+ci(81,97.500,2,"#fff")+ci(123,97.500,2,"#fff")+ci(77.500,102.500,1,"#fff")+ci(119.500,102.500,1,"#fff"),yay:line("M72 102q7-9 14 0M114 102q7-9 14 0",INK,3.400),oops:line("M73 98q6 5 12 3M127 98q-6 5-12 3",INK,3.400)}[mood];
   const hx=yay?163:166,hy=yay?112:150,hand=h?h.d:st>1?shellP(6,-11,.95):"",all=(k,p)=>{const v=I(k)?.[p]||"";return typeof v=="function"?v(id+k):v};
   return`<svg viewBox="0 0 200 200" width="${w}" height="${w}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}><clipPath id="${id}"><path d="${SBODY}"/></clipPath>${el(98,191,64*s,5,"#8f8ac0",0,'opacity=".22"')}
-  <g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${b?.t||pa("M62 187C40 192 20 188 14 176 2 176-1 166 7 161 10 157 16 158 19 161 17 151 24 145 31 149 38 153 37 162 40 168",SFUR,so)+line("M20 163q4 4 6 9M12 168q5 1 9 5",SEDGE,1.6)}
+  <g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${b?.t?.(id)||pa("M62 187C40 192 20 188 14 176 2 176-1 166 7 161 10 157 16 158 19 161 17 151 24 145 31 149 38 153 37 162 40 168",SFUR,so)+line("M20 163q4 4 6 9M12 168q5 1 9 5",SEDGE,1.6)}
   ${all("back","b")}${all("body","b")}${all("head","b")}${pa(SBODY,SFUR)}<g clip-path="url(#${id})">${el(100,196,62,16,SSH)}${b?"":el(100,166,31,20,"#f5f3fd")}${["body","neck","face","head"].map(k=>all(k,"u")).join("")}</g>${pa(SBODY,"none",so)}
   ${I("head")&&!I("head").tuft?"":st<2?line("M93 62q-1-8-8-10M100 60q0-9 3-13M107 62q2-7 8-8",SEDGE,2.300):line("M96 61q-1-8-7-9M102 61q0-8 6-11",SEDGE,2.300)}
   ${all("body","d")}${all("neck","d")}
