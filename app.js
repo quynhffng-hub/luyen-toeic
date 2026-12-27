@@ -10,7 +10,7 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 /* ---------- Lưu tiến độ: máy này + tài khoản ---------- */
 const KEY="toeic-v1", SK="toeic-session-v1";
-const blank=()=>({v:1,rs:0,ans:{},cards:{},sw:{},best:{m:0,l:0,f:0,c:0,d:0},bk:{},flip:{},own:{},det:{t:0,en:6,et:0,tea:2,cake:1,st:0,x:0,sp:0,n:{},hi:{},cs:{}},qh:{p:{},w:{},h:{},c:{},l:{},e:0},pet:{t:0,k:"tho",name:"Bông",alt:"Sữa",own:{},wear:{body:"gi",room:"r0"}},days:{},tests:[],set:{t:0,goal:20,start:400,target:750,ts:140,tw:140,exam:""}});
+const blank=()=>({v:1,rs:0,ans:{},cards:{},sw:{},best:{m:0,l:0,f:0,c:0,d:0},bk:{},flip:{},own:{},det:{t:0,en:6,et:0,tea:2,cake:1,st:0,x:0,sp:0,n:{},hi:{},cs:{}},qh:{p:{},w:{},h:{},c:{},l:{},e:0},pet:{t:0,k:"tho",name:"Bông",alt:"Sữa",own:{},wear:{body:"gi",room:"r0"},wear2:{body:"hs",room:"r0"}},days:{},tests:[],set:{t:0,goal:20,start:400,target:750,ts:140,tw:140,exam:""}});
 const TM=Object.fromEntries(TASKS.map(t=>[t.id,t])), DRILLT=TASKS.filter(t=>!t.ex&&!t.kho); // DRILLT: bài Nói, Viết để luyện, không gồm bài chỉ có trong đề thi
 const num=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const lim=(x,a,b,d)=>Math.min(b,Math.max(a,num(x??d,d)||d));
@@ -33,8 +33,8 @@ function clean(o){ // dữ liệu đọc về luôn được ép kiểu trước
     VUAN.forEach((v,i)=>{const c=dt.cs?.[i];if(!c)return;const q={r:{},i:{},m:{},w:num(c.w),s:c.s?1:0,d:lim(c.d,0,3,0),b:c.b?1:0};v.clues.forEach((_,j)=>q.r[j]=lim(c.r?.[j],0,2,0));v.sus.forEach((_,j)=>{q.i[j]=lim(c.i?.[j],0,2,0);v.clues.forEach((_,k)=>q.m[j+"-"+k]=lim(c.m?.[j+"-"+k],0,2,0))});z.cs[i]=q})}
   const qh=o.qh;if(qh&&typeof qh=="object"){const z=r.qh;for(const k in HDP){if(num(qh.p?.[k])>0)z.p[k]=lim(qh.p[k],1,99,1);if(num(qh.w?.[k])>0)z.w[k]=lim(qh.w[k],1,99,1);if(num(qh.h?.[k])>0)z.h[k]=lim(qh.h[k],1,3,1)}
     for(const p of HD)for(const h of p.h)if(h[9].c&&qh.c?.[h[0]])z.c[h[0]]=1;for(const k of Object.keys(qh.l||{}).slice(-300))if(/^[a-z][a-z'.-]{0,24}$/.test(k))z.l[k]=num(qh.l[k]);z.e=qh.e?1:0} // Hải Đăng Quillhaven
-  const e=o.pet;if(e&&typeof e=="object"){const k=Object.hasOwn(PETS,e.k)?e.k:"tho",ak=k=="hc"?"tho":"hc",nz=(x,d)=>String(x||"").trim().slice(0,14).replace(/^Tíc$/,"")||PETS[d].name;r.pet={t:num(e.t),k,name:nz(e.name,k),alt:nz(e.alt,ak),own:{},wear:{}};
-    for(const k in e.own||{})if(ITEMS[k])r.pet.own[k]=1;for(const k in SLOTS){const i=e.wear?.[k];if(ITEMS[i]?.s==k&&(r.pet.own[i]||!ITEMS[i].p))r.pet.wear[k]=i}if(!r.pet.wear.room)r.pet.wear.room="r0"}
+  const e=o.pet;if(e&&typeof e=="object"){const k=Object.hasOwn(PETS,e.k)?e.k:"tho",ak=k=="hc"?"tho":"hc",nz=(x,d)=>String(x||"").trim().slice(0,14).replace(/^Tíc$/,"")||PETS[d].name;r.pet={t:num(e.t),k,name:nz(e.name,k),alt:nz(e.alt,ak),own:{},wear:{},wear2:{}};
+    for(const q in e.own||{})if(Object.hasOwn(ITEMS,q))r.pet.own[q]=1;for(const[f,who]of[["wear",k],["wear2",ak]]){const a=e[f]||{body:FREE[who]},z=r.pet[f];for(const q in SLOTS){const i=a[q];if(Object.hasOwn(ITEMS,i)&&ITEMS[i].s==q&&fits(i,who)&&(r.pet.own[i]||!ITEMS[i].p))z[q]=i}if(f=="wear"&&who=="hc"&&!e.wear2&&!z.body)z.body=FREE.hc;z.room||="r0"}} // mỗi bạn mặc đồ riêng
   for(const k in r.best)r.best[k]=lim(o.best?.[k],0,9999,0);
   const s=o.set||{};r.set={t:num(s.t),goal:lim(s.goal,5,200,20),start:lim(s.start,10,990,400),target:s.start?lim(s.target,10,990,750):Math.max(750,num(s.target)),ts:lim(s.ts,10,200,140),tw:lim(s.tw,10,200,140),exam:/^\d{4}-\d\d-\d\d$/.test(s.exam)?s.exam:""};
   return r;
@@ -245,22 +245,22 @@ function home(){
 let RS="head",TRY="",SAYS_=null;
 const CHEER=["Trễ rồi, trễ rồi! À không, vẫn còn kịp học thêm một bài.","Nghe chưa rõ thì nghe lại, không sao đâu.","Sai một câu là biết thêm một điều.","Bạn học, mình lớn. Thỏa thuận nhé!"];
 const roomSvg=(wear,mood)=>`<svg viewBox="0 0 320 220" class="roomv" role="img" aria-label="Phòng của ${nm()}">${ITEMS[wear.room].d}<svg x="58" y="22" width="204" height="204" viewBox="0 0 200 200">${petSvg(stage(),wear,mood)}</svg></svg>`;
-/* Chọn thỏ hay hải cẩu. Mỗi bạn giữ tên riêng; điểm, đồ và số tuổi dùng chung nên đổi qua lại không mất gì */
-const pickPet=()=>`<div class="who" role="group" aria-label="Chọn bạn đồng hành">${Object.entries(PETS).map(([k,x])=>{const on=P.pet.k==k;return`<button data-do="petkind" data-v="${k}" aria-pressed="${on}">${petSvg(Math.max(2,stage()),P.pet.wear,on?"yay":"hi",96,"",k)}<span><b>${esc(on?P.pet.name:P.pet.alt)}</b><span class="small">${x.n}</span><span class="small soft">${on?"Đang đồng hành":"Chọn bạn này"}</span></span></button>`}).join("")}</div>`;
+/* Chọn thỏ hay hải cẩu. Mỗi bạn giữ tên và đồ đang mặc riêng; điểm, đồ cầm tay, phòng và số tuổi dùng chung nên đổi qua lại không mất gì */
+const pickPet=()=>`<div class="who" role="group" aria-label="Chọn bạn đồng hành">${Object.entries(PETS).map(([k,x])=>{const on=P.pet.k==k;return`<button data-do="petkind" data-v="${k}" aria-pressed="${on}">${petSvg(Math.max(2,stage()),on?P.pet.wear:P.pet.wear2,on?"yay":"hi",96,"",k)}<span><b>${esc(on?P.pet.name:P.pet.alt)}</b><span class="small">${x.n}</span><span class="small soft">${on?"Đang đồng hành":"Chọn bạn này"}</span></span></button>`}).join("")}</div>`;
 function petRoom(){
   const e=earned(),c=coins(),st=stage(),nx=STAGES[st+1],t=ITEMS[TRY],w=t?{...P.pet.wear,[t.s]:TRY}:P.pet.wear,g=SAYS_||{m:"hi",t:`Chào bạn, mình là ${nm()}. Chạm vào mình nhé!`};
   return`<section class="stackv"><h1>Phòng của ${nm()}</h1><h2>Bạn đồng hành</h2>${pickPet()}<label for="petname" class="named">Đặt tên cho ${PETS[P.pet.k].s.toLowerCase()}<input id="petname" maxlength="14" autocomplete="off" placeholder="${PETS[P.pet.k].name}" value="${nm()}"></label><div class="nest"><div class="stick"><button class="stagev" data-do="petpat" aria-label="Chạm vào ${nm()}">${roomSvg(w,t?"yay":g.m)}</button>
   ${t?`<div class="why row" role="status"><b style="flex:1 1 160px">Đang thử: ${t.n}</b>${c>=t.p?`<button class="btn go" id="petbuy" data-do="petbuy">Đổi ${t.p} điểm</button>`:`<span>Cần thêm ${t.p-c} điểm</span>`}<button class="btn" data-do="petoff">Bỏ ra</button></div>`:`<div class="why" role="status">${g.t}</div>`}</div>
-  <div class="stackv closet"><div class="row" style="justify-content:space-between"><h2>Tủ đồ</h2><b class="coin">${petStar}${c} điểm</b></div><p class="soft small">Mỗi lượt làm bài, ôn từ hay chơi được 1 điểm. Đủ ${DAYN} lượt một ngày được thưởng ${BONUS} điểm.</p>
+  <div class="stackv closet"><div class="row" style="justify-content:space-between"><h2>Tủ đồ của ${nm()}</h2><b class="coin">${petStar}${c} điểm</b></div><p class="soft small">Mỗi lượt làm bài, ôn từ hay chơi được 1 điểm. Đủ ${DAYN} lượt một ngày được thưởng ${BONUS} điểm.</p>
   <div class="kinds" role="group" aria-label="Loại đồ">${Object.entries(SLOTS).map(([k,n])=>`<button data-do="petslot" data-v="${k}" aria-pressed="${k==RS}">${n}</button>`).join("")}</div>
-  <div class="shop">${Object.entries(ITEMS).filter(([,x])=>x.s==RS).map(([k,x])=>{const own=P.pet.own[k]||!x.p,on=P.pet.wear[RS]==k;return`<button data-do="petitem" data-v="${k}" aria-pressed="${TRY==k||(!TRY&&on)}">${RS=="room"?`<svg viewBox="0 0 320 220" width="110" aria-hidden="true">${x.d}</svg>`:petSvg(3,{[RS]:k},"hi",96)}<b>${x.n}</b><span class="small">${on?"Đang dùng":own?"Đã có":`${x.p} điểm`}</span></button>`}).join("")}</div></div>
+  <div class="shop">${Object.entries(ITEMS).filter(([k,x])=>x.s==RS&&fits(k,P.pet.k)).sort((a,b)=>a[1].p-b[1].p).map(([k,x])=>{const own=P.pet.own[k]||!x.p,on=P.pet.wear[RS]==k;return`<button data-do="petitem" data-v="${k}" aria-pressed="${TRY==k||(!TRY&&on)}">${RS=="room"?`<svg viewBox="0 0 320 220" width="110" aria-hidden="true">${x.d}</svg>`:petSvg(3,{[RS]:k},"hi",96)}<b>${x.n}</b><span class="small">${on?"Đang dùng":own?"Đã có":`${x.p} điểm`}</span></button>`}).join("")}</div></div>
   <div class="stackv info"><div><h2>${stageN(st)}</h2><div class="bar" style="margin:8px 0"><i style="width:${nx?pct(e-STAGES[st][0],nx[0]-STAGES[st][0]):100}%"></i></div><p class="small soft">${nx?`Còn ${nx[0]-e} điểm học nữa là lớn thành ${stageN(st+1).toLowerCase()}. Đổi đồ không làm ${nm()} nhỏ lại.`:`${nm()} đã lớn hết cỡ nhờ bạn!`}</p></div>
-  <div class="grow" aria-hidden="true">${STAGES.map((x,i)=>`<span class="${i<=st?"":"dim"}">${petSvg(i,{body:"gi"},"hi",58)}<span class="small">${x[0]}</span></span>`).join("")}</div>
+  <div class="grow" aria-hidden="true">${STAGES.map((x,i)=>`<span class="${i<=st?"":"dim"}">${petSvg(i,{body:FREE[P.pet.k]},"hi",58)}<span class="small">${x[0]}</span></span>`).join("")}</div>
   </div></div></section>`;
 }
 const petStar=`<svg viewBox="-11 -11 22 22" width="20" height="20" aria-hidden="true">${star5(0,0,1,"#f5b83d")}</svg> `;
 const petSave=()=>{P.pet.t=Date.now();save()};
-const PACT={petkind:v=>{const p=P.pet;if(p.k==v||!Object.hasOwn(PETS,v))return;[p.name,p.alt]=[p.alt,p.name];p.k=v;SAYS_={m:"yay",t:`Chào bạn, mình là ${nm()}. Mình cùng học nhé!`};petSave();snd("ok",2);render();main.querySelector(`[data-do=petkind][data-v=${v}]`)?.focus({preventScroll:true})},
+const PACT={petkind:v=>{const p=P.pet;if(p.k==v||!Object.hasOwn(PETS,v))return;[p.name,p.alt]=[p.alt,p.name];[p.wear,p.wear2]=[p.wear2,p.wear];p.k=v;TRY="";SAYS_={m:"yay",t:`Chào bạn, mình là ${nm()}. Mình cùng học nhé!`};petSave();snd("ok",2);render();main.querySelector(`[data-do=petkind][data-v=${v}]`)?.focus({preventScroll:true})},
   petslot:v=>{RS=v;TRY="";render();main.querySelector(`[data-do=petslot][data-v=${v}]`)?.focus({preventScroll:true})},
   petitem:v=>{const x=ITEMS[v],w=P.pet.wear;SAYS_=null;if(P.pet.own[v]||!x.p){TRY="";if(w[x.s]==v&&x.s!="room")delete w[x.s];else w[x.s]=v;petSave()}else TRY=TRY==v?"":v;render();main.querySelector(`[data-do=petitem][data-v=${v}]`)?.focus({preventScroll:true})},
   petbuy:()=>{const x=ITEMS[TRY];if(!x||coins()<x.p)return;P.pet.own[TRY]=1;P.pet.wear[x.s]=TRY;SAYS_={m:"yay",t:`${x.n} đẹp quá, cảm ơn bạn!`};TRY="";petSave();render();main.querySelector(".stagev")?.focus({preventScroll:true})},
@@ -1421,7 +1421,7 @@ function render(top){
   const st=stage(),w=P.pet.wear;$("#petchip").innerHTML=`${petFace(st,w,34)}<b>${coins()}</b><span class="vh"> điểm, vào phòng của ${nm()}</span>`;
   const ac=$("#acc");ac.hidden=!ACC.on;if(ACC.on){ac.classList.toggle("in",!!ACC.user);ac.querySelector("b").textContent=ACC.user?"Tài khoản":"Đăng nhập"}
   if(!S&&!F&&!G&&!W&&!D&&!N){const h=main.querySelector("h1");if(h&&!["nha-tho","hom-nay"].includes(tab()))h.insertAdjacentHTML("beforeend",` <span class="peek">${petFace(st,w,46)}</span>`);
-    main.insertAdjacentHTML("beforeend",`<div class="trail" aria-hidden="true">${[0,1,2,3,4].map(i=>petSvg(i,i==st?w:{body:"gi"},i%2?"yay":"hi",46)).join("")}</div>`)}
+    main.insertAdjacentHTML("beforeend",`<div class="trail" aria-hidden="true">${[0,1,2,3,4].map(i=>petSvg(i,i==st?w:{body:FREE[P.pet.k]},i%2?"yay":"hi",46)).join("")}</div>`)}
   main.querySelectorAll(".top .bar").forEach(b=>{b.classList.add("run");b.insertAdjacentHTML("beforeend",`<span style="left:${b.querySelector("i")?.style.width||0}">${petFace(st,w,30)}</span>`)});
   paintPlay();if(G)afterG();if(N)npaint();
   clearInterval(clock);if(S&&S.mode=="test"&&!S.done)clock=setInterval(()=>{if(Date.now()>=S.end)return finish();const e=$("#time");if(e)e.textContent=mmss()},500);

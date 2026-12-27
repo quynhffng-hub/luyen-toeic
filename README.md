@@ -51,6 +51,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `nghe.js` | Bài nghe thêm: 8 tranh tự vẽ cho Part 1, Part 2, 3, 4 (tự soạn) |
 | `docthem.js` | Bài đọc thêm cho Part 5, 6, 7 (tự soạn) |
 | `pet.js` | Hai linh vật Thỏ Trắng và Hải Cẩu Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
+| `haicau.js` | Hải Cẩu Trắng và tủ đồ riêng, cắt theo đúng đường thân (hình tự vẽ) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `firestore.rules` | Luật bảo vệ dữ liệu, dán vào Firebase |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |

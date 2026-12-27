@@ -49,24 +49,6 @@ r4:{s:"room",n:"Tiệc trà",p:400,d:bx(0,0,320,220,"#f3e8ff",0)+el(160,214,220,
 const PETS={tho:{n:"Thỏ Trắng",s:"Thỏ",name:"Bông",say:"Mỗi ngày một chút, tai mình cũng dài ra từng chút."},hc:{n:"Hải Cẩu Trắng",s:"Hải cẩu",name:"Sữa",say:"Mỗi ngày một chút, mình cũng tròn thêm từng chút."}};
 let petKind=()=>"tho";
 const stageN=(i,k=petKind())=>STAGES[i][1].replace("Thỏ",PETS[k].s);
-/* Hải Cẩu Trắng: hình tự vẽ, ngồi thẳng, có chỏm lông tơ và vỏ sò */
-const SFUR="#fcfcff",SEDGE="#a9a3d0",so=`stroke="${SEDGE}" stroke-width="2.5"`;
-const shell=`<g transform="translate(0 4)">${pa("M-15 6Q-20-12 0-17 20-12 15 6L5 13h-10z","#ffc4b0",'stroke="#e08f7d" stroke-width="2"')}${ln("M0-14v24M-8-11l4 20M8-11l-4 20","#e08f7d",1.8)}</g>`;
-const sealSvg=(st,wear={},mood="hi",w=150,label="")=>{
-  const I=s=>ITEMS[wear[s]]?.s==s?ITEMS[wear[s]]:null,b=I("body"),h=I("hand"),yay=mood=="yay",s=STAGES[st][2],hand=h?h.d:st>1?shell:"";
-  const eye=I("face")&&wear.face=="ks"?"":{hi:el(79,98,5.6,6.4,INK)+el(121,98,5.6,6.4,INK)+ci(81,95.500,2.1,"#fff")+ci(123,95.500,2.1,"#fff"),yay:ln("M72 100q7-10 14 0M114 100q7-10 14 0",INK,4),oops:ln("M73 96q6 6 13 4M127 96q-6 6-13 4",INK,4)}[mood];
-  const flip=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,a=Math.atan2(y2-y1,x2-x1)*180/Math.PI,l=Math.hypot(x2-x1,y2-y1)/2;return el(mx,my,l+9,8.5,SFUR,a.toFixed(1),so)+(b?.c?ln(`M${x1} ${y1}L${mx} ${my}`,b.c,14):"")+`<g transform="translate(${x2} ${y2}) rotate(${a.toFixed(1)})">${ln("M2-2.500l4 0M2 2.500l4 0",SEDGE,1.8)}</g>`};
-  const hx=yay?160:148,hy=yay?124:152;
-  return`<svg viewBox="0 0 200 200" width="${w}" height="${w}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${el(100,191,56*s,5,"#8f8ac0",0,'opacity=".3"')}
-  <g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${pa("M124 172Q146 174 156 156q4-14 16-16 6 10-2 22 12-4 20 4-4 14-22 14-20 14-46 10z",SFUR,so)}${ln("M172 150l-6 9M180 172l-9-1",SEDGE,1.8)}
-  ${pa("M70 126Q46 152 50 176 62 191 100 191 138 191 150 176 154 152 130 126z",SFUR,so)}${el(100,172,30,15,"#eceafa")}${b?b.d:""}
-  ${st<2?ln("M94 66q-2-9-9-10M100 64q0-10 2-13M106 66q3-8 9-8",SEDGE,3):ln("M97 65q-3-8-8-8M102 65q1-8 6-10",SEDGE,3)}${pa("M51 106Q52 64 100 64T149 106Q148 139 100 139T51 106z",SFUR,so)}
-  ${el(66,113,8.500,5.500,"#ffc3cf")}${el(134,113,8.500,5.500,"#ffc3cf")}${ci(81,82,2.600,SEDGE)}${ci(119,82,2.600,SEDGE)}${eye}
-  ${el(91,113,11,8.500,"#eceafa")}${el(109,113,11,8.500,"#eceafa")}${el(100,105,6.500,4.600,INK)}${ci(98,103.700,1.300,"#fff")}${[[86,112],[89,116.500],[114,112],[111,116.500]].map(a=>ci(...a,1.1,SEDGE)).join("")}${mood=="oops"?ln("M94 126q6-5 12 0",INK,2.6):ln("M100 110v3M92 116q4 6 8 0 4 6 8 0",INK,2.4)}
-  ${ln("M78 110l-15-4M78 115l-15 2M122 110l15-4M122 115l15 2",SEDGE,1.8)}${["neck","face","head"].map(k=>I(k)?.d||"").join("")}
-  ${yay?flip(74,146,44,124):flip(74,146,58,166)}${hand?`<g transform="translate(${hx} ${hy})">${hand}</g>`:""}${flip(126,yay?144:146,yay?156:143,yay?127:155)}</g>
-  ${yay||st==4?star5(24,60,1)+star5(178,54,.9)+(st==4?star5(16,112,.6)+star5(186,110,.6):""):""}</svg>`;
-};
 const petSvg=(st,wear={},mood="hi",w=150,label="",kind=petKind())=>{if(kind=="hc")return sealSvg(st,wear,mood,w,label);
   const I=s=>ITEMS[wear[s]]?.s==s?ITEMS[wear[s]]:null,b=I("body"),h=I("hand"),r=[20,20,24,28,28][st],cy=70-r*.9,ty=cy-r,yay=mood=="yay";
   const eye=I("face")&&wear.face=="ks"?"":{hi:el(82,98,5.2,6.6,INK)+el(118,98,5.2,6.6,INK)+ci(84,95,2,"#fff")+ci(120,95,2,"#fff"),yay:ln("M75 100q7-10 14 0M111 100q7-10 14 0",INK,4),oops:ln("M76 96q6 6 13 4M124 96q-6 6-13 4",INK,4)}[mood];
@@ -83,4 +65,4 @@ const petSvg=(st,wear={},mood="hi",w=150,label="",kind=petKind())=>{if(kind=="hc
   ${yay?arm(76,144,42,124):arm(76,146,60,162)}${hand?`<g transform="translate(${hx} ${hy})">${hand}</g>`:""}${arm(124,yay?144:146,yay?158:144,yay?126:154)}</g>
   ${yay||st==4?star5(24,60,1)+star5(178,54,.9)+(st==4?star5(16,112,.6)+star5(186,110,.6):""):""}</svg>`;
 };
-const petFace=(st,wear,w,kind=petKind())=>petSvg(st,wear&&{head:wear.head,face:wear.face},"hi",w,"",kind).replace('viewBox="0 0 200 200"',`viewBox="${(p=>kind=="hc"?`${100-59*p} ${190-168*p} ${118*p} ${122*p}`:`${100-62*p} ${190-184*p} ${124*p} ${136*p}`)(STAGES[st][2])}"`);
+const petFace=(st,wear,w,kind=petKind())=>petSvg(st,wear&&{head:wear.head,face:wear.face},"hi",w,"",kind).replace('viewBox="0 0 200 200"',`viewBox="${(p=>kind=="hc"?`${100-60*p} ${190-164*p} ${120*p} ${118*p}`:`${100-62*p} ${190-184*p} ${124*p} ${136*p}`)(STAGES[st][2])}"`);
