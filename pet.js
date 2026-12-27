@@ -65,4 +65,4 @@ const petSvg=(st,wear={},mood="hi",w=150,label="",kind=petKind())=>{if(kind=="hc
   ${yay?arm(76,144,42,124):arm(76,146,60,162)}${hand?`<g transform="translate(${hx} ${hy})">${hand}</g>`:""}${arm(124,yay?144:146,yay?158:144,yay?126:154)}</g>
   ${yay||st==4?star5(24,60,1)+star5(178,54,.9)+(st==4?star5(16,112,.6)+star5(186,110,.6):""):""}</svg>`;
 };
-const petFace=(st,wear,w,kind=petKind())=>petSvg(st,wear&&{head:wear.head,face:wear.face},"hi",w,"",kind).replace('viewBox="0 0 200 200"',`viewBox="${(p=>kind=="hc"&&ITEMS[wear?.head]?.top?`${100-62*p} ${190-174*p} ${150*p} ${150*p}`:kind=="hc"?`${100-62*p} ${190-170*p} ${124*p} ${123*p}`:`${100-62*p} ${190-184*p} ${124*p} ${136*p}`)(STAGES[st][2])}"`);
+const petFace=(st,wear,w,kind=petKind())=>petSvg(st,wear&&{head:wear.head,face:wear.face},"hi",w,"",kind).replace('viewBox="0 0 200 200"',`viewBox="${(p=>kind=="hc"&&ITEMS[wear?.head]?.top?`${100-73*p} ${190-172*p} ${146*p} ${146*p}`:kind=="hc"?`${100-62*p} ${190-170*p} ${124*p} ${123*p}`:`${100-62*p} ${190-184*p} ${124*p} ${136*p}`)(STAGES[st][2])}"`);
