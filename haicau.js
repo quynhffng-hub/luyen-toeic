@@ -9,10 +9,12 @@ const shellP=(x,y,s,f="#ffc8b8",e="#eb9f8d",r=0)=>`<g transform="translate(${x} 
 const fishP=(x,y,s,f="#8fc4ea",r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${pa("M-14 0Q-4-11 9-1L18-8Q16 0 18 8L9 1Q-4 11-14 0Z",f)}${ci(-7,-1.500,1.700,INK)}${line("M0-4Q3 0 0 4","#fff",1.8)}</g>`;
 const wave=(y,n,a,c,w)=>line(`M20 ${y}`+`q${160/n/4} ${-a} ${160/n/2} 0t${160/n/2} 0`.repeat(n),c,w);
 const XK=(()=>{const G="#d9d8e2",L="#f1f0f6",S="#c6c4d3",E="#918ea6",D="#676379",e=`stroke="${E}" stroke-width="2.2" stroke-linejoin="round"`; // phần chung của hai mũ khủng long
-  const sp=[[31,112,42,1],[21.500,125,30,1],[17.500,140.500,10,.98],[18.500,155.500,-8,.8]],col="M42 100C24 116 11 142 23 173"; // cả bộ xương chung một viền: vẽ lớp viền trước, lớp ruột sau
-  const bones=(c,w,W)=>line(col,c,W)+sp.map(([x,y,r,k])=>`<g transform="translate(${x} ${y}) rotate(${r})">${line(`M${-11.500*k} ${6*k}Q${-10*k} ${-1*k} 0 0 ${10*k} ${-1*k} ${11.500*k} ${6*k}`,c,w*k+(c==E?4.200:0))}</g>`).join("");
   const tooth=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M-5.500-4V1C-5.500 8 5.500 8 5.500 1V-4Z","#fff",`stroke="${E}" stroke-width="1.6" stroke-linejoin="round"`)}</g>`;
-  return{G,L,S,E,D,e,tooth,b:bones(E,4.600,10.200)+bones(L,4.600,6)}})();
+  // xương sống kiểu thú bông: dải đuôi mập nối liền với mũ, gai tròn hai bên cùng kiểu với mào trên đầu
+  const spine=[[22,109,-58,0.74],[13.8,124,-83,0.72],[11.3,140,-100,0.64],[14,156,-115,0.52],[37.5,120,136,0.74],[29,133,123,0.7],[25.3,147,115,0.6],[25,160,111,0.48]].map(([x,y,r,k])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M-10 6C-9-3-5-13 0-13S9-3 10 6Z",S,`stroke="${E}" stroke-width="${2.2/k}" stroke-linejoin="round"`)}</g>`).join("")
+   +pa("M54 90C40 92 27 101 19 116 11 130 9 142 11 152 12 163 16 172 22 177 26 180 29 176 27 171 23 160 23 148 27 137 31 125 38 117 54 110Z",G,e)
+   +[[31,113,5.5,4.4,-46],[22.5,126,5,4,-62],[18.3,140,4.4,3.6,-82],[18.2,153,3.7,3,-98],[20.8,164.500,2.8,2.3,-112]].map(([x,y,a,b,r])=>el(x,y,b,a,L,r+90)).join("");
+  return{G,L,S,E,D,e,tooth,b:spine}})();
 Object.assign(ITEMS,{
 hno:{k:"hc",s:"head",tuft:1,n:"Nơ vỏ sò",p:10,d:shellP(125,68,.72,"#ffc8b8","#eb9f8d",-38)+shellP(143,82,.72,"#ffc8b8","#eb9f8d",108)+ci(133,74,4.500,"#ffe6a8")},
 hbo:{k:"hc",s:"head",n:"Mũ bơi",p:30,u:pa("M30 90Q100 68 170 90V40H30Z","#ff9fbc")+line("M78 50Q70 62 68 78M122 50Q130 62 132 78M100 48V74","#ffc4d6",4),d:line("M57 82.500Q100 72 143 82.500","#fff",4)+flo(130,64,6,"#fff")+flo(119,57,4,"#ffe6a8")},
