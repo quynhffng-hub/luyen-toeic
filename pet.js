@@ -7,7 +7,7 @@ const star5=(x,y,s,f="#ffd874")=>`<path transform="translate(${x} ${y}) scale(${
 const flo=(x,y,r,f="#ff9dbd")=>[0,72,144,216,288].map(a=>ci((x+r*Math.sin(a*Math.PI/180)).toFixed(1),(y-r*Math.cos(a*Math.PI/180)).toFixed(1),r*.72,f)).join("")+ci(x,y,r*.55,"#ffe08a");
 const top5=(f,s)=>pa("M77 134Q100 128 123 134L129 170Q100 180 71 170Z",f,`stroke="${s}" stroke-width="2"`); // thân áo
 const watch=`${ln("M0 6Q-8 16-20 14","#e0b04e",2.5)}${ci(0,14,11,"#ffd874")}${ci(0,14,8,"#fffdf4")}${bx(-2.5,-1,5,5,"#e0b04e",2)}${ln("M0 9v5l4 2",INK,1.8)}`;
-const SLOTS={head:"Đội đầu",face:"Kính",neck:"Cổ",body:"Quần áo",hand:"Cầm tay",room:"Phòng"};
+const SLOTS={head:"Đội đầu",face:"Kính",neck:"Cổ",body:"Quần áo",back:"Cánh",hand:"Cầm tay",room:"Phòng"};
 // s: chỗ mặc, p: số điểm, d: hình vẽ, c: màu tay áo. Đồ cầm tay vẽ quanh gốc (0,0) là bàn tay.
 const ITEMS={
 no:{s:"head",n:"Nơ tím",p:10,d:pa("M100 64L82 54v20zM100 64l18-10v20z","#c9a6ee")+ci(100,64,5,"#a97fd8")},
