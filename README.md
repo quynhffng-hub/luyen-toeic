@@ -52,6 +52,8 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `nangcao.js` | Part 3, 4, 7 mức khó, có bảng biểu và bài đọc 1-3 văn bản dài (tự soạn) |
 | `nghe.js` | Bài nghe thêm: 8 tranh tự vẽ cho Part 1, Part 2, 3, 4 (tự soạn) |
 | `docthem.js` | Bài đọc thêm cho Part 5, 6, 7 (tự soạn) |
+| `bac.js` | Luyện theo bậc: bài Nghe và Đọc, bốn bậc khó dần (tự soạn) |
+| `bacnv.js` | Luyện theo bậc: bài Nói và Viết, kèm 4 tranh mới (tự soạn, tự vẽ) |
 | `pet.js` | Hai linh vật Thỏ Trắng và Hải Cẩu Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `haicau.js` | Hải Cẩu Trắng và tủ đồ riêng, cắt theo đúng đường thân (hình tự vẽ) |
 | `haicau.svg`, `haicau-180.png`, `chia-se.png` | Biểu tượng trang và ảnh hiện khi chia sẻ link (hình tự vẽ) |
