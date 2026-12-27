@@ -10,10 +10,10 @@ const fishP=(x,y,s,f="#8fc4ea",r=0)=>`<g transform="translate(${x} ${y}) rotate(
 const wave=(y,n,a,c,w)=>line(`M20 ${y}`+`q${160/n/4} ${-a} ${160/n/2} 0t${160/n/2} 0`.repeat(n),c,w);
 const XK=(()=>{const G="#d9d8e2",L="#f1f0f6",S="#c6c4d3",E="#918ea6",D="#676379",e=`stroke="${E}" stroke-width="2.2" stroke-linejoin="round"`; // phần chung của hai mũ khủng long
   const tooth=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M-5.500-4V1C-5.500 8 5.500 8 5.500 1V-4Z","#fff",`stroke="${E}" stroke-width="1.6" stroke-linejoin="round"`)}</g>`;
-  // xương sống kiểu thú bông: dải đuôi mập nối liền với mũ, gai tròn hai bên cùng kiểu với mào trên đầu
-  const spine=[[22,109,-58,0.74],[13.8,124,-83,0.72],[11.3,140,-100,0.64],[14,156,-115,0.52],[37.5,120,136,0.74],[29,133,123,0.7],[25.3,147,115,0.6],[25,160,111,0.48]].map(([x,y,r,k])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M-10 6C-9-3-5-13 0-13S9-3 10 6Z",S,`stroke="${E}" stroke-width="${2.2/k}" stroke-linejoin="round"`)}</g>`).join("")
-   +pa("M54 90C40 92 27 101 19 116 11 130 9 142 11 152 12 163 16 172 22 177 26 180 29 176 27 171 23 160 23 148 27 137 31 125 38 117 54 110Z",G,e)
-   +[[31,113,5.5,4.4,-46],[22.5,126,5,4,-62],[18.3,140,4.4,3.6,-82],[18.2,153,3.7,3,-98],[20.8,164.500,2.8,2.3,-112]].map(([x,y,a,b,r])=>el(x,y,b,a,L,r+90)).join("");
+  // xương sống cùng màu, cùng viền với mũ: sống lưng thon, đốt nhỏ, sườn dài cong xuống hai bên; vẽ lớp viền trước, lớp ruột sau để liền nét
+  const col="M54 98C34 103 22 122 19.500 142 18.500 156 20 168 25 178",ribs=[[30,113,40,.95],[22.500,127,20,1],[19.500,142,6,.94],[19.500,156,-6,.76],[22,168,-16,.54]];
+  const bones=(c,o)=>line(col,c,5+o)+ribs.map(([x,y,r,k])=>`<g transform="translate(${x} ${y}) rotate(${r})">${line(`M${-15.500*k} ${7*k}C${-13*k} ${1.500*k} ${-7*k} ${-1*k} 0 0 ${7*k} ${-1*k} ${13*k} ${1.500*k} ${15.500*k} ${7*k}`,c,4.800*Math.max(k,.7)+o)}</g>`).join("");
+  const spine=bones(E,4.400)+bones(G,0)+ribs.map(([x,y,r,k])=>ci(x,y,2.500*Math.max(k,.7),L)).join("");
   return{G,L,S,E,D,e,tooth,b:spine}})();
 Object.assign(ITEMS,{
 hno:{k:"hc",s:"head",tuft:1,n:"Nơ vỏ sò",p:10,d:shellP(125,68,.72,"#ffc8b8","#eb9f8d",-38)+shellP(143,82,.72,"#ffc8b8","#eb9f8d",108)+ci(133,74,4.500,"#ffe6a8")},
