@@ -299,7 +299,7 @@ function practice(){
 }
 function exams(){
   const b=(e,h,p)=>{const a=P.tests.filter(t=>t.e==e),m=Math.max(...a.map(t=>t.l+t.r));return`<div class="pt"><h3>${h}</h3><p>${p}</p>${a.length?`<p class="small soft">Đã thi ${a.length} lần, cao nhất ${m}/990.</p>`:""}<div><button class="btn ${a.length?"":"go"}" data-do="exam" data-v="${e}">${a.length?"Thi lại":"Thi"} ${h}</button></div></div>`};
-  return`<h2>Đề thi thử Nghe và Đọc</h2><p class="soft">Mỗi bài nghe chỉ phát một lần, đáp án và giải thích hiện sau khi nộp. Đồng hồ vẫn chạy khi bạn đóng trang.</p><div class="cols">${Object.entries(EXAMS).map(([k,x])=>b(k,x.name,`${x.ids.reduce((a,i)=>a+UM[i].qs.length,0)} câu, 30 phút. ${x.lv}. Câu hỏi không có trong phần luyện tập.`)).join("")}${b("f","Đề đầy đủ","200 câu, 120 phút, đủ số câu từng part như đề thật. Lấy từ phần luyện tập, câu chưa làm được ưu tiên.")}</div>`;
+  return`<h2>Đề thi thử Nghe và Đọc</h2><p class="soft">Mỗi bài nghe chỉ phát một lần, đáp án và giải thích hiện sau khi nộp. Đồng hồ vẫn chạy khi bạn đóng trang. Từ Đề số 10, mỗi đề khó hơn đề trước.</p><div class="cols">${Object.entries(EXAMS).map(([k,x])=>b(k,x.name,`${x.ids.reduce((a,i)=>a+UM[i].qs.length,0)} câu, 30 phút. ${x.lv}. Câu hỏi không có trong phần luyện tập.`)).join("")}${b("f","Đề đầy đủ","200 câu, 120 phút, đủ số câu từng part như đề thật. Lấy từ phần luyện tập, câu chưa làm được ưu tiên.")}</div>`;
 }
 // Đề đầy đủ: đúng số câu mỗi part. Bỏ bớt bài từ cuối danh sách (bài đã làm) sao cho phần dư vừa khít
 function fullIds(){

@@ -250,7 +250,7 @@ qs:[["What must be included with every return?",["An order number","A photograph
 ["What could Ms. Nair get if she returns the jacket in November?",["Store credit","A full refund","Nothing","A pair of boots"],"Từ 10/9 đến tháng 11 là hơn 30 ngày nhưng chưa quá 90 ngày: chỉ được phiếu mua hàng. (Đối chiếu.)","Đối chiếu"],
 ["In the e-mail, the word \"badly\" is closest in meaning to",["seriously","wrongly","rudely","poorly"],"hurt badly = đau nhiều: seriously.","Từ đồng nghĩa"]]}]},
 
-3:{name:"Đề số 3",lv:"Khó nhất, nhiều câu đáp gián tiếp",
+3:{name:"Đề số 3",lv:"Khó, nhiều câu đáp gián tiếp",
 p1:[["busstop","A man is reading under a shelter.","Passengers are boarding a bus.","A bus is being repaired on the road.","A man is wiping off a bench.","Người đàn ông ngồi đọc báo dưới mái che trạm xe."],
 ["harbor","A lighthouse overlooks the water.","Some boats are being loaded with goods.","People are fishing from a dock.","Passengers are walking along a pier.","Tranh không có người, nên loại ngay các câu nhắc đến người hoặc việc đang được làm."],
 ["airport","Each of the travelers has a suitcase.","A suitcase is being placed on a scale.","The travelers are sitting in a waiting area.","A worker is cleaning a window.","Ba hành khách, mỗi người một vali."]],
