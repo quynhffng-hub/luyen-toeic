@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Keonie</title>
+<title>Luyện TOEIC 4 kỹ năng</title>
+<link rel="icon" type="image/svg+xml" href="haicau.svg">
+<link rel="apple-touch-icon" href="haicau-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luyện TOEIC 4 kỹ năng">
+<meta property="og:description" content="Học TOEIC từ 400 lên 750+ cùng Thỏ Trắng và Hải Cẩu Trắng: từ vựng, nghe, nói, đọc, viết và trò chơi.">
+<meta property="og:url" content="https://quynhffng-hub.github.io/luyen-toeic/">
+<meta property="og:image" content="https://quynhffng-hub.github.io/luyen-toeic/chia-se.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Website học TOEIC 4 kỹ năng bằng tiếng Việt: Nghe và Đọc Part 1 đến 7, kho bài tập theo từng kỹ năng, Nói qua mic, Viết email và bài luận được Claude chấm và sửa lỗi, thẻ từ vựng, trò chơi nối chữ và nối cặp, ngữ pháp, thi thử và lộ trình 400 lên 750+. Giao diện hồng pastel dễ thương với linh vật Thỏ Trắng nuôi lớn và thay đồ bằng điểm học và phiếu tô đáp án. TOEIC speaking and writing practice, mock test, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap">
@@ -14,7 +22,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 header{background:var(--band);position:sticky;top:0;z-index:5}header::after{content:"";position:absolute;left:0;right:0;top:100%;height:11px;background:radial-gradient(circle at 12px 0,var(--band) 11px,transparent 11.5px) 0 0/24px 11px repeat-x;pointer-events:none}
 header>div{max-width:1240px;margin:auto;padding:0 max(16px,3vw);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px}
-.brand{font-weight:800;font-size:18px;padding:12px 0}
+.brand{font-weight:800;font-size:18px;padding:12px 0;display:flex;align-items:center;gap:8px;line-height:1.2}.brand img{flex:none;border-radius:11px;border:2px solid #fff;box-sizing:border-box}@media(max-width:360px){.brand{font-size:14px;gap:6px}.brand img{width:26px;height:26px;border-radius:9px}.brand{flex:1 1 0;min-width:0}}
 nav{display:flex}nav a{color:var(--ink);text-decoration:none;padding:12px 14px;min-height:48px;font-weight:500;border-bottom:4px solid transparent;text-align:center}nav a[aria-current]{border-color:var(--rose);font-weight:800}
 main{max-width:1240px;margin:auto;padding:clamp(20px,3.5vw,44px) max(16px,3vw) 72px;outline:0}
 .soft{color:var(--soft)}.small{font-size:14px}
@@ -126,7 +134,7 @@ a.btn{text-decoration:none}.nbk{display:grid;gap:10px;align-content:start}.nbk .
 .pal{display:flex;align-items:center;gap:6px}.pal svg{flex:none}.say2{background:var(--pale);border-radius:22px;padding:12px 18px;font-weight:600}
 .pal.big2{background:var(--band);border-radius:28px;padding:14px 20px 0 8px;align-items:flex-end;font-family:inherit;font-size:16px;line-height:1.5}.big2 .say2{background:var(--bg);margin-bottom:24px;flex:1}
 </style></head><body>
-<header><div><span class="brand">Keonie</span><span class="chips"><a id="acc" href="#tai-khoan" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c.6-4.6 4-7 8-7s7.400 2.400 8 7"/></svg><b>Đăng nhập</b></a><a id="petchip" href="#nha-tho"></a></span><nav id="nav" aria-label="Chính"></nav></div></header>
+<header><div><span class="brand"><img src="haicau.svg" alt="" width="34" height="34">Luyện TOEIC 4 kỹ năng</span><span class="chips"><a id="acc" href="#tai-khoan" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c.6-4.6 4-7 8-7s7.400 2.400 8 7"/></svg><b>Đăng nhập</b></a><a id="petchip" href="#nha-tho"></a></span><nav id="nav" aria-label="Chính"></nav></div></header>
 <div id="toast" role="status" hidden></div>
 <main id="main" tabindex="-1"></main>
 <script src="data.js"></script>

@@ -1,4 +1,4 @@
-# Keonie: luyện TOEIC 4 kỹ năng
+# Luyện TOEIC 4 kỹ năng
 
 Website học TOEIC bằng tiếng Việt: kho bài tập theo kỹ năng (Nghe, Nói, Đọc, Viết), mục Luyện đề riêng theo Part 1 đến 7, từ vựng ôn ngắt quãng, trò chơi nối chữ, thi thử và lộ trình 400 lên 750+.
 
@@ -52,6 +52,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `docthem.js` | Bài đọc thêm cho Part 5, 6, 7 (tự soạn) |
 | `pet.js` | Hai linh vật Thỏ Trắng và Hải Cẩu Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `haicau.js` | Hải Cẩu Trắng và tủ đồ riêng, cắt theo đúng đường thân (hình tự vẽ) |
+| `haicau.svg`, `haicau-180.png`, `chia-se.png` | Biểu tượng trang và ảnh hiện khi chia sẻ link (hình tự vẽ) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `firestore.rules` | Luật bảo vệ dữ liệu, dán vào Firebase |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |

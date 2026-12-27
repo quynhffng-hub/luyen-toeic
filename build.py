@@ -4,4 +4,6 @@ for f in('data.js','words.js','basic.js','lexicon.js','chude.js','skills.js','pa
     c=open(f).read(); assert '</script' not in c
     t=f'<script src="{f}"></script>'; assert t in h
     h=h.replace(t,'<script>\n'+c+'\n</script>')
+import base64
+h=h.replace('"haicau.svg"','"data:image/svg+xml;base64,'+base64.b64encode(open('haicau.svg','rb').read()).decode()+'"').replace('<link rel="apple-touch-icon" href="haicau-180.png">\n','')
 open('luyen-toeic.html','w').write(h)
