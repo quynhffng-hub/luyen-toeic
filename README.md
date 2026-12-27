@@ -28,6 +28,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
 | `canh.js` | Đồ vật, hiện trường, chân dung tự vẽ của trò phá án Đêm Sương Dimlow |
 | `vuan.js` | Chín vụ án theo chủ đề từ vựng: báo cáo, lời khai, câu hỏi và lời giải |
+| `vuan2.js` | Ba vụ án tiếp theo, khó dần (tiếng Anh dài hơn, câu hỏi suy luận, đến 5 manh mối và 6 nghi phạm) |
 | `haidang.js` | Trò giải đố đọc hiểu Hải Đăng Quillhaven, phần 1: sáu nơi, truyện và tranh (tự soạn, tự vẽ) |
 | `haidang2.js` | Phần 2 của trò chơi: sáu nơi nữa, và câu đố thêm cho phần 1. Tổng cộng 101 câu |
 | `chude.js` | Từ và nghĩa theo 14 chủ đề cho trò Đấu chủ đề |
