@@ -312,7 +312,7 @@ function fullIds(){
 function testIntro(){
   const nv=k=>{const x=SWEX[k],a=P.tests.filter(t=>t.e==k);return`<div class="pt"><h3>${x.name}</h3><p>${x.sk=="S"?"11 câu":"8 câu"}, ${x.min} phút.</p>${a.length?`<p class="small soft">Đã thi ${a.length} lần, cao nhất ${Math.max(...a.map(t=>t.l))}/200.</p>`:""}<div><button class="btn ${a.length?"":"go"}" data-do="swexam" data-v="${k}">${a.length?"Thi lại":"Thi"} ${x.name}</button></div></div>`};
   const c=(h,p,a,go)=>`<div class="pt"><h3>${h}</h3><p>${p}</p><div><button class="btn ${go?"go":""}" ${a}>Thi ${h}</button></div></div>`;
-  return `<section class="stackv"><h1>Luyện đề</h1><p class="soft">Ôn theo đúng dạng câu và thời gian của đề TOEIC. Muốn luyện kĩ một kỹ năng, hãy vào <a href="#kho">Kho bài tập</a>.</p>${exams()}<h2>Đề thi thử Nói và Viết</h2><p class="soft">Đủ số câu như đề thật, đề bài không có trong phần luyện tập. Bạn làm hết rồi nộp, sau đó mới chấm và xem bài mẫu từng phần.</p>${["S","W"].map(k=>`<h3>${SK_NAME[k]}</h3><div class="cols">${Object.keys(SWEX).filter(e=>e[0]==k).map(nv).join("")}</div>`).join("")}<h2>Thi thử nhanh</h2><div class="cols">
+  return `<section class="stackv"><h1>Luyện đề</h1><p class="soft">Ôn theo đúng dạng câu và thời gian của đề TOEIC. Muốn luyện kĩ một kỹ năng, hãy vào <a href="#kho">Kho bài tập</a>.</p>${exams()}<h2>Đề thi thử Nói và Viết</h2><p class="soft">Đủ số câu như đề thật, đề bài không có trong phần luyện tập. Bạn làm hết rồi nộp, sau đó xem điểm ước lượng, lỗi cần sửa và bài mẫu từng phần.</p>${["S","W"].map(k=>`<h3>${SK_NAME[k]}</h3><div class="cols">${Object.keys(SWEX).filter(e=>e[0]==k).map(nv).join("")}</div>`).join("")}<h2>Thi thử nhanh</h2><div class="cols">
   ${c("Nghe và Đọc","40 câu bốc ngẫu nhiên từ phần luyện tập, làm trong 25 phút.",'data-do="test"',1)}
   ${c("Nói","5 phần, khoảng 10 phút: đọc to, tả tranh, trả lời câu hỏi, dùng thông tin, nêu ý kiến.",'data-do="run" data-v="S"')}
   ${c("Viết","5 phần, khoảng 45 phút: ba câu theo tranh, một email, một bài luận.",'data-do="run" data-v="W"')}</div></section>`;
@@ -350,7 +350,7 @@ const secs=(t,i)=>{const s=TYPES[t.type].sec;return Array.isArray(s)?s[i]:s};
 const dur=s=>s>=120?`${Math.round(s/60)} phút`:`${s} giây`;
 const clockTxt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function skills(){
-  return`<section class="stackv"><h2>Nói và Viết theo đề</h2><p class="soft">${window.claude?.use?"Claude chấm theo tiêu chí của đề TOEIC, sửa từng lỗi và viết lại câu của bạn.":"Làm bài rồi so với bài mẫu và tự chấm, hoặc chép bài làm để dán vào Claude nhờ chấm theo tiêu chí TOEIC."} Bài đọc to được so từng từ ngay trên máy.</p></section>
+  return`<section class="stackv"><h2>Nói và Viết theo đề</h2><p class="soft">${window.claude?.use?"Claude chấm theo tiêu chí của đề TOEIC, sửa từng lỗi và viết lại câu của bạn.":"Máy chấm ngay trên trình duyệt theo thang điểm của từng dạng: chỉ ra ý còn thiếu, lỗi ngữ pháp và chính tả thường gặp. Điểm là ước lượng."} Bài đọc to được so từng từ ngay trên máy.</p></section>
   ${["S","W"].map(k=>`<section class="stackv"><h3 style="font-size:20px">${k=="S"?"Nói: 11 câu trong đề thật, khoảng 20 phút":"Viết: 8 câu trong đề thật, khoảng 60 phút"}</h3><div class="cols">${Object.entries(TYPES).filter(([,x])=>x.sk==k).map(([ty,x])=>`<div class="pt"><h3>${x.name}</h3><p class="small soft">${x.no}. ${x.tip}</p><div class="tlist">${DRILLT.filter(t=>t.type==ty).map(t=>{const a=P.sw[t.id];return`<button data-do="task" data-v="${t.id}"><span class="bub ${a?a.s>=60?"ok":"no":""}"></span><span style="flex:1">${t.title}</span>${a?`<b>${a.s}%</b>`:""}</button>`}).join("")}</div></div>`).join("")}</div></section>`).join("")}`;
 }
 function leave(){clearInterval(tk);ctl?.abort();ctl=null;if(micQ>=0){micQ=-1;try{dict?.stop()}catch{}}}
@@ -362,7 +362,7 @@ const total=t=>TYPES[t.type].max*(t.ask||[1]).length;
 function startRun(k){const x=SWEX[k];x.ids.forEach(i=>{try{localStorage.removeItem(WK+i)}catch{}});hush();leave();endG();S=null;F=null;D=null;keep();W={ids:x.ids,i:0,test:true,res:{},sk:x.sk,ex:k,rev:0,end:Date.now()+x.min*6e4};keepRun();openTask()}
 const stash=()=>{if(T){T.t=Date.now();write(WK+T.id,T)}};
 const endMic=async()=>{if(micQ>=0)await stopMic()}; // chờ máy ghi nốt câu cuối
-async function submitRun(){if(!doing())return;clearInterval(clock);const w=W;await endMic();if(W!==w||W.rev)return;stash();leave();hush();W.rev=1;W.i=0;keepRun();openTask()}
+async function submitRun(){if(!doing())return;clearInterval(clock);const w=W;await endMic();if(W!==w||W.rev)return;stash();leave();hush();W.rev=1;W.i=0;if(!window.claude?.use)gradeRun();keepRun();openTask()}
 const runClock=()=>clockTxt(Math.max(0,Math.ceil((W.end-Date.now())/1000)));
 function openTask(){
   const id=W.ids[W.i],old=W.test&&!W.ex?null:read(WK+id);T={id,texts:[],fb:null,t:0,...(old&&Array.isArray(old.texts)&&old.t>P.rs?old:{})};render(true);
@@ -379,7 +379,7 @@ function work(){
   if(W.i>=W.ids.length)return runEnd();
   const t=TM[W.ids[W.i]],x=TYPES[t.type],sp=x.sk=="S",f=T.fb,asks=t.ask||[""],mic=sp&&!!dict,go=doing(),last=W.i==W.ids.length-1;
   return`<div class="sess"><div class="top"><button class="btn" data-do="quit">Thoát</button><div style="flex:1"></div>${W.ids.length>1?`<span>Phần ${W.i+1}/${W.ids.length}</span>`:""}${go?`<span class="time" id="time">${runClock()}</span>`:""}</div>
-  ${W.ex?`<p class="small soft">${SWEX[W.ex].name}${W.rev?": đã nộp, đang chấm. Xem bài mẫu, chấm từng phần rồi sang phần tiếp theo.":""}</p>`:""}
+  ${W.ex?`<p class="small soft">${SWEX[W.ex].name}${W.rev==2?`: đã nộp. Ước lượng <b>${runSum().est}/200</b>. Xem lại từng phần bên dưới.`:W.rev?": đã nộp, đang chấm. Xem bài mẫu, chấm từng phần rồi sang phần tiếp theo.":""}</p>`:""}
   <div><h2>${x.name}${W.test?"":`: ${t.title.replace("Tranh: ","")}`}</h2><p class="soft">${go?x.no:x.tip}</p></div>
   ${W.test?"":`<details ${f?"":"open"}><summary>Khung câu gợi ý</summary><ul class="frame" lang="en">${x.frame.map(l=>`<li>${l}</li>`).join("")}</ul></details>`}
   ${t.scene?picBox(t.scene):""}${t.words?`<p>Hai từ phải dùng: <b lang="en">${t.words}</b></p>`:""}
@@ -401,14 +401,18 @@ function compare(target,said){ // chuỗi con chung dài nhất: từ nào trong
   return{miss,p:pct(m-miss.length,m)};
 }
 const marked=(t,miss)=>toks(t.text).map((w,i)=>miss.includes(i)?`<mark>${w}</mark>`:w).join(" ");
+const fixRow=x=>`<div class="fix"><span lang="en"><s>${esc(x.a)}</s></span><b lang="en">${x.b=="?"?"Kiểm tra lại từ này":esc(x.b)}</b><span class="small soft">${esc(x.c)}</span></div>`;
 function fbHtml(t,f){
   if(f.self)return`<div class="why">Bạn tự chấm ${num(f.p)}%. So với bài mẫu để tìm chỗ cần sửa.</div>`;
   if(f.miss)return`<div class="why"><b>Máy nghe đúng ${num(f.p)}% số từ.</b> ${f.miss.length?"Các từ được tô trong bài là từ máy không nhận ra. Nghe đọc mẫu rồi đọc lại riêng các từ đó.":"Bạn đọc đủ mọi từ."} Đây là độ rõ theo máy nhận giọng, chưa đánh giá ngữ điệu và trọng âm.</div>`;
   const mx=TYPES[t.type].max;
   return`<div class="stackv"><div class="row" style="gap:22px">${f.scores.map((s,i)=>`<div><div class="big">${num(s)}/${mx}</div>${f.scores.length>1?`<span class="small soft">Câu ${i+1}</span>`:""}</div>`).join("")}<p style="flex:1 1 240px">${esc(f.note)}</p></div>
-  ${f.fix.length?`<div><h3>Sửa lỗi</h3>${f.fix.map(x=>`<div class="fix"><span lang="en"><s>${esc(x.a)}</s></span><b lang="en">${esc(x.b)}</b><span class="small soft">${esc(x.c)}</span></div>`).join("")}</div>`:""}
-  ${f.better?`<div><h3>Bản nâng cấp từ bài của bạn</h3><div class="pass" lang="en">${esc(f.better)}</div></div>`:""}
-  ${f.next?`<div class="why"><b>Lần sau tập trung:</b> ${esc(f.next)}</div>`:""}</div>`;
+  ${Array.isArray(f.ck)&&f.ck.length?`<div><h3>Yêu cầu của đề</h3><ul class="ckl">${f.ck.map(c=>`<li class="${c.ok?"ok":""}"><i aria-hidden="true">${c.ok?"✓":"✗"}</i><span><span class="sr">${c.ok?"Đạt: ":"Chưa đạt: "}</span>${f.scores.length>1&&c.q>=0?`<b>Câu ${num(c.q)+1}.</b> `:""}${esc(c.t)}</span></li>`).join("")}</ul></div>`:""}
+  ${f.cp?`<div class="why">Bài này gần như trùng bài mẫu nên điểm chưa phản ánh sức của bạn. Hãy thử viết lại bằng lời của mình.</div>`:""}
+  ${f.fix.length?`<div><h3>Sửa lỗi</h3>${f.fix.map(fixRow).join("")}</div>`:""}
+  ${f.better?`<div><h3>${f.local?"Bài của bạn sau khi sửa các lỗi trên":"Bản nâng cấp từ bài của bạn"}</h3><div class="pass" lang="en">${esc(f.better)}</div></div>`:""}
+  ${f.next?`<div class="why"><b>Lần sau tập trung:</b> ${esc(f.next)}</div>`:""}
+  ${f.local?`<div class="stackv" style="gap:10px"><p class="small soft">${f.why?esc(f.why)+" ":""}Điểm do máy ước lượng: máy đếm yêu cầu, độ dài và các lỗi thường gặp, nên có thể bỏ sót lỗi và không đánh giá được ý hay hay dở${TYPES[t.type].sk=="S"?", cũng chưa chấm phát âm":""}. Muốn nhận xét kĩ hơn, chép bài dán vào Claude hoặc một trợ lý AI khác.</p><div><button class="btn" data-do="copy">Chép đề và bài làm</button></div></div>`:""}</div>`;
 }
 const RUB={pic:"0-3: 3 = main features described clearly, vocabulary and structures accurate enough; 2 = relevant but limited or some meaning obscured; 1 = very limited; 0 = no answer or unrelated",
 resp:"0-3 each: 3 = full, relevant, appropriate answer; 2 = partly complete or some errors that slow understanding; 1 = does not answer effectively; 0 = no answer",
@@ -432,12 +436,18 @@ At most 6 fixes, most important first; empty array if there are no errors. Write
 }
 const ERR={not_granted:"Bạn chưa cho phép app dùng Claude nên chưa chấm được.",sampling_disabled:"Tài khoản này chưa dùng được Claude trong app.",rate_limited:"Đã hết lượt dùng Claude lúc này. Hãy thử lại sau.",session_expired:"Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại Claude.",invalid_json:"Kết quả chấm bị lỗi định dạng. Hãy bấm chấm lại."};
 const selfUi=m=>`<div class="why stackv"><p>${m}</p>${TM[T.id].type=="read"?"":`<div><button class="btn go" data-do="copy">Chép đề và bài làm</button></div>`}<p>Bài làm của bạn vẫn được giữ. Bạn có thể tự chấm sau khi so với bài mẫu:</p><div class="row"><button class="btn" data-do="self" data-v="35">Chưa ổn</button><button class="btn" data-do="self" data-v="65">Tạm được</button><button class="btn" data-do="self" data-v="90">Tốt</button></div></div>`;
+const localFb=(t,tx)=>{if(t.type=="read"){const c=compare(t.text,tx[0]||"");return{s:c.p,fb:c}}return CHAM(t,tx)}; // máy chấm trong cham.js
+function gradeRun(){ // nộp đề: chấm hết các phần đã làm
+  for(const id of W.ids){const o=read(WK+id),x=Array.isArray(o?.texts)?o.texts:[];if(!x.some(z=>z?.trim?.()))continue;const g=localFb(TM[id],x);W.res[id]=g.s;P.sw[id]={s:g.s,n:(P.sw[id]?.n||0)+1,t:Date.now()};write(WK+id,{id,texts:x,fb:g.fb,t:Date.now()});bump()}
+  W.rev=2;save()}
 async function mark(){
   const t=TM[T.id],me=T,box=$("#fb"),btn=$("#grade");
   if(ctl){ctl.abort();return}
   if(micQ>=0)await stopMic(); if(T!==me)return;
   if(!T.texts.some(x=>x?.trim())){box.innerHTML=`<div class="why">${t.type=="read"&&!dict?"Mic của app không chạy trên trình duyệt này. Hãy đọc to theo bài mẫu rồi tự chấm.":"Chưa có câu trả lời để chấm."}</div>${t.type=="read"&&!dict?selfUi("Nghe đọc mẫu và so với cách bạn đọc."):""}`;return}
   if(t.type=="read"){const c=compare(t.text,T.texts[0]);T.fb=c;saveWork(c.p);render();$("#fb").scrollIntoView({block:"center"});return}
+  const byMe=why=>{const g=localFb(t,T.texts);T.fb=g.fb;if(why)T.fb.why=why;saveWork(g.s);render();$("#fb").scrollIntoView({block:"start"})};
+  if(!window.claude?.use)return byMe();
   const my=ctl=new AbortController();btn.textContent="Dừng chấm";box.innerHTML=pal("hi","Claude đang chấm, thường mất 10 đến 60 giây.");box.scrollIntoView({block:"nearest"});
   try{
     await Promise.race([sampReady,later(10000)]); if(my.signal.aborted)throw{code:"cancelled"};
@@ -450,7 +460,8 @@ async function mark(){
     ctl=null;saveWork(pct(sc.reduce((a,b)=>a+b,0),mx*n));render();$("#fb").scrollIntoView({block:"start"});
   }catch(e){
     if(ctl===my)ctl=null; if(T!==me||!btn.isConnected)return; btn.textContent="Chấm bài";
-    box.innerHTML=e?.code=="cancelled"?"":selfUi(ERR[e?.code]||(e?.code=="none"?"Bản web này không tự chấm được. Bấm nút dưới đây, rồi dán vào Claude hoặc một trợ lý AI khác để được chấm và sửa lỗi.":"Chưa chấm được vì lỗi kết nối. Bạn có thể bấm chấm lại."));
+    if(e?.code=="cancelled"){box.innerHTML="";return}
+    byMe(ERR[e?.code]||"Lần này chưa gọi được Claude.");
   }
 }
 function count(btn,s,label,end){
@@ -487,8 +498,9 @@ function browserMic(){
       r.onend=()=>{if(!wait&&!bad&&up){try{r.start();return}catch{}}h.s({state:"idle",reason:wait?"stopped":"upstream_error"});wait?.();wait=null};r.start()}),
     stop:()=>new Promise(z=>{if(!r)return z();wait=z;setTimeout(z,2000);r.stop()})};
 }
+function runSum(){const v=W.ids.map(i=>[TM[i],W.res[i]]),d=v.filter(x=>x[1]!=null),tot=v.reduce((a,x)=>a+(W.ex?total(x[0]):1),0),avg=d.length?Math.round(v.reduce((a,x)=>a+(x[1]||0)*(W.ex?total(x[0]):1),0)/tot):0;return{v,d,avg,est:Math.round(avg/5)*10}}
 function runEnd(){
-  const v=W.ids.map(i=>[TM[i],W.res[i]]),d=v.filter(x=>x[1]!=null),tot=v.reduce((a,x)=>a+(W.ex?total(x[0]):1),0),avg=d.length?Math.round(v.reduce((a,x)=>a+(x[1]||0)*(W.ex?total(x[0]):1),0)/tot):0,est=Math.round(avg/5)*10;
+  const{v,d,avg,est}=runSum();
   if(!W.saved&&d.length){W.saved=1;P.tests.push({t:Date.now(),l:est,r:0,ok:avg,n:v.length,k:W.sk,e:W.ex||""});save();keepRun()}
   return`<div class="sess">${lamb(avg>=60?"yay":"hi",150)}${W.ex?`<p class="soft">${SWEX[W.ex].name}</p>`:""}<h1>${d.length?`${SK_NAME[W.sk]}: ước lượng ${est}/200`:"Bạn chưa nộp phần nào"}</h1>${d.length<v.length?`<p>${v.length-d.length} phần bỏ qua được tính 0 điểm.</p>`:""}<div>${v.map(([t,s])=>`<div class="sk"><span>${TYPES[t.type].name}</span><b>${s==null?"Bỏ qua":s+"%"}</b><div class="bar"><i style="width:${s||0}%"></i></div></div>`).join("")}</div><p class="soft">${W.ex?"Đây là ước lượng, không phải điểm chính thức. Phần có nhiều câu được tính nặng hơn.":"Đây là ước lượng từ đề rút gọn, không phải điểm chính thức. Mở lại từng bài ở mục Luyện đề để xem nhận xét."}</p><div><button class="btn go" data-do="quit">Xong</button></div></div>`;
 }
@@ -1336,6 +1348,7 @@ function drill(){
     h=`${q.scene?picBox(q.scene):""}${q.info?`<div class="pass" lang="en">${esc(q.info)}</div>`:""}<div class="row" style="flex-wrap:nowrap;align-items:flex-start">${q.say?`<button class="say" style="flex:none" data-do="ksay" aria-label="Nghe câu hỏi">${icon}</button>`:""}<p ${q.vi?"":'lang="en"'} style="font-size:20px;font-weight:700">${q.q}</p></div>${q.h?`<ul class="frame">${q.h.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
     ${sp?`<div>${dict?`<button class="btn go" id="kmic" data-do="kmic">Nói (${q.sec} giây)</button>`:`<button class="btn go" data-do="ktime">Bấm giờ ${q.sec} giây</button>`}</div>`:""}${khint()}
     <label for="kin">${sp?dict?"Lời bạn nói (sửa được)":"Nói to, hoặc gõ câu trả lời":"Bài viết của bạn"}<textarea id="kin" lang="en" spellcheck="false" rows="${q.long?8:3}">${esc(D.tx)}</textarea></label><span class="small soft" id="kwc">${wc(D.tx)} từ${q.min?`, nên viết ít nhất ${q.min}`:""}</span>`;
+    if(D.open&&D.tx.trim()){const fx=CHAM.check(D.tx,!sp,[q.q,q.info,q.msg,...q.m].join(" "));h+=`<div><h3>Máy soát lỗi</h3>${fx.length?fx.slice(0,8).map(fixRow).join(""):`<p class="soft">Máy không tìm thấy lỗi thường gặp nào${q.min&&wc(D.tx)<q.min?`, nhưng bài còn thiếu ${q.min-wc(D.tx)} từ`:""}. Hãy so ý với bài mẫu bên dưới.</p>`}</div>`}
     if(D.open)h+=`${q.msg?`<div><h3>Lời tin nhắn</h3><div class="pass" lang="en">${esc(q.msg)}</div></div>`:""}<div><h3>${q.m.length>1?`Bạn có thể ${sp?"nói":"viết"}`:"Bài mẫu"}</h3><div class="pass" lang="en">${q.m.map(esc).join("\n")}</div></div><div class="row"><button class="btn" data-do="csay" data-v="${esc(q.m.join(" "))}">${icon} Nghe mẫu</button>${samp?`<button class="btn" data-do="kai">Nhờ Claude sửa bài</button>`:`<button class="btn" data-do="kcopy">Chép để nhờ AI sửa</button>`}</div>${D.ai?`<div class="why" style="white-space:pre-line">${esc(D.ai)}</div>`:""}`;
     if(!done)foot=D.open?`<span style="flex:1 1 100%">So với mẫu, bạn thấy bài mình thế nào?</span><button class="btn" data-do="kself" data-v="0">Cần luyện lại</button><button class="btn go" data-do="kself" data-v="1">Ổn rồi</button>`:`<button class="btn ${sp?"":"go"}" data-do="kopen">Xem bài mẫu</button>`;
   }
