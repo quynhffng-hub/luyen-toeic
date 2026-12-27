@@ -66,7 +66,7 @@ const tail=(n,p,A,B,L,E)=>({k:"hc",s:"body",n,p,
     return`${grad(id+"g",A,B)}<path d="M20 200V${waist(38)}${[...Array(63)].map((_,i)=>`L${38+i*2} ${waist(38+i*2).toFixed(1)}`).join("")}V200H20Z" fill="url(#${id}g)"/>`
     +line(c.map(([x,y])=>`M${x-8} ${y.toFixed(1)}q1 8.500 8 8.500t8-8.500`).join(""),"#fff",1.500).replace("/>",' opacity=".7"/>')
     +c.filter(([x,,r])=>(x*7+r*5)%11<2).map(([x,y])=>el(x,y+3,4.200,3.200,"#fff",0,'opacity=".38"')).join("")},
-  d:line([...Array(53)].map((_,i)=>`${i?"L":"M"}${48+i*2} ${waist(48+i*2).toFixed(1)}`).join(""),"#fff",4.600)+[52,60,68.500,77,86,114,123,131.500,140,148].map(x=>ci(x,waist(x).toFixed(1),2.900,"#fffdf8").replace("/>",` ${e("#d9cfe8",1.100)}/>`)).join("")+shellP(100,161,.6,"#ffd3dc","#ee9fb4")});
+  d:line([...Array(43)].map((_,i)=>`${i?"L":"M"}${58+i*2} ${waist(58+i*2).toFixed(1)}`).join(""),"#fff",4.600)+[59,67.500,76.500,86,114,123.500,132.500,141].map(x=>ci(x,waist(x).toFixed(1),2.900,"#fffdf8").replace("/>",` ${e("#d9cfe8",1.100)}/>`)).join("")+shellP(100,161,.6,"#ffd3dc","#ee9fb4")});
 const spin=(x,y,s,f="#ffd9b8",c="#e0a47c")=>g(x,y,s,pa("M0 16C-13 12-15-2-8-9-2-15 9-12 11-4 13 5 7 13 0 16Z",f,e(c,1.800))+line("M7 9C-3 13-10 5-7-2-4-8 5-7 5-1 5 4-1 5-2 1",c,1.800));
 Object.assign(ITEMS,{
 h2tx:tail("Đuôi tiên cá ngọc",220,"#d9d2fa","#a5e3e0","#e3f8f5","#7fbfc9"),
