@@ -41,8 +41,10 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `de2.js` | Đề thi thử số 4, 5, 6, cùng cấu trúc với `de.js` |
 | `de3.js` | Đề thi thử số 7, 8, 9, cùng cấu trúc với `de.js` |
 | `de4.js` | Đề thi thử số 10 đến 13, mỗi đề khó hơn đề trước |
+| `de5.js` | Đề thi thử Nghe và Đọc số 14 đến 17, chặng mới từ vừa sức đến khó (tự viết) |
 | `denv.js` | Đề thi thử Nói và Viết số 1 đến 8 |
 | `denv2.js` | Đề thi thử Nói và Viết số 9 đến 12, khó dần, kèm 4 tranh mới (tự viết, tự vẽ) |
+| `denv3.js` | Đề thi thử Nói và Viết số 13 đến 15, chặng mới từ vừa sức đến khó, kèm 2 tranh mới (tự viết, tự vẽ) |
 | `kho.js` | Nội dung Kho bài tập, chia theo kỹ năng |
 | `khode.js` | Bài theo dạng đề TOEIC chỉ có trong Kho bài |
 | `doc.js` | Bài đọc hiểu Part 7 loại 1, 2 và 3 đoạn văn |
