@@ -10,10 +10,11 @@ const fishP=(x,y,s,f="#8fc4ea",r=0)=>`<g transform="translate(${x} ${y}) rotate(
 const wave=(y,n,a,c,w)=>line(`M20 ${y}`+`q${160/n/4} ${-a} ${160/n/2} 0t${160/n/2} 0`.repeat(n),c,w);
 const XK=(()=>{const G="#d9d8e2",L="#f1f0f6",S="#c6c4d3",E="#918ea6",D="#676379",e=`stroke="${E}" stroke-width="2.2" stroke-linejoin="round"`; // phần chung của hai mũ khủng long
   const tooth=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${pa("M-5.500-4V1C-5.500 8 5.500 8 5.500 1V-4Z","#fff",`stroke="${E}" stroke-width="1.6" stroke-linejoin="round"`)}</g>`;
-  // xương sống cùng màu, cùng viền với mũ: sống lưng thon, đốt nhỏ, sườn dài cong xuống hai bên; vẽ lớp viền trước, lớp ruột sau để liền nét
-  const col="M54 98C34 103 22 122 19.500 142 18.500 156 20 168 25 178",ribs=[[30,113,40,.95],[22.500,127,20,1],[19.500,142,6,.94],[19.500,156,-6,.76],[22,168,-16,.54]];
-  const bones=(c,o)=>line(col,c,5+o)+ribs.map(([x,y,r,k])=>`<g transform="translate(${x} ${y}) rotate(${r})">${line(`M${-15.500*k} ${7*k}C${-13*k} ${1.500*k} ${-7*k} ${-1*k} 0 0 ${7*k} ${-1*k} ${13*k} ${1.500*k} ${15.500*k} ${7*k}`,c,4.800*Math.max(k,.7)+o)}</g>`).join("");
-  const spine=bones(E,4.400)+bones(G,0)+ribs.map(([x,y,r,k])=>ci(x,y,2.500*Math.max(k,.7),L)).join("");
+  // xương sống kiểu thú nhồi bông: thân to bè, sườn là múi mập bo tròn xếp tầng hai bên, nhỏ dần xuống chóp tròn; vẽ lớp viền trước, lớp ruột sau
+  const ribs=[[28.500,113.500,32,14,8.200],[21.500,129,12,13.800,8.200],[20.500,144.500,0,11,7.600],[21.500,158,-6,7.500,6.600]];
+  const core=o=>pa("M56 94C36 99 20 114 15.500 131 14 146 16 164 20 175.500 21.500 180 26 180 27 175.500 28.500 162 27 148 28.500 137 32 124 42 116 56 112Z",o?E:G,`stroke="${o?E:G}" stroke-width="${o||.1}" stroke-linejoin="round"`);
+  const bones=(c,o)=>core(o)+ribs.map(([x,y,r,w,t])=>`<g transform="translate(${x} ${y}) rotate(${r})">${line(`M${-w} 3.500Q${-w*.5}-1.500 0-1.500 ${w*.5}-1.500 ${w} 3.500`,c,t+o)}</g>`).join("");
+  const spine=bones(E,4.400)+bones(G,0)+ribs.slice(1).map(([x,y,r,w])=>`<g transform="translate(${x} ${y-7.500}) rotate(${r})">${line("M-4.500 .8Q0-.8 4.500 .8",S,1.800)}</g>`).join("")+line("M22.500 169l.8 4",L,2.400);
   return{G,L,S,E,D,e,tooth,b:spine}})();
 Object.assign(ITEMS,{
 hno:{k:"hc",s:"head",tuft:1,n:"Nơ vỏ sò",p:10,d:shellP(125,68,.72,"#ffc8b8","#eb9f8d",-38)+shellP(143,82,.72,"#ffc8b8","#eb9f8d",108)+ci(133,74,4.500,"#ffe6a8")},
