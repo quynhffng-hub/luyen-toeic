@@ -28,7 +28,8 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `basic.js` | Từ thông dụng kèm nghĩa cho trò Nối chữ |
 | `canh.js` | Đồ vật, hiện trường, chân dung tự vẽ của trò phá án Đêm Sương Dimlow |
 | `vuan.js` | Chín vụ án theo chủ đề từ vựng: báo cáo, lời khai, câu hỏi và lời giải |
-| `haidang.js` | Trò giải đố đọc hiểu Hải Đăng Quillhaven: sáu nơi, 37 câu đố, truyện và tranh (tự soạn, tự vẽ) |
+| `haidang.js` | Trò giải đố đọc hiểu Hải Đăng Quillhaven, phần 1: sáu nơi, truyện và tranh (tự soạn, tự vẽ) |
+| `haidang2.js` | Phần 2 của trò chơi: sáu nơi nữa, và câu đố thêm cho phần 1. Tổng cộng 101 câu |
 | `chude.js` | Từ và nghĩa theo 14 chủ đề cho trò Đấu chủ đề |
 | `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình |
@@ -49,7 +50,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `nangcao.js` | Part 3, 4, 7 mức khó, có bảng biểu và bài đọc 1-3 văn bản dài (tự soạn) |
 | `nghe.js` | Bài nghe thêm: 8 tranh tự vẽ cho Part 1, Part 2, 3, 4 (tự soạn) |
 | `docthem.js` | Bài đọc thêm cho Part 5, 6, 7 (tự soạn) |
-| `pet.js` | Thỏ Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
+| `pet.js` | Hai linh vật Thỏ Trắng và Hải Cẩu Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `firestore.rules` | Luật bảo vệ dữ liệu, dán vào Firebase |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |
