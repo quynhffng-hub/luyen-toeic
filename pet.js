@@ -7,7 +7,7 @@ const star5=(x,y,s,f="#ffd874")=>`<path transform="translate(${x} ${y}) scale(${
 const flo=(x,y,r,f="#ff9dbd")=>[0,72,144,216,288].map(a=>ci((x+r*Math.sin(a*Math.PI/180)).toFixed(1),(y-r*Math.cos(a*Math.PI/180)).toFixed(1),r*.72,f)).join("")+ci(x,y,r*.55,"#ffe08a");
 const top5=(f,s)=>pa("M77 134Q100 128 123 134L129 170Q100 180 71 170Z",f,`stroke="${s}" stroke-width="2"`); // thân áo
 const watch=`${ln("M0 6Q-8 16-20 14","#e0b04e",2.5)}${ci(0,14,11,"#ffd874")}${ci(0,14,8,"#fffdf4")}${bx(-2.5,-1,5,5,"#e0b04e",2)}${ln("M0 9v5l4 2",INK,1.8)}`;
-const SLOTS={head:"Đội đầu",face:"Kính",neck:"Cổ",body:"Quần áo",back:"Cánh",hand:"Cầm tay",room:"Phòng"};
+const SLOTS={head:"Đội đầu",face:"Kính",neck:"Cổ",body:"Quần áo",back:"Cánh, vây",hand:"Cầm tay",room:"Phòng"};
 // s: chỗ mặc, p: số điểm, d: hình vẽ, c: màu tay áo. Đồ cầm tay vẽ quanh gốc (0,0) là bàn tay.
 const ITEMS={
 no:{s:"head",n:"Nơ tím",p:10,d:pa("M100 64L82 54v20zM100 64l18-10v20z","#c9a6ee")+ci(100,64,5,"#a97fd8")},
@@ -61,7 +61,7 @@ const petSvg=(st,wear={},mood="hi",w=150,label="",kind=petKind())=>{if(kind=="hc
   ${el(84,184,14,8,FUR,0,ol)}${el(116,184,14,8,FUR,0,ol)}${el(100,156,29,28,FUR,0,ol)}${el(84,185,6,3.5,"#ffd3df")}${el(116,185,6,3.5,"#ffd3df")}${b?b.d:""}
   ${el(100,100,44,36,FUR,0,ol)}${st?"":ears}${el(70,112,8,5.5,"#ffb9cb")}${el(130,112,8,5.5,"#ffb9cb")}${eye}
   ${pa("M95.500 106h9l-4.500 5z","#e8839f")}${ln(mood=="oops"?"M94 120q6-5 12 0":"M91 113q5 6 9 0q4 6 9 0",INK,2.6)}${st>2?ln("M58 104l-12-3M58 110l-12 2M142 104l12-3M142 110l12 2",EDGE,2):""}
-  ${["neck","face","head"].map(k=>I(k)?.d||"").join("")}
+  ${["neck","face","head"].map(k=>{const d=I(k)?.d||"";return typeof d=="function"?d("th"+ ++sealN):d}).join("")}
   ${yay?arm(76,144,42,124):arm(76,146,60,162)}${hand?`<g transform="translate(${hx} ${hy})">${hand}</g>`:""}${arm(124,yay?144:146,yay?158:144,yay?126:154)}</g>
   ${yay||st==4?star5(24,60,1)+star5(178,54,.9)+(st==4?star5(16,112,.6)+star5(186,110,.6):""):""}</svg>`;
 };

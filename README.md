@@ -60,6 +60,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `bacnv.js` | Luyện theo bậc: bài Nói và Viết, kèm 4 tranh mới (tự soạn, tự vẽ) |
 | `pet.js` | Hai linh vật Thỏ Trắng và Hải Cẩu Trắng, các giai đoạn lớn và tủ đồ (hình tự vẽ) |
 | `haicau.js` | Hải Cẩu Trắng và tủ đồ riêng, cắt theo đúng đường thân (hình tự vẽ) |
+| `dothem.js` | Tủ đồ đợt 2: kẹp nhỏ hình trái cây và bánh, mũ, áo cho cả hai bạn, bộ tiên cá cho hải cẩu, hai căn phòng mới |
 | `haicau.svg`, `haicau-180.png`, `chia-se.png` | Biểu tượng trang và ảnh hiện khi chia sẻ link (hình tự vẽ) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `cham.js` | Máy chấm Nói và Viết chạy trên trình duyệt: kiểm tra yêu cầu của đề, độ dài, số liệu, lỗi ngữ pháp và chính tả thường gặp (điểm ước lượng) |
