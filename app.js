@@ -350,10 +350,10 @@ const secs=(t,i)=>{const s=TYPES[t.type].sec;return Array.isArray(s)?s[i]:s};
 const dur=s=>s>=120?`${Math.round(s/60)} phút`:`${s} giây`;
 const clockTxt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function skills(){
-  return`<section class="stackv"><h2>Nói và Viết theo đề</h2><p class="soft">${window.claude?.use?"Claude chấm theo tiêu chí của đề TOEIC, sửa từng lỗi và viết lại câu của bạn.":"Máy chấm ngay trên trình duyệt theo thang điểm của từng dạng: chỉ ra ý còn thiếu, lỗi ngữ pháp và chính tả thường gặp. Điểm là ước lượng."} Bài đọc to được so từng từ ngay trên máy.</p></section>
+  return`<section class="stackv"><h2>Nói và Viết theo đề</h2><p class="soft">${window.claude?.use?"Claude chấm theo tiêu chí của đề TOEIC, sửa từng lỗi và viết lại câu của bạn.":"Máy chấm ngay trên trình duyệt theo thang điểm của từng dạng: chỉ ra ý còn thiếu, lỗi ngữ pháp và chính tả thường gặp. Điểm là ước lượng."} Nói qua mic thì được chấm thêm phát âm: từ nào đọc chưa rõ, âm nào hay sai, tốc độ và ngữ điệu.</p></section>
   ${["S","W"].map(k=>`<section class="stackv"><h3 style="font-size:20px">${k=="S"?"Nói: 11 câu trong đề thật, khoảng 20 phút":"Viết: 8 câu trong đề thật, khoảng 60 phút"}</h3><div class="cols">${Object.entries(TYPES).filter(([,x])=>x.sk==k).map(([ty,x])=>`<div class="pt"><h3>${x.name}</h3><p class="small soft">${x.no}. ${x.tip}</p><div class="tlist">${DRILLT.filter(t=>t.type==ty).map(t=>{const a=P.sw[t.id];return`<button data-do="task" data-v="${t.id}"><span class="bub ${a?a.s>=60?"ok":"no":""}"></span><span style="flex:1">${t.title}</span>${a?`<b>${a.s}%</b>`:""}</button>`}).join("")}</div></div>`).join("")}</div></section>`).join("")}`;
 }
-function leave(){clearInterval(tk);ctl?.abort();ctl=null;if(micQ>=0){micQ=-1;try{dict?.stop()}catch{}}}
+function leave(){clearInterval(tk);PHAT.drop();mineOff();ctl?.abort();ctl=null;if(micQ>=0){micQ=-1;try{dict?.stop()}catch{}}}
 function openRun(ids,test){hush();leave();endG();S=null;F=null;keep();W={ids,i:0,test,res:{},sk:TYPES[TM[ids[0]].type].sk};openTask()}
 // Đề thi Nói, Viết: làm hết trong giờ, nộp rồi mới chấm. Lưu lại để tải lại trang không mất bài
 const RK="toeic-run-v1", exam2=()=>W&&W.ex&&W.i<W.ids.length, doing=()=>exam2()&&!W.rev;
@@ -387,7 +387,7 @@ function work(){
   ${t.info?`<div class="pass" lang="en">${esc(t.info)}</div>`:""}${t.intro?`<p lang="en">${t.intro}</p>`:""}
   ${x.prep>5?`<div><button class="btn" data-do="prep">Chuẩn bị ${x.prep} giây</button></div>`:""}
   ${asks.map((q,i)=>`<div class="q">${q&&t.type!="sent"?`<div class="row" style="flex-wrap:nowrap;align-items:flex-start">${sp?`<button class="say" style="flex:none" data-do="hear" data-v="${i}" aria-label="Nghe câu hỏi ${i+1}">${icon}</button>`:""}<p lang="en" style="font-weight:600;font-size:18px">${q}</p></div>`:""}
-   <div class="row">${sp||t.type!="sent"?`<button class="btn go" id="rec${i}" data-do="rec" data-v="${i}" data-t="${mic?`Nói (${secs(t,i)} giây)`:`Bấm giờ ${dur(secs(t,i))}`}">${mic?`Nói (${secs(t,i)} giây)`:`Bấm giờ ${dur(secs(t,i))}`}</button>`:""}<span class="small soft" id="live${i}" role="status"></span></div>
+   <div class="row">${sp||t.type!="sent"?`<button class="btn go" id="rec${i}" data-do="rec" data-v="${i}" data-t="${mic?`Nói (${secs(t,i)} giây)`:`Bấm giờ ${dur(secs(t,i))}`}">${mic?`Nói (${secs(t,i)} giây)`:`Bấm giờ ${dur(secs(t,i))}`}</button>`:""}${sp?`<span id="me${i}">${meBtn(t.id+i)}</span>`:""}<span class="small soft" id="live${i}" role="status"></span></div>
    <label for="tx${i}">${sp?mic?"Lời bạn nói (sửa được nếu máy nghe nhầm)":"Gõ câu trả lời, hoặc dùng mic trên bàn phím điện thoại":t.type=="sent"?"Câu của bạn":"Bài viết của bạn"}<textarea id="tx${i}" data-i="${i}" lang="en" spellcheck="false" rows="${{essay:16,mail:10,sent:2}[t.type]||4}">${esc(T.texts[i]||"")}</textarea></label><span class="small soft" id="wc${i}">${wcTxt(t,T.texts[i])}</span></div>`).join("")}
   ${go?"":`<div class="row"><button class="btn go" id="grade" data-do="mark">${f?"Chấm lại":t.type=="read"?"So với bài gốc":"Chấm bài"}</button>${W.test&&!f&&!W.rev?"":`<button class="btn" data-do="model">Xem bài mẫu</button>`}${(f||T.texts.some(Boolean))&&!W.test?`<button class="btn" data-do="clear">Làm lại từ đầu</button>`:""}</div>`}
   <div id="model" hidden></div><div id="fb" role="status">${f?fbHtml(t,f):""}</div>
@@ -402,17 +402,33 @@ function compare(target,said){ // chuỗi con chung dài nhất: từ nào trong
 }
 const marked=(t,miss)=>toks(t.text).map((w,i)=>miss.includes(i)?`<mark>${w}</mark>`:w).join(" ");
 const fixRow=x=>`<div class="fix"><span lang="en"><s>${esc(x.a)}</s></span><b lang="en">${x.b=="?"?"Kiểm tra lại từ này":esc(x.b)}</b><span class="small soft">${esc(x.c)}</span></div>`;
+const IPA=new Map(WORDS.filter(w=>w.ipa).map(w=>[w.w.toLowerCase(),w.ipa]));
+const ckHtml=(a,many)=>`<ul class="ckl">${a.map(c=>`<li class="${c.ok?"ok":""}"><i aria-hidden="true">${c.ok?"✓":"✗"}</i><span><span class="sr">${c.ok?"Đạt: ":"Chưa đạt: "}</span>${many&&c.q>=0?`<b>Câu ${num(c.q)+1}.</b> `:""}${esc(c.t)}</span></li>`).join("")}</ul>`;
+const sayBtn=w=>`<button class="say" style="flex:none" data-do="csay" data-v="${esc(w)}" aria-label="Nghe từ ${esc(w)}">${icon}</button>`;
+function dsHtml(ds,un){ // từ cần luyện, rồi cách đọc các âm hay sai nhất
+  if(!ds.length)return"";const n={};ds.forEach(d=>{if(d.k)n[d.k]=(n[d.k]||0)+1});const top=Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,2);
+  return`<div><h3>${un?"Từ máy nghe chưa chắc":"Từ cần luyện lại"}</h3>${ds.map(d=>`<div class="fix prw">${sayBtn(d.w)}<div><b lang="en">${esc(d.w)}</b> ${IPA.has(d.w)?`<span class="soft">${IPA.get(d.w)}</span>`:""}<br><span class="small soft">${d.h?`Máy ${un?"phân vân với":"nghe thành"} <b lang="en">${esc(d.h)}</b>${PHAT.K[d.k]?`. Xem lại: ${PHAT.K[d.k][0].toLowerCase()}`:""}`:"Máy không nghe thấy từ này"}</span></div></div>`).join("")}</div>
+  ${top.length?`<div><h3>Cách sửa âm hay sai</h3>${top.map(k=>{const[a,b,c]=PHAT.K[k];return`<div class="fix prw">${sayBtn(c)}<div><b>${a}</b><br>${b}<br><span class="small soft" lang="en">${c}</span></div></div>`}).join("")}</div>`:""}`;
+}
+function prHtml(t,p){
+  if(!p||!Array.isArray(p.sc))return`<div class="why">Phát âm chỉ được chấm khi bạn nói qua mic. Mở web bằng Chrome hoặc Edge rồi bấm "Nói".</div>`;
+  const read=t.type=="read",many=p.sc.length>1,ck=Array.isArray(p.ck)?p.ck:[],ds=Array.isArray(p.ds)?p.ds:[],one=(v,n)=>`<div><div class="big">${v==null?"–":num(v)}/3</div><span class="small soft">${n}</span></div>`;
+  return`<div class="stackv" style="gap:16px"><h3 style="font-size:20px">Phát âm</h3>${p.sc.map((x,i)=>`<div class="row" style="gap:26px;align-items:flex-end">${many?`<b style="width:56px">Câu ${i+1}</b>`:""}${x?.p==null&&x?.f==null?`<span class="soft">Chưa nói qua mic</span>`:one(x.p,read?"Độ rõ từng từ":"Độ rõ")+one(x.f,"Trôi chảy, ngữ điệu")}</div>`).join("")}
+  ${ckHtml(ck,many)}${dsHtml(ds,p.un)}${p.more?`<p class="small soft">Còn ${num(p.more)} từ khác được tô trong bài.</p>`:""}${read&&!ds.length&&ck[0]&&!ck[0].ok&&num(p.sc[0].p)==0?`<p>Máy gần như không nhận ra bài này. Hãy nói gần mic hơn, ở chỗ yên tĩnh, rồi thử lại.</p>`:""}
+  <p class="small soft">Đây là ước lượng từ bộ nhận giọng của trình duyệt. Mic kém, chỗ ồn hoặc tên riêng có thể làm máy nghe sai. ${read?"":"Điểm phát âm được tính riêng, không trừ vào điểm nội dung ở trên."}</p></div>`;
+}
 function fbHtml(t,f){
   if(f.self)return`<div class="why">Bạn tự chấm ${num(f.p)}%. So với bài mẫu để tìm chỗ cần sửa.</div>`;
-  if(f.miss)return`<div class="why"><b>Máy nghe đúng ${num(f.p)}% số từ.</b> ${f.miss.length?"Các từ được tô trong bài là từ máy không nhận ra. Nghe đọc mẫu rồi đọc lại riêng các từ đó.":"Bạn đọc đủ mọi từ."} Đây là độ rõ theo máy nhận giọng, chưa đánh giá ngữ điệu và trọng âm.</div>`;
+  if(f.miss)return f.pr?`<div class="stackv">${prHtml(t,f.pr)}</div>`:`<div class="why"><b>Khớp ${num(f.p)}% số từ.</b> ${f.miss.length?"Các từ được tô trong bài là từ còn thiếu hoặc khác. ":""}Bấm "Nói" và đọc qua mic để được chấm phát âm và ngữ điệu.</div>`;
   const mx=TYPES[t.type].max;
   return`<div class="stackv"><div class="row" style="gap:22px">${f.scores.map((s,i)=>`<div><div class="big">${num(s)}/${mx}</div>${f.scores.length>1?`<span class="small soft">Câu ${i+1}</span>`:""}</div>`).join("")}<p style="flex:1 1 240px">${esc(f.note)}</p></div>
-  ${Array.isArray(f.ck)&&f.ck.length?`<div><h3>Yêu cầu của đề</h3><ul class="ckl">${f.ck.map(c=>`<li class="${c.ok?"ok":""}"><i aria-hidden="true">${c.ok?"✓":"✗"}</i><span><span class="sr">${c.ok?"Đạt: ":"Chưa đạt: "}</span>${f.scores.length>1&&c.q>=0?`<b>Câu ${num(c.q)+1}.</b> `:""}${esc(c.t)}</span></li>`).join("")}</ul></div>`:""}
+  ${Array.isArray(f.ck)&&f.ck.length?`<div><h3>Yêu cầu của đề</h3>${ckHtml(f.ck,f.scores.length>1)}</div>`:""}
   ${f.cp?`<div class="why">Bài này gần như trùng bài mẫu nên điểm chưa phản ánh sức của bạn. Hãy thử viết lại bằng lời của mình.</div>`:""}
-  ${f.fix.length?`<div><h3>Sửa lỗi</h3>${f.fix.map(fixRow).join("")}</div>`:""}
+  ${TYPES[t.type].sk=="S"?prHtml(t,f.pr):""}
+  ${f.fix.length?`<div><h3>Sửa lỗi${TYPES[t.type].sk=="S"?" câu chữ":""}</h3>${f.fix.map(fixRow).join("")}</div>`:""}
   ${f.better?`<div><h3>${f.local?"Bài của bạn sau khi sửa các lỗi trên":"Bản nâng cấp từ bài của bạn"}</h3><div class="pass" lang="en">${esc(f.better)}</div></div>`:""}
   ${f.next?`<div class="why"><b>Lần sau tập trung:</b> ${esc(f.next)}</div>`:""}
-  ${f.local?`<div class="stackv" style="gap:10px"><p class="small soft">${f.why?esc(f.why)+" ":""}Điểm do máy ước lượng: máy đếm yêu cầu, độ dài và các lỗi thường gặp, nên có thể bỏ sót lỗi và không đánh giá được ý hay hay dở${TYPES[t.type].sk=="S"?", cũng chưa chấm phát âm":""}. Muốn nhận xét kĩ hơn, chép bài dán vào Claude hoặc một trợ lý AI khác.</p><div><button class="btn" data-do="copy">Chép đề và bài làm</button></div></div>`:""}</div>`;
+  ${f.local?`<div class="stackv" style="gap:10px"><p class="small soft">${f.why?esc(f.why)+" ":""}Điểm do máy ước lượng: máy đếm yêu cầu, độ dài và các lỗi thường gặp, nên có thể bỏ sót lỗi và không đánh giá được ý hay hay dở. Muốn nhận xét kĩ hơn, chép bài dán vào Claude hoặc một trợ lý AI khác.</p><div><button class="btn" data-do="copy">Chép đề và bài làm</button></div></div>`:""}</div>`;
 }
 const RUB={pic:"0-3: 3 = main features described clearly, vocabulary and structures accurate enough; 2 = relevant but limited or some meaning obscured; 1 = very limited; 0 = no answer or unrelated",
 resp:"0-3 each: 3 = full, relevant, appropriate answer; 2 = partly complete or some errors that slow understanding; 1 = does not answer effectively; 0 = no answer",
@@ -436,17 +452,20 @@ At most 6 fixes, most important first; empty array if there are no errors. Write
 }
 const ERR={not_granted:"Bạn chưa cho phép app dùng Claude nên chưa chấm được.",sampling_disabled:"Tài khoản này chưa dùng được Claude trong app.",rate_limited:"Đã hết lượt dùng Claude lúc này. Hãy thử lại sau.",session_expired:"Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại Claude.",invalid_json:"Kết quả chấm bị lỗi định dạng. Hãy bấm chấm lại."};
 const selfUi=m=>`<div class="why stackv"><p>${m}</p>${TM[T.id].type=="read"?"":`<div><button class="btn go" data-do="copy">Chép đề và bài làm</button></div>`}<p>Bài làm của bạn vẫn được giữ. Bạn có thể tự chấm sau khi so với bài mẫu:</p><div class="row"><button class="btn" data-do="self" data-v="35">Chưa ổn</button><button class="btn" data-do="self" data-v="65">Tạm được</button><button class="btn" data-do="self" data-v="90">Tốt</button></div></div>`;
-const localFb=(t,tx)=>{if(t.type=="read"){const c=compare(t.text,tx[0]||"");return{s:c.p,fb:c}}return CHAM(t,tx)}; // máy chấm trong cham.js
+const localFb=(t,tx,pr)=>{ // máy chấm: nội dung trong cham.js, phát âm trong phatam.js
+  pr=nPr(pr);if(t.type=="read"){const m=pr[0],c=PHAT.text(t.text,m?.said||tx[0]||"",m),q=c.pr.sc[0];return{s:m&&q.f!=null?Math.round((q.p+q.f)/6*100):c.p,fb:{p:c.p,miss:c.miss,...(m?{pr:c.pr}:{})}}}
+  const g=CHAM(t,tx);if(TYPES[t.type].sk=="S")g.fb.pr=talkFb(t,pr);return g};
+const talkFb=(t,pr)=>PHAT.talk((t.ask||[1]).map((_,i)=>nPr(pr)[i]||null));
 function gradeRun(){ // nộp đề: chấm hết các phần đã làm
-  for(const id of W.ids){const o=read(WK+id),x=Array.isArray(o?.texts)?o.texts:[];if(!x.some(z=>z?.trim?.()))continue;const g=localFb(TM[id],x);W.res[id]=g.s;P.sw[id]={s:g.s,n:(P.sw[id]?.n||0)+1,t:Date.now()};write(WK+id,{id,texts:x,fb:g.fb,t:Date.now()});bump()}
+  for(const id of W.ids){const o=read(WK+id),x=Array.isArray(o?.texts)?o.texts:[];if(!x.some(z=>z?.trim?.()))continue;const g=localFb(TM[id],x,o.pr);W.res[id]=g.s;P.sw[id]={s:g.s,n:(P.sw[id]?.n||0)+1,t:Date.now()};write(WK+id,{id,texts:x,pr:o.pr,fb:g.fb,t:Date.now()});bump()}
   W.rev=2;save()}
 async function mark(){
   const t=TM[T.id],me=T,box=$("#fb"),btn=$("#grade");
   if(ctl){ctl.abort();return}
   if(micQ>=0)await stopMic(); if(T!==me)return;
   if(!T.texts.some(x=>x?.trim())){box.innerHTML=`<div class="why">${t.type=="read"&&!dict?"Mic của app không chạy trên trình duyệt này. Hãy đọc to theo bài mẫu rồi tự chấm.":"Chưa có câu trả lời để chấm."}</div>${t.type=="read"&&!dict?selfUi("Nghe đọc mẫu và so với cách bạn đọc."):""}`;return}
-  if(t.type=="read"){const c=compare(t.text,T.texts[0]);T.fb=c;saveWork(c.p);render();$("#fb").scrollIntoView({block:"center"});return}
-  const byMe=why=>{const g=localFb(t,T.texts);T.fb=g.fb;if(why)T.fb.why=why;saveWork(g.s);render();$("#fb").scrollIntoView({block:"start"})};
+  if(t.type=="read"){const g=localFb(t,T.texts,T.pr);T.fb=g.fb;saveWork(g.s);render();$("#fb").scrollIntoView({block:"start"});return}
+  const byMe=why=>{const g=localFb(t,T.texts,T.pr);T.fb=g.fb;if(why)T.fb.why=why;saveWork(g.s);render();$("#fb").scrollIntoView({block:"start"})};
   if(!window.claude?.use)return byMe();
   const my=ctl=new AbortController();btn.textContent="Dừng chấm";box.innerHTML=pal("hi","Claude đang chấm, thường mất 10 đến 60 giây.");box.scrollIntoView({block:"nearest"});
   try{
@@ -456,7 +475,7 @@ async function mark(){
     const n=(t.ask||[1]).length,mx=TYPES[t.type].max,sc=Array.isArray(o?.scores)?o.scores.slice(0,n).map(v=>Math.round(Math.min(mx,Math.max(0,num(v))))):[];
     if(sc.length!=n)throw{code:"invalid_json"};
     const str=(v,l)=>typeof v=="string"?v.slice(0,l):"";
-    T.fb={scores:sc,note:str(o.note,800),fix:(Array.isArray(o.fix)?o.fix:[]).slice(0,6).map(z=>({a:str(z?.a,300),b:str(z?.b,300),c:str(z?.c,400)})),better:str(o.better,4000),next:str(o.next,500)};
+    T.fb={scores:sc,note:str(o.note,800),fix:(Array.isArray(o.fix)?o.fix:[]).slice(0,6).map(z=>({a:str(z?.a,300),b:str(z?.b,300),c:str(z?.c,400)})),better:str(o.better,4000),next:str(o.next,500)};if(TYPES[t.type].sk=="S")T.fb.pr=talkFb(t,T.pr);
     ctl=null;saveWork(pct(sc.reduce((a,b)=>a+b,0),mx*n));render();$("#fb").scrollIntoView({block:"start"});
   }catch(e){
     if(ctl===my)ctl=null; if(T!==me||!btn.isConnected)return; btn.textContent="Chấm bài";
@@ -471,19 +490,23 @@ function count(btn,s,label,end){
 }
 function putText(i,v){T.texts[i]=v;const e=$("#tx"+i);if(e)e.value=v;const w=$("#wc"+i);if(w)w.textContent=wcTxt(TM[T.id],v);draft()}
 async function stopMic(){try{await dict.stop()}catch{}clearInterval(tk);micIdle()}
-function micIdle(why){if(micQ<0)return;const i=micQ;micQ=-1;clearInterval(tk);const b=$("#rec"+i),l=$("#live"+i);if(b)b.textContent=b.dataset.t;if(l)l.textContent=why||""}
+const nPr=a=>Array.isArray(a)?a.map(m=>m&&typeof m.said=="string"?m:null):[];
+function earOff(i){const me=T,m=PHAT.end(()=>{const e=$("#me"+i);if(T===me&&e)e.innerHTML=meBtn(T.id+i)});if(m&&T){T.pr=nPr(T.pr);T.pr[i]=m;draft()}}
+const meBtn=k=>PHAT.url(k)?`<button class="btn" data-do="myvoice" data-v="${k}">Nghe lại giọng bạn</button>`:"";
+let mine=null;const mineOff=()=>{mine?.pause();mine=null};
+function micIdle(why){if(micQ<0)return;const i=micQ;micQ=-1;clearInterval(tk);earOff(i);const b=$("#rec"+i),l=$("#live"+i);if(b)b.textContent=b.dataset.t;if(l)l.textContent=why||""}
 function rec(i,b){
   const t=TM[T.id];
   if(!dict||TYPES[t.type].sk!="S"){if(b.dataset.on){clearInterval(tk);b.dataset.on="";b.textContent=b.dataset.t;return}b.dataset.on=1;count(b,secs(t,i),"Dừng, còn",()=>{b.dataset.on="";const l=$("#live"+i);if(l)l.textContent="Hết giờ."});if(TYPES[t.type].sk=="W")$("#tx"+i).focus();return}
   if(micQ==i)return stopMic(); if(micQ>=0)return;
-  const me=T;micQ=i;hush();const p=dict.start({language:"en"});$("#live"+i).textContent="Đang mở mic...";
-  p.then(()=>{if(T!==me||micQ!=i)return;putText(i,"");$("#live"+i).textContent="Đang nghe, hãy nói tiếng Anh.";count(b,secs(t,i),"Dừng, còn",()=>stopMic())})
+  const me=T;micQ=i;hush();mineOff();const p=dict.start({language:"en"});$("#live"+i).textContent="Đang mở mic...";
+  p.then(()=>{if(T!==me||micQ!=i)return;PHAT.begin(T.id+i);putText(i,"");$("#live"+i).textContent="Đang nghe, hãy nói tiếng Anh.";count(b,secs(t,i),"Dừng, còn",()=>stopMic())})
    .catch(e=>{if(T===me)micIdle(e?.code=="not_granted"?"Mic đang bị chặn. Bạn vẫn gõ được câu trả lời.":e?.code=="stopped"?"":"Chưa mở được mic. Hãy bấm lại hoặc gõ câu trả lời.")});
 }
 function hookMic(d){
   dict=d;
-  d.onPartial(e=>{if(sink)return sink.p(e.text);if(micQ>=0){const l=$("#live"+micQ);if(l&&e.text)l.textContent=e.text}});
-  d.onFinal(e=>{if(sink)return sink.f(e.text);if(micQ>=0&&T){putText(micQ,((T.texts[micQ]||"")+e.text).trimStart())}});
+  d.onPartial(e=>{PHAT.part(e.text);if(sink)return sink.p(e.text);if(micQ>=0){const l=$("#live"+micQ);if(l&&e.text)l.textContent=e.text}});
+  d.onFinal(e=>{PHAT.fin(e);if(sink)return sink.f(e.text);if(micQ>=0&&T){putText(micQ,((T.texts[micQ]||"")+e.text).trimStart())}});
   d.onState(e=>{if(sink){if(e.state=="idle"&&e.reason!="stopped")sink.idle(e.reason);return}if(e.state=="idle"&&e.reason!="stopped")micIdle(e.reason=="viewer_stopped"?"":"Mic đã dừng.")});
   if(W&&T&&!T.texts.some(Boolean)&&!main.contains(document.activeElement?.closest?.("textarea")))render();
   if(D&&D.sk=="S"&&D.got==null){kin();render()}
@@ -492,9 +515,9 @@ function hookMic(d){
 function browserMic(){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let h={},r=null,wait=null;
   return{onPartial:f=>h.p=f,onFinal:f=>h.f=f,onState:f=>h.s=f,
-    start:()=>new Promise((ok,no)=>{r=new R();r.lang="en-US";r.continuous=true;r.interimResults=true;let up=false,bad=false;
+    start:()=>new Promise((ok,no)=>{r=new R();r.lang="en-US";r.continuous=true;r.interimResults=true;r.maxAlternatives=3;let up=false,bad=false;
       r.onstart=()=>{up=true;ok()};r.onerror=e=>{if(e.error!="no-speech")bad=true;if(!up)no({code:e.error=="not-allowed"?"not_granted":"upstream_error"})};
-      r.onresult=e=>{let p="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript.trim();e.results[i].isFinal?h.f({text:" "+x}):p+=x}h.p({text:p})};
+      r.onresult=e=>{let p="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript.trim();e.results[i].isFinal?h.f({text:" "+x,conf:e.results[i][0].confidence,alts:[...e.results[i]].slice(1).map(a=>a.transcript)}):p+=(p?" ":"")+x}h.p({text:p})};
       r.onend=()=>{if(!wait&&!bad&&up){try{r.start();return}catch{}}h.s({state:"idle",reason:wait?"stopped":"upstream_error"});wait?.();wait=null};r.start()}),
     stop:()=>new Promise(z=>{if(!r)return z();wait=z;setTimeout(z,2000);r.stop()})};
 }
@@ -1273,7 +1296,7 @@ function kgo(k,g=KF.g[k]||"",mode=KF.mode){
   kstart(k,a.slice(0,klen(k)));
 }
 function kstart(k,xs){hush();leave();endG();S=F=W=G=null;keep();D={k,xs,i:0,res:[],sk:BANK[k].sk};kitem();render(true);kauto()}
-function kitem(){const x=D.xs[D.i];D.q=x?BANK[D.k].mk(x):null;D.got=null;D.tx="";D.path=[];D.pk={};D.open=false;D.ai="";
+function kitem(){const x=D.xs[D.i];D.q=x?BANK[D.k].mk(x):null;D.got=null;D.tx="";D.path=[];D.pk={};D.open=false;D.ai="";D.pr=null;
   if(D.q?.t=="order"){let o;const n=D.q.parts.length;do o=shuf([...Array(n).keys()]);while(o.every((v,i)=>D.q.parts[v]==D.q.parts[i]));D.mix=o}
   if(D.q?.t=="type")D.tx=D.q.pre||"";if(D.k=="wr")D.tx=read("toeic-kho-wr"+x?.id)||""}
 const ksay=async slow=>{if(!D?.q)return;if(playing)return hush();const q=D.q,r=rate,me=D.q;if(slow)rate=.65;
@@ -1295,17 +1318,17 @@ function kcheck(){
 function knext(){hush();kmicOff();D.i++;kitem();render(true);if(D.q)kauto();$("#kin")?.focus({preventScroll:true})}
 // Mic riêng của kho, dùng chung bộ nhận giọng nói với phần Nói
 let sink=null;
-function kmicOff(){if(!sink)return;sink=null;clearInterval(tk);try{dict?.stop()}catch{}}
+function kmicOff(){mineOff();if(!sink)return;sink=null;PHAT.drop();clearInterval(tk);try{dict?.stop()}catch{}}
 async function kmic(b){
-  const q=D.q,me=D,at=D.i,stop=async()=>{if(!sink)return;try{await dict.stop()}catch{}await later(150);end()},
-  end=why=>{if(!sink||sink.d!==me)return;sink=null;clearInterval(tk);if(D!==me||D.i!=at)return;
-    if(q.t=="say"){if(!D.tx.trim()){render();$("#kmsg").textContent=why||"Máy chưa nghe được gì. Thử nói to hơn một chút.";return}const c=compare(q.tx,D.tx);D.miss=c.miss;D.p=c.p;D.got=null;kdone(c.p>=80)}
+  const q=D.q,me=D,at=D.i,key="k"+D.k+D.xs[D.i].id,stop=async()=>{if(!sink)return;try{await dict.stop()}catch{}await later(150);end()},
+  end=why=>{if(!sink||sink.d!==me)return;sink=null;clearInterval(tk);const m=PHAT.end(()=>{const e=$("#kme");if(e&&D===me&&D.i==at)e.innerHTML=meBtn(key)});if(D!==me||D.i!=at)return;
+    if(q.t=="say"){if(!D.tx.trim()){render();$("#kmsg").textContent=why||"Máy chưa nghe được gì. Thử nói to hơn một chút.";return}const c=PHAT.text(q.tx,D.tx,m);D.miss=c.miss;D.p=c.p;D.pr=c.pr;D.got=null;kdone(c.p>=80)}else D.pr=PHAT.talk([m]);
     render();if(why)$("#kmsg").textContent=why};
   if(sink)return stop();
-  hush();D.tx="";const l=()=>$("#kmsg");
+  hush();mineOff();D.tx="";D.pr=null;const l=()=>$("#kmsg");
   sink={d:me,p:t=>{if(l()&&t)l().textContent=t},f:t=>{D.tx=(D.tx+" "+t.trim()).trim();const e=$("#kin");if(e)e.value=D.tx},idle:r=>end(r=="stopped"||r=="viewer_stopped"?"":"Mic đã dừng.")};
   b.dataset.t=b.textContent;l().textContent="Đang mở mic...";
-  try{await dict.start({language:"en"});if(!sink)return;l().textContent="Đang nghe, hãy nói tiếng Anh.";count(b,q.sec||12,"Dừng, còn",stop)}
+  try{await dict.start({language:"en"});if(!sink)return;PHAT.begin(key);l().textContent="Đang nghe, hãy nói tiếng Anh.";count(b,q.sec||12,"Dừng, còn",stop)}
   catch(e){sink=null;b.textContent=b.dataset.t;if(l())l().textContent=e?.code=="not_granted"?"Mic đang bị chặn. Bạn vẫn có thể nói to rồi tự chấm.":"Chưa mở được mic. Hãy bấm lại."}
 }
 const kask=()=>`The learner is Vietnamese, around TOEIC 400, aiming for 750+. Task: "${D.q.q||D.q.show?.replace(/<[^>]+>/g,"")||""}".${D.q.scene?` Picture: ${SCENES[D.q.scene].desc}`:""}${D.q.info?` Information given:\n${D.q.info}\n`:""}${D.q.msg?` Voice message: "${D.q.msg}"`:""}${D.q.m?` A sample answer: "${D.q.m[0]}"`:D.q.ans?` A sample answer: "${D.q.ans[0]}"`:""}
@@ -1339,15 +1362,16 @@ function drill(){
   }
   if(q.t=="say"){
     h=`${ears}${q.hide&&!done&&!D.open?`<div class="pass soft">Nghe rồi nhắc lại, chưa cần nhìn chữ. <button class="lk" data-do="kopen">Hiện câu</button></div>`:`<div class="pass" lang="en" style="font-size:24px;line-height:1.5">${done&&D.miss?marked({text:q.tx},D.miss):q.mark||q.tx}</div>`}<p>${q.note}</p>
-    ${dict?`<div><button class="btn go" id="kmic" data-do="kmic">${done?"Nói lại":"Nói"}</button></div>`:""}${khint()}`;
-    if(done&&D.miss)h+=`<div class="why"><b>Máy nghe đúng ${D.p}% số từ.</b> ${D.miss.length?"Từ được tô là từ máy chưa nhận ra. Nghe lại rồi thử nói lần nữa.":"Rất rõ!"}<br><span class="small soft">Máy nghe thành: <span lang="en">${esc(D.tx)}</span></span></div>`;
+    ${dict?`<div><button class="btn go" id="kmic" data-do="kmic">${done?"Nói lại":"Nói"}</button> <span id="kme">${meBtn("k"+D.k+D.xs[D.i].id)}</span></div>`:""}${khint()}`;
+    if(done&&D.miss)h+=`<div class="why"><b>Máy nghe đúng ${D.p}% số từ.</b> ${D.miss.length?"Từ được tô là từ máy chưa nhận ra. Nghe lại rồi thử nói lần nữa.":"Rất rõ!"}<br><span class="small soft">Máy nghe thành: <span lang="en">${esc(D.tx)}</span></span></div>${D.pr?dsHtml(D.pr.ds):""}`;
     if(!done)foot=`<span class="soft" style="flex:1 1 100%">${dict?"Không dùng mic? Nói to rồi tự chấm:":"Nói to rồi tự chấm:"}</span><button class="btn" data-do="kself" data-v="0">Chưa trôi chảy</button><button class="btn ${dict?"":"go"}" data-do="kself" data-v="1">Nói tốt</button>`;
   }
   if(q.t=="open"){
     const sp=D.sk=="S";
     h=`${q.scene?picBox(q.scene):""}${q.info?`<div class="pass" lang="en">${esc(q.info)}</div>`:""}<div class="row" style="flex-wrap:nowrap;align-items:flex-start">${q.say?`<button class="say" style="flex:none" data-do="ksay" aria-label="Nghe câu hỏi">${icon}</button>`:""}<p ${q.vi?"":'lang="en"'} style="font-size:20px;font-weight:700">${q.q}</p></div>${q.h?`<ul class="frame">${q.h.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
-    ${sp?`<div>${dict?`<button class="btn go" id="kmic" data-do="kmic">Nói (${q.sec} giây)</button>`:`<button class="btn go" data-do="ktime">Bấm giờ ${q.sec} giây</button>`}</div>`:""}${khint()}
+    ${sp?`<div>${dict?`<button class="btn go" id="kmic" data-do="kmic">Nói (${q.sec} giây)</button>`:`<button class="btn go" data-do="ktime">Bấm giờ ${q.sec} giây</button>`} <span id="kme">${meBtn("k"+D.k+D.xs[D.i].id)}</span></div>`:""}${khint()}
     <label for="kin">${sp?dict?"Lời bạn nói (sửa được)":"Nói to, hoặc gõ câu trả lời":"Bài viết của bạn"}<textarea id="kin" lang="en" spellcheck="false" rows="${q.long?8:3}">${esc(D.tx)}</textarea></label><span class="small soft" id="kwc">${wc(D.tx)} từ${q.min?`, nên viết ít nhất ${q.min}`:""}</span>`;
+    if(D.open&&sp&&D.pr)h+=prHtml({type:"open"},D.pr);
     if(D.open&&D.tx.trim()){const fx=CHAM.check(D.tx,!sp,[q.q,q.info,q.msg,...q.m].join(" "));h+=`<div><h3>Máy soát lỗi</h3>${fx.length?fx.slice(0,8).map(fixRow).join(""):`<p class="soft">Máy không tìm thấy lỗi thường gặp nào${q.min&&wc(D.tx)<q.min?`, nhưng bài còn thiếu ${q.min-wc(D.tx)} từ`:""}. Hãy so ý với bài mẫu bên dưới.</p>`}</div>`}
     if(D.open)h+=`${q.msg?`<div><h3>Lời tin nhắn</h3><div class="pass" lang="en">${esc(q.msg)}</div></div>`:""}<div><h3>${q.m.length>1?`Bạn có thể ${sp?"nói":"viết"}`:"Bài mẫu"}</h3><div class="pass" lang="en">${q.m.map(esc).join("\n")}</div></div><div class="row"><button class="btn" data-do="csay" data-v="${esc(q.m.join(" "))}">${icon} Nghe mẫu</button>${samp?`<button class="btn" data-do="kai">Nhờ Claude sửa bài</button>`:`<button class="btn" data-do="kcopy">Chép để nhờ AI sửa</button>`}</div>${D.ai?`<div class="why" style="white-space:pre-line">${esc(D.ai)}</div>`:""}`;
     if(!done)foot=D.open?`<span style="flex:1 1 100%">So với mẫu, bạn thấy bài mình thế nào?</span><button class="btn" data-do="kself" data-v="0">Cần luyện lại</button><button class="btn go" data-do="kself" data-v="1">Ổn rồi</button>`:`<button class="btn ${sp?"":"go"}" data-do="kopen">Xem bài mẫu</button>`;
@@ -1452,7 +1476,8 @@ const go=(d)=>{hush();if(S.i+d>=S.ids.length)return finish();S.i=Math.max(0,S.i+
 const pickT=(ty,n)=>shuf(DRILLT.filter(t=>t.type==ty)).slice(0,n).map(t=>t.id);
 const ACT={
   ...KACT, ...PACT, ...NACT,
-  csend, cw:showW, csay:v=>speak([{text:v,voice:"airy"}],v),
+  csend, cw:showW, csay:v=>{mineOff();return speak([{text:v,voice:"airy"}],v)},
+  myvoice:v=>{hush();if(mine)return mineOff();const u=PHAT.url(v);if(u){mine=new Audio(u);mine.onended=mineOff;mine.play().catch(mineOff)}},
   chint:()=>{if(G.wait)return;const a=freeW(need()),v=a.filter(w=>DICT.get(w).id),p=v.length?v:a,w=p[Math.floor(Math.random()*p.length)];G.hints++;$("#cmsg").innerHTML=w?`Gợi ý: "${DICT.get(w).vi}", ${w.length} chữ cái, bắt đầu bằng <b lang="en">${w.slice(0,2)}</b>`:`${nm()} cũng không nghĩ ra từ nào để gợi ý.`;$("#cin").focus()},
   dyes:()=>{if(G?.ask&&!G.wait)takeD(...G.ask)}, dno:()=>{G.ask=null;$("#cin").value="";msgD(turnD());$("#cin").focus()}, dnext:()=>{if(!G?.lost||G.over)return;newDuel();render(true)},
   dgive:()=>{if(G?.lost||G.wait)return;loseD("me","")},
