@@ -66,7 +66,7 @@ const FIT={head:"translate(0 5)",hood:"translate(0 6)",face:"translate(100 112) 
 const sealSvg=(st,wear={},mood="hi",w=150,label="")=>{
   const I=s=>{const x=ITEMS[wear[s]];return x?.s==s&&fits(wear[s],"hc")?x:null},b=I("body"),h=I("hand"),H=I("head"),yay=mood=="yay",s=STAGES[st][2],id="sl"+ ++sealN;
   const lay=(k,p,f=k)=>{let v=I(k)?.[p]||"";if(typeof v=="function")v=v(id+k);return v&&`<g transform="${FIT[f]}">${v}</g>`},clip=(c,v)=>v&&`<g clip-path="url(#${id}${c})">${v}</g>`;
-  const arm=(k,sh)=>`<g>${net(k+"F",b?.c||"#fff")}${b?.c?"":`<g transform="${PX}">${pa(sh,SHD)}</g>`}${net(k+"L",NL)}</g>`;
+  const arm=(k,sh)=>`<g>${net(k+"F",b?.c||"#fff")}${b?.af?`<clipPath id="${id}${k}"><path d="${NET[k+"F"]}"/></clipPath><g clip-path="url(#${id}${k})">${b.af[k]}</g>`:b?.c?"":`<g transform="${PX}">${pa(sh,SHD)}</g>`}${net(k+"L",NL)}</g>`;
   const eye=I("face")?.hide?"":mood=="hi"?["mat1","mat2","may1","may2"].map(k=>net(k,ND)).join(""):yay?line("M64 114q8.500-11 17 0M119 114q8.500-11 17 0",ND,3.600)+line("M65 99q7-4 14-1M121 98q7-3 14 1",ND,3.400):line("M65 110q7 6 16 4M135 110q-7 6-16 4",ND,3.600)+line("M64 103q8-2 14-7M136 103q-8-2-14-7",ND,3.400);
   const hx=yay?153:149,hy=yay?155:163;
   return`<svg viewBox="${vbox(st,wear)}" width="${w}" height="${w}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}><clipPath id="${id}t"><path d="${NET.thanF}"/><path d="${NET.tayTF}"/><path d="${NET.tayPF}"/></clipPath><clipPath id="${id}d"><path d="${NET.dauF}"/></clipPath><radialGradient id="${id}m"><stop offset="0" stop-color="#ffc9cd"/><stop offset=".45" stop-color="#ffd3d6" stop-opacity=".8"/><stop offset="1" stop-color="#ffe1e2" stop-opacity="0"/></radialGradient>

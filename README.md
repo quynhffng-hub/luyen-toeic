@@ -64,6 +64,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `pet.js` | Hai linh vật Thỏ Trắng và Hải Cẩu Trắng, các giai đoạn lớn và tủ đồ (thỏ tự vẽ) |
 | `haicau.js` | Hải Cẩu Trắng và tủ đồ riêng, cắt theo đúng đường thân (hải cẩu lấy từ ảnh chủ trang gửi, đồ tự vẽ) |
 | `dothem.js` | Tủ đồ đợt 2: kẹp nhỏ hình trái cây và bánh, mũ, áo cho cả hai bạn, bộ tiên cá cho hải cẩu, hai căn phòng mới |
+| `dothem2.js` | Tủ đồ đợt 3: áo polo sọc, bộ Noel, mũ len kính đỏ (ảnh người dùng gửi, đã tách nền) |
 | `haicau.svg`, `haicau-180.png`, `chia-se.png` | Biểu tượng trang và ảnh hiện khi chia sẻ link (hình hải cẩu) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `cham.js` | Máy chấm Nói và Viết chạy trên trình duyệt: kiểm tra yêu cầu của đề, độ dài, số liệu, lỗi ngữ pháp và chính tả thường gặp (điểm ước lượng) |

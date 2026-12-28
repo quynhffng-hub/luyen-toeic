@@ -57,14 +57,15 @@ const petSvg=(st,wear={},mood="hi",w=150,label="",kind=petKind())=>{if(kind=="hc
   const ears=st?el(80,cy,11,r,FUR,-8,ol)+el(80,cy+3,5.5,r-8,"#ffc9d8",-8)+el(119,cy+r*.25,11,r*.75,FUR,8,ol)+el(119,cy+r*.3,5.5,r*.5,"#ffc9d8",8)+el(133,ty+r*.62,r*.62,9.5,FUR,28,ol)
     :el(60,92,10,24,FUR,24,ol)+el(140,92,10,24,FUR,-24,ol);
   const arm=(x1,y1,x2,y2)=>ln(`M${x1} ${y1}L${x2} ${y2}`,EDGE,15)+ln(`M${x1} ${y1}L${x2} ${y2}`,FUR,10.5)+(b?.c?ln(`M${x1} ${y1}L${(x1+x2)/2} ${(y1+y2)/2}`,b.c,14):"");
-  const hx=yay?160:148,hy=yay?124:152,s=STAGES[st][2],hand=h?h.d:st>1?watch:"";
+  const sl=b?.sl&&[b.sl(-1,yay),b.sl(1,yay)],hx=sl?sl[1].x:yay?160:148,hy=sl?sl[1].y:yay?124:152,s=STAGES[st][2],hand=h?h.d:st>1?watch:"",ov=I("neck")?.ov;
+  const arms=(sl?sl[0].d:yay?arm(76,144,42,124):arm(76,146,60,162))+(hand?`<g transform="translate(${hx} ${hy})">${hand}</g>`:"")+(sl?sl[1].d:arm(124,yay?144:146,yay?158:144,yay?126:154)),under=sl||b?.ov||ov; // tay áo rời, áo choàng, khăn trùm: vẽ tay trước, đầu sau
   return`<svg viewBox="${vbox(st,wear)}" width="${w}" height="${w}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${el(100,191,50*s,5,"#e58fb0",0,'opacity=".35"')}
   <g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${st?ears:""}${ci(134,166,10,FUR).replace("/>",` ${ol}/>`)}
-  ${el(84,184,14,8,FUR,0,ol)}${el(116,184,14,8,FUR,0,ol)}${el(100,156,29,28,FUR,0,ol)}${el(84,185,6,3.5,"#ffd3df")}${el(116,185,6,3.5,"#ffd3df")}${b?b.d:""}
+  ${el(84,184,14,8,FUR,0,ol)}${el(116,184,14,8,FUR,0,ol)}${el(100,156,sl?24:29,28,FUR,0,ol)}${el(84,185,6,3.5,"#ffd3df")}${el(116,185,6,3.5,"#ffd3df")}${b&&!b.ov?b.d:""}${under?arms+(b?.ov?b.d:"")+(ov?I("neck").d:""):""}
   ${el(100,100,44,36,FUR,0,ol)}${st?"":ears}${el(70,112,8,5.5,"#ffb9cb")}${el(130,112,8,5.5,"#ffb9cb")}${eye}
   ${pa("M95.500 106h9l-4.500 5z","#e8839f")}${ln(mood=="oops"?"M94 120q6-5 12 0":"M91 113q5 6 9 0q4 6 9 0",INK,2.6)}${st>2?ln("M58 104l-12-3M58 110l-12 2M142 104l12-3M142 110l12 2",EDGE,2):""}
-  ${["neck","face","head"].map(k=>{const d=I(k)?.d||"";return typeof d=="function"?d("th"+ ++sealN):d}).join("")}
-  ${yay?arm(76,144,42,124):arm(76,146,60,162)}${hand?`<g transform="translate(${hx} ${hy})">${hand}</g>`:""}${arm(124,yay?144:146,yay?158:144,yay?126:154)}</g>
+  ${["neck","face","head"].map(k=>{if(k=="neck"&&ov)return"";const d=I(k)?.d||"";return typeof d=="function"?d("th"+ ++sealN):d}).join("")}
+  ${under?"":arms}</g>
   ${yay||st==4?star5(24,60,1)+star5(178,54,.9)+(st==4?star5(16,112,.6)+star5(186,110,.6):""):""}</svg>`;
 };
 const petFace=(st,wear,w,kind=petKind())=>petSvg(st,wear&&{head:wear.head,face:wear.face},"hi",w,"",kind).replace(/viewBox="[^"]*"/,`viewBox="${(p=>ITEMS[wear?.head]?.tall?(y=>`${100-(134-y)/2*p} ${190+(y-190)*p} ${(134-y)*p} ${(134-y)*p}`)(ITEMS[wear.head].tall):kind=="hc"&&(ITEMS[wear?.head]?.top||ITEMS[wear?.head]?.big)?`${100-77*p} ${190-187*p} ${154*p} ${154*p}`:kind=="hc"?`${100-68*p} ${190-172*p} ${136*p} ${136*p}`:`${100-62*p} ${190-184*p} ${124*p} ${136*p}`)(STAGES[st][2])}"`);
