@@ -206,7 +206,7 @@ Lumina Office Machines: Monthly Rental Plans
 Plan        Copies per month   Color   Monthly fee
 Basic       2,000              No      $40
 Standard    5,000              No      $65
-Color Plus  5,000              Yes     $90
+Color Plus   5,000              Yes     $90
 Premium     15,000             Yes     $150
 =script
 Kenji: Hi, I'm calling from Fairmont Law Office. Our copier rental ends this month, and we'd like to switch to your company.
@@ -640,8 +640,8 @@ Rooms for musicians, podcasters, and storytellers
 Room       Size            Price per hour   Includes
 Nest       1 to 2 people   $20              1 microphone
 Parlor     3 to 4 people   $35              4 microphones, table
-Garage     up to 6 people  $50              drums, 6 microphones
-Cathedral  up to 20 people $90              grand piano, 10 microphones
+Garage     up to 6 people   $50              drums, 6 microphones
+Cathedral   up to 20 people   $90              grand piano, 10 microphones
 
 • Bookings of four hours or more: 10% off.
 • A sound engineer can be added to any room for $30 an hour.
@@ -710,7 +710,7 @@ Ticket         You get                              Price
 Seat           Reclining seat, blanket              $49
 Shared cabin   Bed in a four-person cabin           $89
 Twin cabin     Two beds, washbasin                  $210 per cabin
-Deluxe cabin   Two beds, private shower, breakfast  $340 per cabin
+Deluxe cabin   Two beds, private shower, breakfast   $340 per cabin
 
 Breakfast can be added to any other ticket for $12 per person.
 Changes are free up to seven days before departure. After that, a fee of $25 per booking applies.
