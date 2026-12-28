@@ -253,20 +253,34 @@ const CHEER=["Trễ rồi, trễ rồi! À không, vẫn còn kịp học thêm 
 const roomSvg=(wear,mood)=>`<svg viewBox="0 0 320 220" class="roomv" role="img" aria-label="Phòng của ${nm()}">${ITEMS[wear.room].d}<svg x="58" y="22" width="204" height="204" viewBox="0 0 200 200">${petSvg(stage(),wear,mood)}</svg></svg>`;
 /* Chọn thỏ hay hải cẩu. Mỗi bạn giữ tên và đồ đang mặc riêng; điểm, đồ cầm tay, phòng và số tuổi dùng chung nên đổi qua lại không mất gì */
 const pickPet=()=>`<div class="who" role="group" aria-label="Chọn bạn đồng hành">${Object.entries(PETS).map(([k,x])=>{const on=P.pet.k==k;return`<button data-do="petkind" data-v="${k}" aria-pressed="${on}">${petSvg(Math.max(2,stage()),on?P.pet.wear:P.pet.wear2,on?"yay":"hi",96,"",k)}<span><b>${esc(on?P.pet.name:P.pet.alt)}</b><span class="small">${x.n}</span><span class="small soft">${on?"Đang đồng hành":"Chọn bạn này"}</span></span></button>`}).join("")}</div>`;
-function petRoom(){
-  const e=earned(),c=coins(),st=stage(),nx=STAGES[st+1],t=ITEMS[TRY],w=t?{...P.pet.wear,[t.s]:TRY}:P.pet.wear,g=SAYS_||{m:"hi",t:`Chào bạn, mình là ${nm()}. Chạm vào mình nhé!`};
-  return`<section class="stackv"><h1>Phòng của ${nm()}</h1><h2>Bạn đồng hành</h2>${pickPet()}<label for="petname" class="named">Đặt tên cho ${PETS[P.pet.k].s.toLowerCase()}<input id="petname" maxlength="14" autocomplete="off" placeholder="${PETS[P.pet.k].name}" value="${nm()}"></label><div class="nest"><div class="stick"><button class="stagev" data-do="petpat" aria-label="Chạm vào ${nm()}">${roomSvg(w,t?"yay":g.m)}</button>
-  ${t?`<div class="why row" role="status"><b style="flex:1 1 160px">Đang thử: ${t.n}</b>${c>=t.p?`<button class="btn go" id="petbuy" data-do="petbuy">Đổi ${t.p} xu</button>`:`<span>Cần thêm ${t.p-c} xu</span>`}<button class="btn" data-do="petoff">Bỏ ra</button></div>`:`<div class="why" role="status">${g.t}</div>`}</div>
-  <div class="stackv closet"><div class="row" style="justify-content:space-between"><h2>Tủ đồ của ${nm()}</h2><b class="coin">${petStar}${c} xu</b></div><p class="soft small">Mỗi lượt làm bài, ôn từ, hay mỗi cặp, mỗi từ đúng trong trò chơi được 1 xu. Đủ ${DAYN} lượt một ngày được thưởng ${BONUS} xu. Điểm và sao trong trò chơi tính riêng, chỉ để ghi kỷ lục.</p>
+// Trang Thú cưng: căn phòng luôn hiện, bên dưới (hoặc bên phải) là ba mục, mỗi lần chỉ hiện một mục
+const PV={do:["Tủ đồ","Mũ, áo, phòng",pdoL,'<path d="M12 9V7.500C14.200 7 14.200 4 12 4C10.700 4 10 4.900 10 6M12 9L3 17H21Z"/>'],ban:["Đổi bạn","Chọn bạn, đặt tên",pbanL,'<path d="M12 20C5 15 3 11.500 4.300 8.300C5.700 5 10.300 5 12 8.600C13.700 5 18.300 5 19.700 8.300C21 11.500 19 15 12 20Z"/>'],lon:["Lớn lên","Năm chặng lớn",plonL,'<path d="M12 21V12M12 14C12 10 9 8 4 8C4 12 7 14 12 14ZM12 12C12 8 15 5 20 5C20 9.500 17 12 12 12Z"/>']};
+const pview=()=>Object.hasOwn(PV,FC.pet)?FC.pet:"do";
+function pdoL(){
+  const c=coins();
+  return`<div class="row" style="justify-content:space-between"><h2>Tủ đồ của ${nm()}</h2><b class="coin">${petStar}${c} xu</b></div>
   <div class="kinds" role="group" aria-label="Loại đồ">${Object.entries(SLOTS).filter(([k])=>k!="back"||P.pet.k=="hc").map(([k,n])=>`<button data-do="petslot" data-v="${k}" aria-pressed="${k==RS}">${n}</button>`).join("")}</div>
-  <div class="shop">${Object.entries(ITEMS).filter(([k,x])=>x.s==RS&&fits(k,P.pet.k)).sort((a,b)=>a[1].p-b[1].p).map(([k,x])=>{const own=P.pet.own[k]||!x.p,on=P.pet.wear[RS]==k;return`<button data-do="petitem" data-v="${k}" aria-pressed="${TRY==k||(!TRY&&on)}">${RS=="room"?`<svg viewBox="0 0 320 220" width="110" aria-hidden="true">${x.d}</svg>`:petSvg(3,{[RS]:k},"hi",96)}<b>${x.n}</b><span class="small">${on?"Đang dùng":own?"Đã có":`${x.p} xu`}</span></button>`}).join("")}</div></div>
-  <div class="stackv info"><div><h2>${stageN(st)}</h2><div class="bar" style="margin:8px 0"><i style="width:${nx?pct(e-STAGES[st][0],nx[0]-STAGES[st][0]):100}%"></i></div><p class="small soft">${nx?`Còn ${nx[0]-e} lượt học nữa là lớn thành ${stageN(st+1).toLowerCase()}. Đổi đồ không làm ${nm()} nhỏ lại.`:`${nm()} đã lớn hết cỡ nhờ bạn!`}</p></div>
-  <div class="grow" aria-hidden="true">${STAGES.map((x,i)=>`<span class="${i<=st?"":"dim"}">${petSvg(i,{body:FREE[P.pet.k]},"hi",58)}<span class="small">${x[0]}</span></span>`).join("")}</div>
-  </div></div></section>`;
+  <div class="shop">${Object.entries(ITEMS).filter(([k,x])=>x.s==RS&&fits(k,P.pet.k)).sort((a,b)=>a[1].p-b[1].p).map(([k,x])=>{const own=P.pet.own[k]||!x.p,on=P.pet.wear[RS]==k;return`<button data-do="petitem" data-v="${k}" aria-pressed="${TRY==k||(!TRY&&on)}">${RS=="room"?`<svg viewBox="0 0 320 220" width="110" aria-hidden="true">${x.d}</svg>`:petSvg(3,{[RS]:k},"hi",96)}<b>${x.n}</b><span class="small">${on?"Đang dùng":own?"Đã có":`${x.p} xu`}</span></button>`}).join("")}</div>
+  <div class="why"><h3>Cách kiếm xu</h3><p class="small">Mỗi lượt làm bài, ôn từ, hay mỗi cặp, mỗi từ đúng trong trò chơi được 1 xu. Đủ ${DAYN} lượt một ngày được thưởng ${BONUS} xu. Điểm và sao trong trò chơi tính riêng, chỉ để ghi kỷ lục.</p></div>`;
+}
+function pbanL(){
+  return`<div><h2>Bạn đồng hành</h2><p class="soft small">Mỗi bạn có tên và đồ mặc riêng. Xu và chặng lớn dùng chung, nên đổi qua đổi lại không mất gì.</p></div>${pickPet()}<label for="petname" class="named">Đặt tên cho ${PETS[P.pet.k].s.toLowerCase()}<input id="petname" maxlength="14" autocomplete="off" placeholder="${PETS[P.pet.k].name}" value="${nm()}"></label>`;
+}
+function plonL(){
+  const e=earned(),st=stage(),nx=STAGES[st+1];
+  return`<div><h2>${nm()} đang là ${stageN(st).toLowerCase()}</h2><div class="bar" style="margin:10px 0 8px"><i style="width:${nx?pct(e-STAGES[st][0],nx[0]-STAGES[st][0]):100}%"></i></div><p class="soft small">${nx?`Bạn đã học ${e} lượt. Còn ${nx[0]-e} lượt nữa là lớn thành ${stageN(st+1).toLowerCase()}. Đổi đồ không làm ${nm()} nhỏ lại.`:`Bạn đã học ${e} lượt. ${nm()} đã lớn hết cỡ nhờ bạn!`}</p></div>
+  <ol class="grow">${STAGES.map((x,i)=>`<li class="${i<st?"":i==st?"now":"dim"}">${petSvg(i,i==st?P.pet.wear:{body:FREE[P.pet.k]},"hi",92)}<b>${stageN(i)}</b><span class="small">${i==st?"Đang ở đây":i<st?"Đã qua":`Từ ${x[0]} lượt`}</span></li>`).join("")}</ol>`;
+}
+function petRoom(){
+  const c=coins(),t=ITEMS[TRY],w=t?{...P.pet.wear,[t.s]:TRY}:P.pet.wear,g=SAYS_||{m:"hi",t:`Chào bạn, mình là ${nm()}. Chạm vào mình nhé!`},v=pview();
+  return`<section class="stackv"><h1>Phòng của ${nm()}</h1><div class="nest"><div class="stick"><button class="stagev" data-do="petpat" aria-label="Chạm vào ${nm()}">${roomSvg(w,t?"yay":g.m)}</button>
+  ${t?`<div class="why row" role="status"><b style="flex:1 1 160px">Đang thử: ${t.n}</b>${c>=t.p?`<button class="btn go" id="petbuy" data-do="petbuy">Đổi ${t.p} xu</button>`:`<span>Cần thêm ${t.p-c} xu</span>`}<button class="btn" data-do="petoff">Bỏ ra</button></div>`:`<div class="why" role="status">${g.t}</div>`}</div>
+  <div class="stackv closet"><div class="kvs" role="group" aria-label="Các mục của phòng">${Object.entries(PV).map(([k,a])=>`<button data-do="petview" data-v="${k}" aria-pressed="${k==v}">${kico(a[3])}<span><b>${a[0]}</b><span class="small">${a[1]}</span></span></button>`).join("")}</div>${PV[v][2]()}</div></div></section>`;
 }
 const petStar=`<svg viewBox="-11 -11 22 22" width="20" height="20" aria-hidden="true">${star5(0,0,1,"#f5b83d")}</svg> `;
 const petSave=()=>{P.pet.t=Date.now();save()};
 const PACT={petkind:v=>{const p=P.pet;if(p.k==v||!Object.hasOwn(PETS,v))return;[p.name,p.alt]=[p.alt,p.name];[p.wear,p.wear2]=[p.wear2,p.wear];p.k=v;TRY="";if(RS=="back")RS="body";SAYS_={m:"yay",t:`Chào bạn, mình là ${nm()}. Mình cùng học nhé!`};petSave();snd("ok",2);render();main.querySelector(`[data-do=petkind][data-v=${v}]`)?.focus({preventScroll:true})},
+  petview:v=>{FC.pet=v;write("toeic-fc",FC);TRY="";render();main.querySelector(`[data-do=petview][data-v=${v}]`)?.focus({preventScroll:true})},
   petslot:v=>{RS=v;TRY="";render();main.querySelector(`[data-do=petslot][data-v=${v}]`)?.focus({preventScroll:true})},
   petitem:v=>{const x=ITEMS[v],w=P.pet.wear;SAYS_=null;if(P.pet.own[v]||!x.p){TRY="";if(w[x.s]==v&&x.s!="room")delete w[x.s];else w[x.s]=v;petSave()}else TRY=TRY==v?"":v;render();main.querySelector(`[data-do=petitem][data-v=${v}]`)?.focus({preventScroll:true})},
   petbuy:()=>{const x=ITEMS[TRY];if(!x||coins()<x.p)return;P.pet.own[TRY]=1;P.pet.wear[x.s]=TRY;SAYS_={m:"yay",t:`${x.n} đẹp quá, cảm ơn bạn!`};TRY="";petSave();render();main.querySelector(".stagev")?.focus({preventScroll:true})},
