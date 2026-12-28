@@ -70,6 +70,8 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `haicau.js` | Hải Cẩu Trắng và tủ đồ riêng, cắt theo đúng đường thân (hải cẩu lấy từ ảnh chủ trang gửi, đồ tự vẽ) |
 | `dothem.js` | Tủ đồ đợt 2: kẹp nhỏ hình trái cây và bánh, mũ, áo cho cả hai bạn, bộ tiên cá cho hải cẩu, hai căn phòng mới |
 | `dothem2.js` | Tủ đồ đợt 3: áo polo sọc, bộ Noel, mũ len kính đỏ (ảnh người dùng gửi, đã tách nền) |
+| `dodep.js` | Tủ đồ đợt 4: 34 món đồ quý dùng chung cho cả hai bạn, giá 220 đến 3500 xu, càng đắt càng lộng lẫy |
+| `bieucam.js` | Hai mươi biểu cảm của thỏ và hải cẩu, tư thế nằm ngửa phơi bụng khi được vuốt ve |
 | `haicau.svg`, `haicau-180.png`, `chia-se.png` | Biểu tượng trang và ảnh hiện khi chia sẻ link (hình hải cẩu) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `cham.js` | Máy chấm Nói và Viết chạy trên trình duyệt: kiểm tra yêu cầu của đề, độ dài, số liệu, lỗi ngữ pháp và chính tả thường gặp (điểm ước lượng) |
