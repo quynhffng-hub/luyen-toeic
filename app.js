@@ -210,7 +210,7 @@ function finish(){
 }
 
 /* ---------- Màn hình ---------- */
-const TABS=[["hom-nay","Hôm nay"],["tu-vung","Từ vựng"],["kho","Kho bài"],["luyen-de","Luyện đề"],["tien-do","Tiến độ"]];
+const TABS=[["hom-nay","Hôm nay"],["tu-vung","Từ vựng"],["tro-choi","Trò chơi"],["kho","Kho bài"],["luyen-de","Luyện đề"],["tien-do","Tiến độ"]];
 const tab=()=>{let h=location.hash.slice(1);if(h=="noi-viet"||h=="thi-thu")h="luyen-de";return h=="nha-tho"||h=="tai-khoan"||TABS.some(t=>t[0]==h)?h:"hom-nay"};
 const doneToday=()=>P.days[dkey()]||0;
 
@@ -274,6 +274,7 @@ const PACT={petkind:v=>{const p=P.pet;if(p.k==v||!Object.hasOwn(PETS,v))return;[
   petpat:()=>{const k=WORDS.filter(w=>P.cards[w.id]),w=k.length&&Math.random()<.5?shuf(k)[0]:null;SAYS_={m:"yay",t:w?`Đố bạn nhớ: <b lang="en">${w.w}</b> nghĩa là ${w.vi}.`:shuf([PETS[P.pet.k].say,...CHEER].filter(x=>x!=SAYS_?.t))[0]};render();main.querySelector(".stagev")?.focus({preventScroll:true})}};
 const wordRow=w=>{if(w.basic)return`<div class="word"><div><b>${w.w}</b><br>${w.vi}<br><span class="small soft">Từ thông dụng, chưa có ví dụ</span></div><button class="say" data-do="csay" data-v="${w.w}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`;const c=P.cards[w.id];return`<div class="word"><div><b>${w.w}</b> <span class="soft small">${w.ipa} · ${w.pos}</span><br>${w.vi}<br><span class="small soft"><span lang="en">${w.ex}</span>${find.trim()?`<br>${w.exVi}`:""}</span>${c?`<br><span class="small" style="color:var(--rose)">${c.b>=4?"Đã thuộc":"Đang học"}</span>`:""}</div><button class="say" data-do="say" data-v="${w.id}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`};
 const lvW=VBAC.map((_,i)=>VOCAB.filter(t=>t.lv==i+1).flatMap(t=>t.words)); // từ của mỗi bậc
+const topicSel=l=>`<label for="topic">${l}<select id="topic"><option value="-1">Tất cả chủ đề (${WORDS.length})</option><optgroup label="Trọn một bậc">${VBAC.map(([n],i)=>`<option value="${-2-i}" ${-2-i==topic?"selected":""}>Bậc ${i+1}: ${n} (${lvW[i].length})</option>`).join("")}</optgroup>${[0,...VBAC.map((_,i)=>i+1)].map(l=>`<optgroup label="${l?`Chủ đề của Bậc ${l}`:"Chủ đề chung"}">${VOCAB.map((t,i)=>(t.lv||0)==l?`<option value="${i}" ${i==topic?"selected":""}>${t.topic} (${t.words.length})</option>`:"").join("")}</optgroup>`).join("")}</select></label>`;
 const pool=()=>topic<-1?lvW[-2-topic]:topic<0?WORDS:VOCAB[topic].words; // topic: -1 là tất cả, -2 là Bậc 1, -6 là Bậc 5
 function vbacL(){
   const nw=a=>a.filter(w=>!P.cards[w.id]).length,go=lvW.findIndex(nw);
@@ -297,12 +298,12 @@ const refind=()=>{shown=40;$("#vocab").classList.toggle("finding",!!find.trim())
 function vocab(){
   const p=pool(),d=p.filter(w=>P.cards[w.id]?.due<=Date.now()).length,n=p.filter(w=>!P.cards[w.id]).length,k=p.filter(w=>P.cards[w.id]?.b>=4).length;
   return `<section class="stackv ${find.trim()?"finding":""}" id="vocab"><h1>Từ vựng</h1><p class="soft">Từ bạn nhớ sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày. Từ quên quay lại ngay. Muốn học từ dễ đến khó, xem mục <a href="#tu-vung" data-do="vjump">Học từ theo bậc</a>.</p>
-  <div class="set"><label for="topic">Chủ đề<select id="topic"><option value="-1">Tất cả chủ đề (${WORDS.length})</option><optgroup label="Trọn một bậc">${VBAC.map(([n],i)=>`<option value="${-2-i}" ${-2-i==topic?"selected":""}>Bậc ${i+1}: ${n} (${lvW[i].length})</option>`).join("")}</optgroup>${[0,...VBAC.map((_,i)=>i+1)].map(l=>`<optgroup label="${l?`Chủ đề của Bậc ${l}`:"Chủ đề chung"}">${VOCAB.map((t,i)=>(t.lv||0)==l?`<option value="${i}" ${i==topic?"selected":""}>${t.topic} (${t.words.length})</option>`:"").join("")}</optgroup>`).join("")}</select></label>
+  <div class="set">${topicSel("Chủ đề")}
   <label for="find">Tra từ<input id="find" type="search" enterkeyhint="search" autocomplete="off" value="${esc(find)}" placeholder="Gõ tiếng Anh hoặc nghĩa tiếng Việt"></label></div>
   <div class="stackv unfind"><h2>Flashcard</h2><div class="set">${[["mode","Kiểu thẻ",MODES],["grp","Từ cần học",GROUPS],["size","Số thẻ",{10:"10 thẻ",20:"20 thẻ",30:"30 thẻ",50:"50 thẻ"}]].map(([k,l,o])=>`<label for="fc-${k}">${l}<select id="fc-${k}">${Object.entries(o).map(([v,t])=>`<option value="${v}" ${FC[k]==v?"selected":""}>${t}</option>`).join("")}</select></label>`).join("")}</div>
   <div class="row"><button class="btn go" data-do="cards">Học flashcard</button><span id="fcn">${d} đến hạn, ${n} từ mới, ${k} đã thuộc</span></div><p id="fcmsg" role="status"></p>
   ${vbacL()}
-  <h2>Chơi để nhớ từ</h2><div class="games">${Object.entries(GAMES).map(([k,g])=>`<button data-do="game" data-v="${k}">${g.art}<span><b>${g.name}</b><span>${g.tip}</span>${g.stat?`<span class="small">${g.stat()}</span>`:P.best[k]?`<span class="small">Kỷ lục: ${g.best(P.best[k])}</span>`:""}</span></button>`).join("")}</div></div>
+  <p>Học xong rồi thì ôn lại bằng <a href="#tro-choi">trò chơi</a> cho nhớ lâu nhé.</p></div>
   <h2 id="wordsh" role="status">${listHead()}</h2><div class="words" id="words">${listHtml()}</div></section>`;
 }
 function practice(){
@@ -609,12 +610,14 @@ const GAMES={
  l:{name:"Ghép chữ",tip:"Kéo qua các chữ cái để ghép thành từ. Từ dài dần, thêm chữ thừa, rồi chỉ còn câu ví dụ.",stat:()=>statA("l"),best:v=>v+"/8 từ",art:gsvg(ln("M20 48L45 14L70 48","#f58fb3",6)+[[20,48,"A"],[45,14,"B"],[70,48,"C"]].map(([x,y,t])=>ci(x,y,13,"#ffbdd3")+`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#54293b">${t}</text>`).join(""))},
  f:{name:"Điền nhanh",tip:"Chọn từ hợp với câu ví dụ trước khi hết giờ. Càng lên cao các từ càng giống nhau.",stat:()=>statA("f"),best:v=>v+" câu",art:gsvg(ci(45,37,27,"#ffbdd3")+ci(45,37,20,"#fff")+bx(40,2,10,8,"#f58fb3",3)+ln("M45 37V24M45 37l9 6","#a9587c",4))}
 };
+const GSETS=[["Phiêu lưu","Vừa chơi vừa đọc tiếng Anh. Hợp khi bạn có mười phút trở lên.","qh"],["Leo ải nhớ từ","Mỗi ván vài phút, càng lên cao càng khó. Đủ sao thì sang ải mới.","mlft"],["Đấu với linh vật","Bạn và linh vật thay nhau đưa từ, ai bí trước thì thua.","cd"]];
+const arcade=()=>`<section class="stackv"><h1>Trò chơi</h1><p class="soft">Chơi để nhớ từ và đọc nhanh hơn. Mỗi câu đúng đều được xu để mua đồ trong <a href="#nha-tho">phòng của ${nm()}</a>.</p></section>${GSETS.map(([h,d,ks])=>`<section class="stackv"><div><h2>${h}</h2><p class="soft">${d}</p></div><div class="games">${[...ks].map(k=>{const g=GAMES[k];return`<button data-do="game" data-v="${k}">${g.art}<span><b>${g.name}</b><span>${g.tip}</span>${g.stat?`<span class="gst">${g.stat()}</span>`:P.best[k]?`<span class="gst">Kỷ lục: ${g.best(P.best[k])}</span>`:""}</span></button>`}).join("")}</div></section>`).join("")}`;
 const exact=w=>new RegExp(`\\b${w.w}\\b`,"i");
 let gt=0,gw=0;
 function endG(){windOff();D=null;kmicOff();clearInterval(gt);clearTimeout(gw);G=null}
 // Ưu tiên từ đến hạn, rồi từ đang học, rồi từ mới
 function pick(ok,n){
-  const p=shuf((tab()=="tu-vung"?pool():WORDS).filter(ok)),rank=w=>{const c=P.cards[w.id];return!c?2:c.due<=Date.now()?0:1};
+  const p=shuf((tab()=="hom-nay"?WORDS:pool()).filter(ok)),rank=w=>{const c=P.cards[w.id];return!c?2:c.due<=Date.now()?0:1};
   let a=p.sort((x,y)=>rank(x)-rank(y)).slice(0,n);
   if(a.length<n)a=[...a,...shuf(WORDS.filter(w=>ok(w)&&!a.includes(w))).slice(0,n-a.length)];
   return shuf(a);
@@ -697,8 +700,9 @@ const RULEA={m:"Nhầm nhiều nhất 1 lần được 3 sao, nhiều nhất 4 l
 function mapA(){
   const k=G.k,g=GAMES[k],go=nextA(k),old=P.best[k];
   return`<div class="sess"><div><button class="btn" data-do="quit">Thoát</button></div><div class="row">${lamb("hi",110)}<div style="flex:1 1 240px"><h1>${g.name}</h1><p>${statA(k)}. ${RULEA[k]}</p></div></div>
-  <div class="row">${go?`<button class="btn go" data-do="ai" data-v="${k}-${go}">${go>1?`Chơi tiếp ải ${go}`:"Bắt đầu ải 1"}</button>`:`<b>Bạn đã qua cả ${AI[k].length} ải. Chơi lại để lấy đủ ${AI[k].length*3} sao nhé.</b>`}<button class="btn" data-do="ai" data-v="${k}-0">Chơi tự do</button></div>
-  <p class="soft small">Ải nào cũng mở sẵn, bạn chọn ải vừa sức cũng được. Chơi tự do dùng từ của chủ đề đang chọn ở trang Từ vựng, không tính sao${old?`. Kỷ lục của bạn: ${g.best(old)}`:""}.</p>
+  <div class="row">${go?`<button class="btn go" data-do="ai" data-v="${k}-${go}">${go>1?`Chơi tiếp ải ${go}`:"Bắt đầu ải 1"}</button>`:`<b>Bạn đã qua cả ${AI[k].length} ải. Chơi lại để lấy đủ ${AI[k].length*3} sao nhé.</b>`}</div>
+  <p class="soft small">Ải nào cũng mở sẵn, bạn chọn ải vừa sức cũng được${old?`. Kỷ lục của bạn: ${g.best(old)}`:""}.</p>
+  <div class="free">${topicSel("Chơi tự do theo chủ đề, không tính sao")}<button class="btn" data-do="ai" data-v="${k}-0">Chơi tự do</button></div>
   ${VBAC.map(([t],b)=>`<h2>Bậc ${b+1}: ${t}</h2><div class="ais">${[1,2,3].map(i=>{const n=b*3+i;return`<button class="ai ${n==go?"now":""}" data-do="ai" data-v="${k}-${n}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>Ải ${n}</b>${starA(P.ai[k][n]||0,20)}</span><span class="small">${tellA(k,n)}</span></button>`}).join("")}</div>`).join("")}</div>`;
 }
 function endA(){
@@ -1381,7 +1385,7 @@ wr:{sk:"W",n:"Viết đoạn ngắn",d:"Viết từ 40 đến 100 từ theo dàn
 };
 const pq=x=>x.qs.map(q=>{const o=shuf(q[1]);return{q:q[0],o,a:o.indexOf(q[1][0]),e:q[2],tag:q[3]}});
 const SKN={L:"Nghe",S:"Nói",R:"Đọc",W:"Viết"};
-let KF={sk:"L",mode:"new",n:10,g:{},...(read("toeic-kho")||{})};if(!SKN[KF.sk])KF.sk="L";if(!KF.g||typeof KF.g!="object")KF.g={};
+let KF={sk:"L",v:"bac",mode:"new",n:10,g:{},...(read("toeic-kho")||{})};if(!SKN[KF.sk])KF.sk="L";if(!KF.g||typeof KF.g!="object")KF.g={};
 const kst=(k,x)=>P.bk[k+":"+x.id],kok=v=>v&&v%2==1;
 const kgroups=k=>[...new Set(BANK[k].x.map(x=>x.g).filter(Boolean))];
 const kpool=(k,g)=>BANK[k].x.filter(x=>!g||x.g==g);
@@ -1510,18 +1514,24 @@ function tpick(p){
 function tgoP(p){const a=tpick(p);if(!a.length){const m=$("#tm-"+p);if(m)m.textContent="Phần này chưa có câu nào làm sai.";return}
   start(a);S.more=p;keep()}
 const tdone=k=>TPART[k].length?TPART[k].flatMap(p=>tpool(p)).flatMap(u=>u.qs).filter(q=>P.ans[q.id]).length:Object.keys(TYPES).filter(t=>TYPES[t].sk==k).flatMap(ttasks).filter(t=>P.sw[t.id]).length;
-function toeicL(sel){
-  const s=KF.sk,dot=(d,v,ok,h,x="")=>`<button data-do="${d}" data-v="${v}"><span class="bub ${ok==null?"":ok?"ok":"no"}" role="img" aria-label="${ok==null?"Chưa làm":ok?"Đã đạt":"Cần làm lại"}"></span><span style="flex:1">${h}</span>${x}</button>`;
+// Một thẻ bài trong kho: tên, mô tả, tiến độ, nút luyện; phần lọc và danh sách từng bài gập lại trong "Chọn kĩ hơn"
+const kcard=o=>`<div class="kc ${o.now?"now":""}"><div class="kh">${o.no?`<span class="kn" aria-hidden="true">${o.no}</span>`:""}<h3>${o.h}</h3></div><p>${o.d}</p><div class="ke"><div class="bar"><i style="width:${o.w}%"></i></div><div class="row kst"><p class="small soft">${o.st}</p>${o.tag?`<span class="fit">${o.tag}</span>`:""}</div><div class="row">${o.b}</div>${o.more?`<details data-lv="${o.id}" ${LVO[o.id]?"open":""}><summary>${o.sum||"Chọn từng bài"}</summary><div class="stackv">${o.more}</div></details>`:""}</div></div>`;
+const kdot=(d,v,ok,h,x="")=>`<button data-do="${d}" data-v="${v}"><span class="bub ${ok==null?"":ok?"ok":"no"}" role="img" aria-label="${ok==null?"Chưa làm":ok?"Đã đạt":"Cần làm lại"}"></span><span style="flex:1">${h}</span>${x}</button>`;
+const klist=a=>`<div class="tlist">${a.join("")}</div>`;
+const ksel=(id,l,o,v,att="")=>`<label for="${id}">${l}<select id="${id}" ${att}>${o.map(([a,b])=>`<option value="${esc(a)}" ${a==v?"selected":""}>${b}</option>`).join("")}</select></label>`;
+const ksum2=a=>{a=a.filter(Boolean);return a.length?`Đang lọc: ${a.join(", ")}`:""};
+const kset=()=>`<div class="set kset">${ksel("kf-mode","Chọn bài",[["new","Ưu tiên bài chưa làm"],["bad","Chỉ bài làm sai"],["mix","Trộn ngẫu nhiên"]],KF.mode)}${ksel("kf-n","Số bài mỗi lượt",[[5,"5 bài"],[10,"10 bài"],[20,"20 bài"],[50,"50 bài"]],+KF.n)}</div>`;
+function toeicL(){
+  const s=KF.sk;
   const parts=TPART[s].map(p=>{const x=PARTS[p],g=KF.g["p"+p]||"",all=tlev(p),bs=tbase(p),us=tsel(p),pn=p==7?+KF.g.p7n||"":"",np=[1,2,3].map(n=>all.filter(u=>npass(u)==n).length),qs=us.flatMap(u=>u.qs),dn=qs.filter(q=>P.ans[q.id]),ok=dn.filter(q=>P.ans[q.id].ok).length,c={};
-    bs.forEach(u=>tkinds[u.id].forEach(k=>c[k]=(c[k]||0)+1));const ph=tpool(p),nh=ph.filter(u=>u.hard).length;const nb=p==3||p==4||p>5,w=nb?"bài":"câu";
-    return`<div class="pt"><h3>Part ${p}: ${x.name}</h3><p>${x.tip}</p>${thas.includes(p)?sel("kg-h"+p,"Mức độ",[["",`Tất cả (${ph.length} bài)`],["b",`Cơ bản và vừa (${ph.length-nh} bài)`],["k",`Khó, dài hơn, hướng tới 750+ (${nh} bài)`]],KF.g["h"+p]||"",`data-k="h${p}"`):""}${p==7?sel("kg-p7n","Số đoạn văn",[["",`Tất cả (${all.length} bài)`],...np.map((k,i)=>[i+1,`${i+1} đoạn văn (${k} bài)`])],pn,`data-k="p7n"`):""}${sel("kg-p"+p,"Dạng câu",[["",`Tất cả (${bs.length} ${w})`],...Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,`${k} (${n} ${w})`])],g,`data-k="p${p}"`)}
-    <div class="bar"><i style="width:${pct(dn.length,qs.length)}%"></i></div><p class="small soft">Đã làm ${dn.length}/${qs.length} câu${dn.length?`, đúng ${pct(ok,dn.length)}%`:""}</p>
-    <div class="row"><button class="btn go" data-do="tpart" data-v="${p}">Luyện Part ${p}</button><span id="tm-${p}" class="small" role="status"></span></div>
-    ${nb?`<details><summary>Chọn từng bài</summary><div class="tlist">${us.map(u=>{const d=u.qs.filter(q=>P.ans[q.id]);return dot("unit",u.id,d.length?d.length==u.qs.length&&d.every(q=>P.ans[q.id].ok):null,u.title,`<span class="small soft">${u.qs.length} câu</span>`)}).join("")}</div></details>`:""}</div>`});
+    bs.forEach(u=>tkinds[u.id].forEach(k=>c[k]=(c[k]||0)+1));const ph=tpool(p),nh=ph.filter(u=>u.hard).length;const nb=p==3||p==4||p>5,w=nb?"bài":"câu",lv=KF.g["h"+p]||"",has=thas.includes(p);
+    return kcard({id:"kp"+p,no:p,h:`Part ${p}: ${x.name}`,d:x.tip,w:pct(dn.length,qs.length),st:`Đã làm ${dn.length}/${qs.length} câu${dn.length?`, đúng ${pct(ok,dn.length)}%`:""}`,
+      b:`<button class="btn go" data-do="tpart" data-v="${p}">Luyện Part ${p}</button><span id="tm-${p}" class="small" role="status"></span>`,sum:ksum2([has&&lv?lv=="k"?"khó":"cơ bản và vừa":"",pn&&pn+" đoạn văn",g])||(nb?"Lọc và chọn bài":"Chọn dạng câu"),
+      more:`${has?ksel("kg-h"+p,"Mức độ",[["",`Tất cả (${ph.length} bài)`],["b",`Cơ bản và vừa (${ph.length-nh} bài)`],["k",`Khó, dài hơn, hướng tới 750+ (${nh} bài)`]],lv,`data-k="h${p}"`):""}${p==7?ksel("kg-p7n","Số đoạn văn",[["",`Tất cả (${all.length} bài)`],...np.map((k,i)=>[i+1,`${i+1} đoạn văn (${k} bài)`])],pn,`data-k="p7n"`):""}${ksel("kg-p"+p,"Dạng câu",[["",`Tất cả (${bs.length} ${w})`],...Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,`${k} (${n} ${w})`])],g,`data-k="p${p}"`)}${nb?klist(us.map(u=>{const d=u.qs.filter(q=>P.ans[q.id]);return kdot("unit",u.id,d.length?d.length==u.qs.length&&d.every(q=>P.ans[q.id].ok):null,u.title,`<span class="small soft">${u.qs.length} câu</span>`)})):""}`})});
   const types=Object.entries(TYPES).filter(([,x])=>x.sk==s).map(([ty,x])=>{const a=ttasks(ty),d=a.filter(t=>P.sw[t.id]);
-    return`<div class="pt"><h3>${x.no}: ${x.name}</h3><p>${x.tip}</p><div class="bar"><i style="width:${pct(d.length,a.length)}%"></i></div><p class="small soft">Đã làm ${d.length}/${a.length} bài${d.length?`, trung bình ${Math.round(d.reduce((m,t)=>m+P.sw[t.id].s,0)/d.length)}%`:""}</p>
-    <div><button class="btn go" data-do="ttype" data-v="${ty}">Luyện một bài</button></div><details><summary>Chọn từng bài</summary><div class="tlist">${a.map(t=>{const v=P.sw[t.id];return dot("task",t.id,v?v.s>=60:null,t.title,v?`<b>${v.s}%</b>`:"")}).join("")}</div></details></div>`});
-  return`<section class="stackv" id="dang-de"><h2>Bài theo dạng đề TOEIC</h2><p class="soft">${TPART[s].length?"Câu hỏi giống từng Part trong đề. Chọn dạng câu bạn muốn luyện kĩ, làm xong mỗi câu có giải thích ngay.":s=="S"?"Đúng 5 dạng của bài thi Nói, có thời gian chuẩn bị và thời gian nói như đề thật.":"Đúng 3 dạng của bài thi Viết, có bài mẫu để so sánh."} Khi bạn thi xong một đề thi thử, câu của đề đó cũng vào đây.</p><div class="cols">${parts.join("")||types.join("")}</div></section>`;
+    return kcard({id:"kt"+ty,no:x.no.replace("Câu ",""),h:x.name,d:x.tip,w:pct(d.length,a.length),st:`Đã làm ${d.length}/${a.length} bài${d.length?`, trung bình ${Math.round(d.reduce((m,t)=>m+P.sw[t.id].s,0)/d.length)}%`:""}`,b:`<button class="btn go" data-do="ttype" data-v="${ty}">Luyện một bài</button>`,
+      more:klist(a.map(t=>{const v=P.sw[t.id];return kdot("task",t.id,v?v.s>=60:null,t.title,v?`<b>${v.s}%</b>`:"")}))})});
+  return`<section class="stackv" id="dang-de"><div><h2>Bài theo dạng đề TOEIC</h2><p class="soft">${TPART[s].length?"Câu hỏi giống từng Part trong đề, làm xong mỗi câu có giải thích ngay.":s=="S"?"Đúng 5 dạng của bài thi Nói, có thời gian chuẩn bị và thời gian nói như đề thật. Số trong ô tròn là số câu trong đề.":"Đúng 3 dạng của bài thi Viết, có bài mẫu để so sánh. Số trong ô tròn là số câu trong đề."} Khi bạn thi xong một đề thi thử, câu của đề đó cũng vào đây.</p></div>${TPART[s].length?kset():""}<div class="kgrid">${parts.join("")||types.join("")}</div></section>`;
 }
 /* ---------- Luyện theo bậc: mỗi kỹ năng bốn bậc, khó dần. Bậc nào cũng mở sẵn, máy chỉ gợi ý bậc nên làm ---------- */
 const bacX=(k,lv)=>TPART[k].length?UNITS.filter(u=>u.bac==lv&&TPART[k].includes(u.part)).map(u=>{const d=u.qs.filter(q=>P.ans[q.id]);return{id:u.id,ti:`Part ${u.part}: ${u.title||(u.part==1?SCENES[u.scene].vi:u.ask||u.qs[0].q.replace(/-{5,}/,"___"))}`,n:u.qs.length,d:d.length,g:d.filter(q=>P.ans[q.id].ok).length}})
@@ -1534,29 +1544,34 @@ const bacT=v=>`${SKN[v[0]]}, Bậc ${v.slice(1)}: ${BAC[v.slice(1)-1][0]}`;
 const bacEnd=v=>{const lv=+v.slice(1);return lv<BAC.length?`<button class="btn" data-do="bac" data-v="${v[0]}${lv+1}">Sang Bậc ${lv+1}</button>`:""};
 function bacL(){
   const k=KF.sk,go=bacNext(k),lr=TPART[k].length;
-  return`<section class="stackv" id="theo-bac"><h2>Luyện theo bậc, khó dần</h2><p class="soft">Mỗi bậc có đủ các dạng của phần ${SKN[k]}. Làm từ Bậc 1, đúng khoảng 70% thì lên bậc sau. Bậc nào cũng mở sẵn nên bạn có thể bắt đầu ở mức hợp với mình.</p><div class="cols">${BAC.map(([n,d],i)=>{const lv=i+1,b=bacS(k,lv),full=b.d==b.n;
-    return`<div class="pt"><h3>Bậc ${lv}: ${n}</h3><p>${d[k]}</p><div class="bar"><i style="width:${pct(b.d,b.n)}%"></i></div><p class="small soft">Đã làm ${b.d}/${b.n} ${lr?"câu":"bài"}${b.d?`, ${lr?"đúng":"trung bình"} ${b.p}%`:""}${lv==go?". <b>Nên làm bậc này</b>":full&&b.p>=70?". Đã vững":""}</p>
-    <div class="row"><button class="btn ${lv==go?"go":""}" data-do="bac" data-v="${k}${lv}">${full?"Làm lại":b.d?"Làm tiếp":"Bắt đầu"} Bậc ${lv}</button>${b.bad.length?`<button class="btn" data-do="bacbad" data-v="${k}${lv}">Sửa ${b.bad.length} bài ${lr?"sai":"điểm thấp"}</button>`:""}</div>
-    <details><summary>Chọn từng bài</summary><div class="tlist">${b.x.map(u=>{const ok=!u.d?null:u.d==u.n&&(lr?u.g==u.n:u.g>=.6);return`<button data-do="${lr?"unit":"task"}" data-v="${u.id}"><span class="bub ${ok==null?"":ok?"ok":"no"}" role="img" aria-label="${ok==null?"Chưa làm":ok?"Đã đạt":"Cần làm lại"}"></span><span style="flex:1">${u.ti}</span></button>`}).join("")}</div></details></div>`}).join("")}</div></section>`;
+  return`<section class="stackv" id="theo-bac"><div><h2>Luyện theo bậc, khó dần</h2><p class="soft">Mỗi bậc có đủ các dạng của phần ${SKN[k]}. Đúng khoảng 70% thì lên bậc sau. Bậc nào cũng mở sẵn, bạn bắt đầu ở mức hợp với mình cũng được.</p></div><div class="kgrid">${BAC.map(([n,d],i)=>{const lv=i+1,b=bacS(k,lv),full=b.d==b.n;
+    return kcard({id:"kb"+k+lv,no:lv,now:lv==go,tag:lv==go?"Nên làm bậc này":"",h:`Bậc ${lv}: ${n}`,d:d[k],w:pct(b.d,b.n),st:`Đã làm ${b.d}/${b.n} ${lr?"câu":"bài"}${b.d?`, ${lr?"đúng":"trung bình"} ${b.p}%`:""}${lv!=go&&full&&b.p>=70?". Đã vững":""}`,
+      b:`<button class="btn ${lv==go?"go":""}" data-do="bac" data-v="${k}${lv}">${full?"Làm lại":b.d?"Làm tiếp":"Bắt đầu"} Bậc ${lv}</button>${b.bad.length?`<button class="btn" data-do="bacbad" data-v="${k}${lv}">Sửa ${b.bad.length} bài ${lr?"sai":"điểm thấp"}</button>`:""}`,
+      more:klist(b.x.map(u=>kdot(lr?"unit":"task",u.id,!u.d?null:u.d==u.n&&(lr?u.g==u.n:u.g>=.6),u.ti)))})}).join("")}</div></section>`;
 }
+function nenL(){
+  return`<section class="stackv" id="ky-nang"><div><h2>Bài luyện kỹ năng nền</h2><p class="soft">Bài ngắn, mỗi bài rèn một việc nhỏ, để vững nền trước khi làm dạng đề.</p></div>${kset()}<div class="kgrid">${Object.entries(BANK).filter(([,b])=>b.sk==KF.sk).map(([k,b])=>{const g=KF.g[k]||"",p=kpool(k,g),v=p.map(x=>kst(k,x)).filter(Boolean),ok=v.filter(kok).length;
+    return kcard({id:"kk"+k,h:b.n,d:b.d,w:pct(v.length,p.length),st:`Đã làm ${v.length}/${p.length} bài${v.length?`, đúng ${pct(ok,v.length)}%`:""}`,
+      b:`<button class="btn go" data-do="kgo" data-v="${k}">Luyện ${Math.min(klen(k),p.length)} bài</button><span id="km-${k}" class="small" role="status"></span>`,sum:ksum2([g])||(b.gl?b.pick?"Lọc và chọn bài":`Chọn ${b.gl.toLowerCase()}`:""),
+      more:`${b.gl?ksel("kg-"+k,b.gl,[["",`Tất cả (${b.x.length} bài)`],...kgroups(k).map(x=>[x,`${x} (${kpool(k,x).length})`])],g,`data-k="${k}"`):""}${b.pick?klist(p.map(x=>{const v=kst(k,x);return kdot("kone",k+":"+x.id,v?kok(v):null,x.ti,x.g?`<span class="small soft">${x.g}</span>`:"")})):""}`})}).join("")}</div></section>`;
+}
+const npL=()=>`<section class="stackv" id="ngu-phap"><div><h2>Ngữ pháp nền</h2><p class="soft">Đọc một phút, rồi làm ngay bài cùng dạng.</p></div><div class="kles">${Object.entries(LESSONS).map(lessonH).join("")}</div><div><h2>Ngữ pháp mức 700+</h2><p class="soft">Sáu điểm hay gặp ở các câu khó. Nên học khi đã vững phần nền.</p></div><div class="kles">${Object.entries(LESSONS_UP).map(lessonH).join("")}</div></section>`;
+// Bốn cách học trong kho, mỗi lần chỉ hiện một cách cho gọn. Ngữ pháp chỉ có ở Đọc và Viết
+const KV={bac:["Theo bậc","Đi từ dễ đến khó",bacL,'<path d="M3 21V16H9V11H15V6H21V21Z"/>'],de:["Dạng đề","Giống từng phần trong đề",toeicL,'<path d="M6 3H18V21H6Z"/><path d="M9.500 8H15M9.500 12H15M9.500 16H12.500"/>'],
+  nen:["Kỹ năng nền","Bài ngắn, rèn từng việc nhỏ",nenL,'<path d="M4 14H11V21H4ZM13 14H20V21H13ZM8.500 5H15.500V12H8.500Z"/>'],np:["Ngữ pháp","Đọc một phút rồi làm bài",npL,'<path d="M12 7C9 4.500 6 4.500 3 5V19C6 18.500 9 18.500 12 21C15 18.500 18 18.500 21 19V5C18 4.500 15 4.500 12 7ZM12 7V21"/>']};
+const KIC={L:'<path d="M4 15V12A8 8 0 0 1 20 12V15"/><path d="M3.500 14H7.500V20H3.500ZM16.500 14H20.500V20H16.500Z"/>',S:'<path d="M9 5A3 3 0 0 1 15 5V11A3 3 0 0 1 9 11Z"/><path d="M5.500 11A6.500 6.500 0 0 0 18.500 11M12 17.500V21M8.500 21H15.500"/>',R:'<path d="M12 7C9 4.500 6 4.500 3 5V19C6 18.500 9 18.500 12 21C15 18.500 18 18.500 21 19V5C18 4.500 15 4.500 12 7ZM12 7V21"/>',W:'<path d="M4 20L5 15.500L16 4.500L19.500 8L8.500 19Z"/><path d="M13.500 7L17 10.500"/>'};
+const kico=(d,z=26)=>`<svg class="ki" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true">${d}</svg>`;
+const kviews=()=>["bac","de","nen",...(KF.sk=="R"||KF.sk=="W"?["np"]:[])],kview=()=>kviews().includes(KF.v)?KF.v:"bac";
 function kho(){
-  const s=KF.sk,sel=(id,l,o,v,att="")=>`<label for="${id}">${l}<select id="${id}" ${att}>${o.map(([a,b])=>`<option value="${esc(a)}" ${a==v?"selected":""}>${b}</option>`).join("")}</select></label>`;
-  const total=Object.values(BANK).reduce((a,b)=>a+b.x.length,0);
-  return`<section class="stackv"><h1>Kho bài tập</h1><p class="soft">Chọn kỹ năng rồi chọn đúng phần bạn muốn học kĩ. Mỗi kỹ năng có <a href="#kho" data-do="kjump" data-v="theo-bac">bài theo bậc khó dần</a>, <a href="#kho" data-do="kjump" data-v="dang-de">bài theo dạng đề TOEIC</a> và <a href="#kho" data-do="kjump" data-v="ky-nang">bài luyện kỹ năng</a>, tổng cộng ${(total+AQ.filter(q=>!UM[q.u].ex||exDone(UM[q.u].ex)).length+Object.keys(TYPES).reduce((a,t)=>a+ttasks(t).length,0)).toLocaleString("vi-VN")} bài. Muốn thi cả đề, vào <a href="#luyen-de">Luyện đề</a>.</p>
-  <div class="seg" role="group" aria-label="Kỹ năng">${Object.entries(SKN).map(([k,n])=>{const c=ksum(k);return`<button data-do="ksk" data-v="${k}" aria-pressed="${k==s}"><b>${n}</b><span class="small">đã làm ${c.d+tdone(k)}</span></button>`}).join("")}</div>
-  <div class="set">${sel("kf-mode","Chọn bài",[["new","Ưu tiên bài chưa làm"],["bad","Chỉ bài làm sai"],["mix","Trộn ngẫu nhiên"]],KF.mode)}${sel("kf-n","Số bài mỗi lượt",[[5,"5 bài"],[10,"10 bài"],[20,"20 bài"],[50,"50 bài"]],+KF.n)}</div></section>
-  ${bacL()}
-  ${toeicL(sel)}
-  <section class="stackv" id="ky-nang"><h2>Bài luyện kỹ năng</h2><p class="soft">Bài ngắn để vững nền trước khi làm dạng đề.</p><div class="cols">${Object.entries(BANK).filter(([,b])=>b.sk==s).map(([k,b])=>{const g=KF.g[k]||"",p=kpool(k,g),v=p.map(x=>kst(k,x)).filter(Boolean),ok=v.filter(kok).length,gs=kgroups(k);
-    return`<div class="pt"><h3>${b.n}</h3><p>${b.d}</p>${b.gl?sel("kg-"+k,b.gl,[["",`Tất cả (${b.x.length} bài)`],...gs.map(x=>[x,`${x} (${kpool(k,x).length})`])],g,`data-k="${k}"`):""}
-    <div class="bar"><i style="width:${pct(v.length,p.length)}%"></i></div><p class="small soft">Đã làm ${v.length}/${p.length} bài${v.length?`, đúng ${pct(ok,v.length)}%`:""}</p>
-    <div class="row"><button class="btn go" data-do="kgo" data-v="${k}">Luyện ${Math.min(klen(k),p.length)} bài</button><span id="km-${k}" class="small" role="status"></span></div>
-    ${b.pick?`<details><summary>Chọn từng bài</summary><div class="tlist">${p.map(x=>{const v=kst(k,x);return`<button data-do="kone" data-v="${k}:${x.id}"><span class="bub ${v?kok(v)?"ok":"no":""}"></span><span style="flex:1">${x.ti}</span>${x.g?`<span class="small soft">${x.g}</span>`:""}</button>`}).join("")}</div></details>`:""}</div>`}).join("")}</div></section>
-  ${s=="R"||s=="W"?`<section class="stackv" id="ngu-phap"><h2>Ngữ pháp nền</h2><p class="soft">Đọc một phút, rồi làm ngay bài cùng dạng.</p><div class="cols">${Object.entries(LESSONS).map(lessonH).join("")}</div><h2>Ngữ pháp mức 700+</h2><p class="soft">Sáu điểm hay gặp ở các câu khó. Nên học khi đã vững phần nền. Câu hỏi trong mỗi bài xếp từ dễ đến khó.</p><div class="cols">${Object.entries(LESSONS_UP).map(lessonH).join("")}</div></section>`:""}`;
+  const s=KF.sk,v=kview();
+  return`<section class="stackv"><h1>Kho bài tập</h1><p class="soft">Chọn kỹ năng, rồi chọn cách học. Muốn thi cả đề thì vào <a href="#luyen-de">Luyện đề</a>.</p>
+  <div class="seg" role="group" aria-label="Kỹ năng">${Object.entries(SKN).map(([k,n])=>`<button data-do="ksk" data-v="${k}" aria-pressed="${k==s}">${kico(KIC[k])}<b>${n}</b><span class="small">đã làm ${ksum(k).d+tdone(k)}</span></button>`).join("")}</div>
+  <div class="kvs" role="group" aria-label="Cách học">${kviews().map(k=>`<button data-do="kview" data-v="${k}" aria-pressed="${k==v}">${kico(KV[k][3])}<span><b>${KV[k][0]}</b><span class="small">${KV[k][1]}</span></span></button>`).join("")}</div></section>
+  ${KV[v][2]()}`;
 }
 const KACT={
   bac:v=>bacGo(v),bacbad:v=>bacGo(v,"bad"),
-  tpart:v=>tgoP(+v),kjump:v=>{const e=document.getElementById(v);e?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},
+  tpart:v=>tgoP(+v),kview:v=>{KF.v=v;write("toeic-kho",KF);render();main.querySelector(`[data-do=kview][data-v=${v}]`)?.focus({preventScroll:true})},
   zoom:k=>{const d=document.createElement("dialog");d.className="zoom";d.innerHTML=`<div>${scene(k)}</div><p class="soft">Vuốt ngang để xem hết tranh</p><button class="btn go">Đóng</button>`;d.lastChild.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();const v=d.firstChild;v.scrollLeft=(v.scrollWidth-v.clientWidth)/2},
   ttype:ty=>{const a=ttasks(ty).sort((x,y)=>(P.sw[x.id]?.s??-1)-(P.sw[y.id]?.s??-1)||(P.sw[x.id]?.t||0)-(P.sw[y.id]?.t||0));openRun([a[0].id],false)},
   ksk:v=>{KF.sk=v;write("toeic-kho",KF);render();main.querySelector(`[data-do=ksk][data-v=${v}]`)?.focus({preventScroll:true})},
@@ -1576,7 +1591,7 @@ const kin=()=>{const e=$("#kin");if(e&&D.got==null)D.tx=e.value};
 function render(top){
   const f=document.activeElement?.id;
   $("#nav").innerHTML=TABS.map(([k,n])=>`<a href="#${k}" ${k==tab()?'aria-current="page"':""}>${n}</a>`).join("");
-  main.innerHTML=S?session():F?cards():G?game():W?work():D?drill():N?nview():({"hom-nay":home,"tu-vung":vocab,"kho":kho,"luyen-de":exam,"tien-do":progress,"nha-tho":petRoom,"tai-khoan":account})[tab()]();
+  main.innerHTML=S?session():F?cards():G?game():W?work():D?drill():N?nview():({"hom-nay":home,"tu-vung":vocab,"tro-choi":arcade,"kho":kho,"luyen-de":exam,"tien-do":progress,"nha-tho":petRoom,"tai-khoan":account})[tab()]();
   const st=stage(),w=P.pet.wear;$("#petchip").innerHTML=`${petFace(st,w,34)}<b>${coins()}</b><span class="vh"> xu, vào phòng của ${nm()}</span>`;
   const ac=$("#acc");ac.hidden=!ACC.on;if(ACC.on){ac.classList.toggle("in",!!ACC.user);ac.querySelector("b").textContent=ACC.user?"Tài khoản":"Đăng nhập"}
   if(!S&&!F&&!G&&!W&&!D&&!N){const h=main.querySelector("h1");if(h&&!["nha-tho","hom-nay"].includes(tab()))h.insertAdjacentHTML("beforeend",` <span class="peek">${petFace(st,w,46)}</span>`);
