@@ -22,14 +22,14 @@ bac(1,{
 p1:`icecream|A child is reaching for an ice cream.|A child is sitting on the grass.|A man is closing an umbrella.|A woman is eating an ice cream.|Đứa trẻ đưa tay nhận kem. "reach for" = với tay lấy. Người phụ nữ chỉ cầm bóng bay.
 picnic|A man is eating a sandwich.|A man is opening a basket.|A woman is washing some fruit.|The people are sitting on a bench.|Mọi người ngồi trên tấm khăn, không ngồi ghế. Người đàn ông đang ăn bánh mì kẹp.
 platform|A woman is looking at her phone.|A woman is getting on the train.|A man is sitting on a bench.|A man is buying a ticket.|Người phụ nữ đeo ba lô nhìn điện thoại. Ghế trên sân ga đang trống.`,
-p2:`Where do you keep the printer paper?|In the cabinet by the door.|Twice a week.|Yes, I read the paper.|"Where" cần nơi chốn. "paper" lặp lại từ trong câu hỏi.
-What time does the bakery open?|At seven in the morning.|Bread and cakes.|It's on Mill Street.|"What time" cần giờ.
+p2:`Where do you keep the printer paper?|In the cabinet by the door.|Twice a week.|Yes, I read the paper every day.|"Where" cần nơi chốn. "paper" lặp lại từ trong câu hỏi.
+What time does the bakery open?|At seven in the morning.|They sell bread and cakes.|The bakery is on Mill Street.|"What time" cần giờ.
 Who fixed the front door?|Carlos did.|With a new key.|At the front desk.|"Who" cần tên người. "did" thay cho "fixed".
 Do you want some tea?|Yes, please.|No, it isn't.|At three o'clock.|Lời mời: nhận bằng "Yes, please".
 How many people are coming to lunch?|About ten.|It was delicious.|In the dining room.|"How many" cần con số.
 Could you help me carry this table?|Sure, where do you want it?|It's a timetable.|He's in good care.|Lời nhờ: đồng ý bằng "Sure" rồi hỏi thêm.
-When did you start working here?|Two years ago.|At a hotel.|By car.|"When" với quá khứ: mốc thời gian + ago.
-Is this seat taken?|No, please sit down.|I'll take two.|Next to the window.|Hỏi ghế có ai ngồi chưa. "take" bẫy âm "taken".`,
+When did you start working here?|Two years ago.|I work at a hotel.|I usually go by car.|"When" với quá khứ: mốc thời gian + ago.
+Is this seat taken?|No, please sit down.|I'll take two of these.|It's next to the window.|Hỏi ghế có ai ngồi chưa. "take" bẫy âm "taken".`,
 talks:[
 {part:3,title:"Hẹn giờ cắt tóc",script:[
 ["Receptionist","Good morning, Blue Comb Hair Salon. How can I help you?"],
@@ -121,11 +121,11 @@ bac(2,{
 p1:`subway|One of the passengers is holding on to a strap.|The passengers are getting off the train.|A man is putting a bag on a seat.|All of the seats are occupied.|Người phụ nữ đứng, tay nắm dây treo. Vẫn còn một chỗ trống nên "all of the seats" sai.
 crosswalk|A car has stopped for some pedestrians.|A car is being washed in the street.|Some people are waiting for a bus.|A woman is putting bags into a car.|Chiếc xe xanh dừng cho người đi bộ sang đường. Túi đang ở trên tay người phụ nữ.
 tailor|Rolls of cloth are stacked on some shelves.|A woman is trying on a dress.|Some shirts are being folded.|A customer is paying for some cloth.|Vải cuộn xếp trên kệ. Chiếc váy ở trên giá, không ai mặc thử.`,
-p2:`Why is the library closed today?|It's a public holiday.|Three books, please.|No, it's quite far.|"Why" cần lý do: hôm nay là ngày lễ. "close" (gần) bẫy với "closed".
+p2:`Why is the library closed today?|It's a public holiday.|I'd like three books, please.|No, it's quite far.|"Why" cần lý do: hôm nay là ngày lễ. "close" (gần) bẫy với "closed".
 How often do you visit the Boston office?|Every other month.|About three hours by plane.|It's on Fifth Avenue.|"How often" cần tần suất: cách một tháng một lần.
-Haven't you finished the sales report?|I'm on the last page.|It's for sale.|He's a reporter.|Gần xong: đang viết trang cuối. "sale", "reporter" bẫy âm.
+Haven't you finished the sales report?|I'm on the last page.|Yes, the house is for sale.|He's a sports reporter.|Gần xong: đang viết trang cuối. "sale", "reporter" bẫy âm.
 Would you like to sit inside or on the terrace?|It's a lovely evening, let's sit outside.|Yes, I would.|The chairs are new.|Câu lựa chọn không đáp Yes/No. "outside" = "on the terrace".
-Who's picking up our guests from Seoul?|I thought you were.|At the airport.|Four of them.|Đáp ngầm: tôi tưởng là bạn đón.
+Who's picking up our guests from Seoul?|I thought you were.|They're at the airport.|There are four of them.|Đáp ngầm: tôi tưởng là bạn đón.
 You've met Mr. Tanaka before, haven't you?|Yes, at last year's trade fair.|No, it's my turn.|He met the deadline.|Câu hỏi đuôi: đã gặp, kèm nơi gặp.
 Let's order more chairs for the lobby.|We'd better check the budget first.|In alphabetical order.|She's the lobby manager.|Đề nghị: chưa đồng ý ngay, phải xem ngân sách trước.
 What's the quickest way to the stadium?|I'd take the subway.|It seats forty thousand.|The game was exciting.|Hỏi đường: khuyên đi tàu điện ngầm.`,
@@ -210,14 +210,14 @@ bac(3,{
 p1:`baggage|A suitcase is being lifted off a conveyor belt.|Some suitcases are being packed for a trip.|A cart is being pushed through a doorway.|A sign is being hung above a conveyor belt.|Người đàn ông đang nhấc vali khỏi băng chuyền: "is being lifted". Biển đã treo sẵn, không ai đang treo.
 farm|Some hay has been piled up beside a barn.|Some hay is being loaded onto a tractor.|A man is climbing down from a tractor.|The doors of a barn are being painted.|Rơm cuộn xếp sẵn cạnh nhà kho: "has been piled up". Người đàn ông vẫn ngồi trên máy kéo.
 garage|Some tires have been stacked against a wall.|A tire is being removed from a car.|The hood of a car is being lowered.|Some tools are being put away in a box.|Lốp xe đã xếp sát tường. Thợ máy đang sửa động cơ, nắp xe vẫn mở.`,
-p2:`Do you know if Ms. Alvarez is in today?|Her coat is on the hook.|It's in the drawer.|Yes, I know the answer.|Đáp gián tiếp: áo khoác của cô còn treo, tức là cô có đi làm.
+p2:`Do you know if Ms. Alvarez is in today?|Her coat is on the hook.|It's in the drawer.|Yes, I know the right answer.|Đáp gián tiếp: áo khoác của cô còn treo, tức là cô có đi làm.
 When will the renovation be finished?|They've only just taken down the ceiling.|It was a fine invitation.|On the third floor.|Đáp gián tiếp: còn lâu, mới tháo xong trần.
-Why don't you apply for the supervisor position?|I've only been here six months.|A new application form.|He has excellent vision.|"Why don't you" là lời khuyên; đáp bằng lý do chưa nộp đơn.
+Why don't you apply for the supervisor position?|I've only been here six months.|A new application form.|He has excellent vision for his age.|"Why don't you" là lời khuyên; đáp bằng lý do chưa nộp đơn.
 How did your job interview go?|They've asked me to come back on Tuesday.|By the side entrance.|I viewed it online.|Đáp ngầm là tốt: được mời quay lại vòng sau.
-Shouldn't we wait for the rest of the group?|The guide said to go ahead.|I need some rest, too.|It weighs too much.|Không cần chờ: hướng dẫn viên bảo đi trước. "rest" bẫy nghĩa "nghỉ".
+Shouldn't we wait for the rest of the group?|The guide said to go ahead.|I need to get some rest, too.|It weighs much too much for me.|Không cần chờ: hướng dẫn viên bảo đi trước. "rest" bẫy nghĩa "nghỉ".
 Who should I give this expense form to?|Didn't you get the e-mail about the new system?|It was rather expensive.|Yes, you should.|Đáp bằng câu hỏi: giờ nộp qua hệ thống mới, không nộp giấy.
 I can't get this window to open.|It's been painted shut for years.|We're open until eight.|A beautiful view.|Giải thích vì sao không mở được. "open" bẫy nghĩa "mở cửa hàng".
-Are you driving to the conference or flying?|Driving, unless the snow gets worse.|The drive is full.|Yes, on Monday.|Chọn lái xe, kèm điều kiện.`,
+Are you driving to the conference or flying?|Driving, unless the snow gets worse.|The drive on my computer is almost full.|Yes, on Monday.|Chọn lái xe, kèm điều kiện.`,
 talks:[
 {part:3,title:"Ba người bàn về chỗ để xe đạp",script:[
 ["Greta","Thanks for coming, both of you. I counted twenty-six bicycles outside this morning, and we have space for ten. The rest were tied to the fence."],
@@ -322,12 +322,12 @@ dining|A light fixture is suspended over a table.|Some dishes are being cleared 
 cabin|The overhead compartments have been shut.|Some luggage is being placed in an overhead bin.|A passenger is adjusting his seat belt.|A blanket is being handed to a passenger.|Các ngăn trên đầu đã đóng. Tấm chăn đã đắp sẵn trên người hành khách.`,
 p2:`Has anyone told the caterers about the change in numbers?|I left that to Beatrice.|Forty-two altogether.|The menu hasn't changed.|Đáp gián tiếp: giao việc đó cho Beatrice rồi.
 How do you feel about the proposed merger?|I'll reserve judgment until I see the details.|I've been feeling much better.|It was reserved for ten.|"reserve judgment" = chưa vội nhận xét. "reserved" bẫy nghĩa "đặt chỗ".
-Couldn't the shipment go out by rail instead?|Not with the strike going on.|The rail is a little loose.|No, I couldn't find it.|Không được, vì đang có đình công. "rail" bẫy nghĩa "tay vịn".
-Whose signature do we still need?|The contract's been fully executed.|The sign is over there.|Yes, we still do.|"fully executed" = các bên đã ký đủ, nên không cần ai nữa.
+Couldn't the shipment go out by rail instead?|Not with the strike going on.|The rail on the stairs is a little loose.|No, I couldn't find it.|Không được, vì đang có đình công. "rail" bẫy nghĩa "tay vịn".
+Whose signature do we still need?|The contract's been fully executed.|The sign is over there, next to the gate.|Yes, we still do.|"fully executed" = các bên đã ký đủ, nên không cần ai nữa.
 Didn't they promise us a discount for ordering in bulk?|It's reflected in the total.|They compromised in the end.|A large bulk of mail.|Có giảm, đã tính trong tổng tiền.
 What's holding up the building permit?|A missing fire-safety plan, apparently.|Two steel columns.|They held it in the lobby.|"hold up" = làm chậm trễ. "columns" bẫy nghĩa "chống đỡ".
 I doubt we'll fill all the seats on opening night.|You haven't seen this morning's bookings.|Fill in the second line, too.|It opens outward.|Đáp ngầm: vé đặt sáng nay rất nhiều, nên sẽ đầy.
-Is there any point in calling the landlord again?|He's bound to pick up eventually.|The point is quite sharp.|We called it off.|Có ích: sớm muộn ông cũng nhấc máy. "be bound to" = chắc chắn sẽ.`,
+Is there any point in calling the landlord again?|He's bound to pick up eventually.|The point of this pencil is quite sharp.|We called it off.|Có ích: sớm muộn ông cũng nhấc máy. "be bound to" = chắc chắn sẽ.`,
 talks:[
 {part:3,title:"Thương lượng hạn giao phần mềm",script:[
 ["Client","Ms. Ferreira, I'll come straight to the point. The booking system was due on Monday, and what we received has no payment page."],

@@ -1,48 +1,48 @@
 /* ---------- Kho bài tập: thêm bài theo dạng đề TOEIC, đều tự viết. Đáp án đúng viết đầu tiên, prep() tự xáo.
    Chỉ thêm vào cuối mỗi danh sách để giữ id. kho:1 nghĩa là chỉ có trong Kho bài, không lẫn vào Luyện đề ---------- */
 const KHO2=`
-Who is giving the welcome speech tonight?|I believe it's Ms. Farah.|It was a warm welcome.|In the main hall.|"Who" cần tên người. "welcome" lặp lại từ trong câu hỏi, "main hall" trả lời cho Where.
-Who approved this purchase?|The department manager did.|To improve sales.|A new purse.|"did" thay cho "approved". "improve" và "purse" bẫy âm.
+Who is giving the welcome speech tonight?|I believe it's Ms. Farah.|It was a very warm welcome.|It's in the main hall.|"Who" cần tên người. "welcome" lặp lại từ trong câu hỏi, "main hall" trả lời cho Where.
+Who approved this purchase?|The department manager did.|It was done to improve sales.|She's carrying her new purse.|"did" thay cho "approved". "improve" và "purse" bẫy âm.
 Whose turn is it to clean the kitchen?|Let me check the schedule.|Turn left at the corner.|It's very clean.|Đáp gián tiếp: để xem lịch đã. "turn" câu hai là rẽ.
-Who's covering the front desk this afternoon?|Nobody's told me yet.|A blue cover.|It's a wooden desk.|Đáp gián tiếp: chưa ai báo cho tôi. Hai câu kia lặp từ cover và desk.
+Who's covering the front desk this afternoon?|Nobody's told me yet.|The book has a blue cover.|It's a large wooden desk.|Đáp gián tiếp: chưa ai báo cho tôi. Hai câu kia lặp từ cover và desk.
 When will the elevator be repaired?|The technician is coming tomorrow.|It's on the third floor.|I bought a new pair.|Đáp gián tiếp về thời gian: mai thợ đến. "pair" bẫy âm "repaired".
-When did you move to this apartment?|About two years ago.|By moving truck.|In a month or so.|"did" hỏi quá khứ nên "two years ago" đúng. "In a month" là tương lai.
+When did you move to this apartment?|About two years ago.|We used a moving truck.|I'm moving in a month or so.|"did" hỏi quá khứ nên "two years ago" đúng. "In a month" là tương lai.
 What time is our dinner reservation?|Seven, I think.|For four people.|I'd like the soup.|"What time" cần giờ. "For four people" trả lời cho How many.
-When are the test results coming out?|They were posted this morning.|Through that door.|It wasn't difficult.|Kết quả đã đăng sáng nay rồi, nên câu này vẫn trả lời đúng ý hỏi.
+When are the test results coming out?|They were posted this morning.|They came out through that door.|It wasn't difficult.|Kết quả đã đăng sáng nay rồi, nên câu này vẫn trả lời đúng ý hỏi.
 Where can I plug in my laptop?|There's an outlet behind the sofa.|It's a new model.|Until the battery is full.|"Where" cần vị trí: ổ cắm sau ghế sofa.
-Where is the staff picnic going to be?|Didn't you get the invitation?|I'll bring some sandwiches.|Next Saturday, I heard.|Đáp gián tiếp: trong thư mời có ghi. "Next Saturday" trả lời cho When.
-Where do you usually buy your vegetables?|From the market on Pine Street.|Twice a week.|Carrots and onions.|"Where" cần nơi chốn. "Twice a week" trả lời cho How often.
+Where is the staff picnic going to be?|Didn't you get the invitation?|I'll bring some sandwiches.|It's next Saturday, from what I heard.|Đáp gián tiếp: trong thư mời có ghi. "Next Saturday" trả lời cho When.
+Where do you usually buy your vegetables?|From the market on Pine Street.|Twice a week.|I bought carrots and some onions.|"Where" cần nơi chốn. "Twice a week" trả lời cho How often.
 Where should these boxes go?|Just leave them by the door.|They went home early.|Six of them.|Hỏi đặt hộp ở đâu: cứ để cạnh cửa. "went" bẫy từ "go".
 Why is Main Street closed?|There's a parade today.|It's close to the bank.|Around noon.|"Why" cần lý do. "close" ở đây là gần, bẫy từ "closed".
-Why did Omar leave the meeting early?|He had to catch a train.|At the end of the hall.|Yes, he left it there.|"Why" cần lý do và không đáp bằng Yes.
-Why haven't we received the samples?|Maybe the address was wrong.|A simple design.|Yes, I received a call.|Đoán lý do: có thể sai địa chỉ. "simple" bẫy âm "samples".
+Why did Omar leave the meeting early?|He had to catch a train.|It's at the end of the hall.|Yes, he left it over there.|"Why" cần lý do và không đáp bằng Yes.
+Why haven't we received the samples?|Maybe the address was wrong.|A simple design.|Yes, I received a call from them.|Đoán lý do: có thể sai địa chỉ. "simple" bẫy âm "samples".
 How do you like your new job?|It's harder than I expected.|By bus, usually.|I'd like a coffee, please.|"How do you like" hỏi cảm nhận. "By bus" trả lời cho cách đi lại.
 How much paper is left?|Only one box.|On the left side.|It's a daily paper.|Hỏi số lượng: còn một hộp. "left" câu hai là bên trái.
-How soon can you start?|The first of next month.|For three hours.|He's a fast runner.|"How soon" hỏi bao lâu nữa: từ mùng một tháng sau.
-How did the interview go?|Better than I'd hoped.|At nine thirty.|I'll go with you.|"How did ... go" hỏi diễn ra thế nào.
-How many people have signed up?|The list is on the wall.|He signed the letter.|Up to the fifth floor.|Đáp gián tiếp: danh sách ở trên tường.
+How soon can you start?|The first of next month.|It lasted for three hours.|He's a very fast runner.|"How soon" hỏi bao lâu nữa: từ mùng một tháng sau.
+How did the interview go?|Better than I'd hoped.|It starts at nine thirty.|I'll go there with you.|"How did ... go" hỏi diễn ra thế nào.
+How many people have signed up?|The list is on the wall.|He signed the letter himself.|Take it up to the fifth floor.|Đáp gián tiếp: danh sách ở trên tường.
 What's the quickest way to reach you?|Send me a text message.|It took ten minutes.|I can't reach the shelf.|"reach" là liên lạc. "reach the shelf" là với tới kệ.
-What do you do on weekends?|I usually go hiking.|I'm an engineer.|It ended last week.|Hỏi hoạt động cuối tuần. "I'm an engineer" trả lời cho nghề nghiệp.
-What kind of music does the band play?|You should hear them yourself.|On a small stage.|They won the game.|Đáp gián tiếp: bạn nên tự nghe thử.
+What do you do on weekends?|I usually go hiking.|I'm an engineer at a bank.|It ended late last week.|Hỏi hoạt động cuối tuần. "I'm an engineer" trả lời cho nghề nghiệp.
+What kind of music does the band play?|You should hear them yourself.|On a small stage.|They won the game by a single point.|Đáp gián tiếp: bạn nên tự nghe thử.
 Which of these jackets is yours?|The gray one with the hood.|Yes, it's mine.|It's cold outside.|"Which" cần chọn một cái, không đáp Yes.
-Which floor is the accounting office on?|It moved to another building.|I counted them twice.|The floor is wet.|Đáp gián tiếp: phòng đã chuyển tòa nhà. "counted" bẫy âm "accounting".
-Did the plumber fix the sink?|He's working on it now.|I think so too.|A pink one.|Chưa xong, đang làm. "pink" bẫy âm "sink".
+Which floor is the accounting office on?|It moved to another building.|I counted them twice.|Be careful, the floor is still wet.|Đáp gián tiếp: phòng đã chuyển tòa nhà. "counted" bẫy âm "accounting".
+Did the plumber fix the sink?|He's working on it now.|I think so too.|I'd prefer the pink one.|Chưa xong, đang làm. "pink" bẫy âm "sink".
 Are there any seats left near the window?|I'm afraid they're all taken.|The window is clean.|Turn left here.|"all taken" là đã có người ngồi hết.
 Have you tried the new bakery yet?|No, is it any good?|I'll try it on.|Two loaves of bread.|Chưa thử và hỏi lại. "try on" là mặc thử.
-Do you know how to use this coffee machine?|Sure, let me show you.|I used to live there.|Black, no sugar.|Biết và đề nghị chỉ cho. "used to" bẫy từ "use".
+Do you know how to use this coffee machine?|Sure, let me show you.|I used to live near there.|Black with no sugar, please.|Biết và đề nghị chỉ cho. "used to" bẫy từ "use".
 Is this the line for tickets?|No, it's for coat check.|It's online now.|They're ten dollars each.|"line" là hàng người đang xếp. "online" bẫy âm.
-Will Mr. Costa be joining us for lunch?|He has a client visit at noon.|The lunch was delicious.|Yes, he joined last year.|Đáp gián tiếp: trưa anh ấy bận gặp khách nên không đến.
+Will Mr. Costa be joining us for lunch?|He has a client visit at noon.|The lunch was delicious, thank you.|Yes, he joined last year.|Đáp gián tiếp: trưa anh ấy bận gặp khách nên không đến.
 Could you turn the music down a little?|Sorry, I didn't know it was so loud.|Turn right at the light.|I sat down already.|Xin lỗi vì mở to, tức là đồng ý vặn nhỏ.
-Would you mind sharing a table?|Not at all, have a seat.|I shared the news.|It's made of wood.|"Would you mind" đồng ý bằng "Not at all".
-Why don't you take the afternoon off?|I might do that, thanks.|Because I was busy.|The light is off.|"Why don't you" là lời khuyên, không phải hỏi lý do.
+Would you mind sharing a table?|Not at all, have a seat.|I shared the good news with them.|It's made of very heavy wood.|"Would you mind" đồng ý bằng "Not at all".
+Why don't you take the afternoon off?|I might do that, thanks.|Because I was busy last week.|The light in here is off.|"Why don't you" là lời khuyên, không phải hỏi lý do.
 Can I get you something to drink?|Just some water, please.|I can drive you.|Yes, you got it.|Lời mời: xin một ly nước. Hai câu kia lặp từ can và get.
-Should we take the stairs or the elevator?|It's only one floor up.|Yes, we should.|I'll take a photo.|Câu lựa chọn không đáp Yes. "Only one floor" ngụ ý đi bộ.
+Should we take the stairs or the elevator?|It's only one floor up.|Yes, we should.|I'll take a photo of them all.|Câu lựa chọn không đáp Yes. "Only one floor" ngụ ý đi bộ.
 Do you want the invoice printed or sent by e-mail?|E-mail is fine.|Yes, I do.|The voice is clear.|Chọn một trong hai. "voice" bẫy âm "invoice".
 The train leaves from platform two, doesn't it?|No, it was changed to platform five.|She leaves at noon.|A return ticket, please.|Câu hỏi đuôi: đính chính đường ray số năm.
-You haven't seen my umbrella, have you?|There's one by the entrance.|It rained all day.|I've seen that movie.|Chỉ chỗ có chiếc ô. "seen" bị lặp ở câu cuối.
+You haven't seen my umbrella, have you?|There's one by the entrance.|It rained all day.|I've already seen that movie.|Chỉ chỗ có chiếc ô. "seen" bị lặp ở câu cuối.
 The copier on the second floor is making a strange noise.|I'll call the repair service.|I'd like two copies.|The boys are upstairs.|Câu trần thuật nêu vấn đề: đáp bằng cách giải quyết.
-Our flight has been moved to gate twelve.|Then we'd better hurry.|I moved last month.|Twelve dollars each.|Đổi cổng nên phải nhanh lên.
-I think we should hire another driver.|We don't have the budget for that.|A higher price.|I drive to work.|Phản hồi ý kiến: không đủ ngân sách. "higher" bẫy âm "hire".`;
+Our flight has been moved to gate twelve.|Then we'd better hurry.|I moved to a new flat last month.|They're twelve dollars each.|Đổi cổng nên phải nhanh lên.
+I think we should hire another driver.|We don't have the budget for that.|A higher price.|I drive to work with my sister every day.|Phản hồi ý kiến: không đủ ngân sách. "higher" bẫy âm "hire".`;
 rowsOf(KHO2).forEach((a,i)=>{const u={id:`k2-${i+1}`,part:2,kho:1,ask:a[0],qs:[{q:"Chọn câu đáp phù hợp nhất",o:a.slice(1,4),e:a[4],tag:"Hỏi đáp"}]};UNITS.push(u);prep(u)});
 
 [
@@ -420,15 +420,15 @@ Our school will hold a Career Day on Friday, November 21. We are inviting people
 
 /* ---------- Đợt 2 ---------- */
 rowsOf(`
-Who's going to train the new cashier?|Marta said she would.|The train is late.|At the cash desk.|"Who" cần người. "train" câu hỏi là đào tạo, câu sai là tàu hỏa.
+Who's going to train the new cashier?|Marta said she would.|The train is late again.|She's at the cash desk.|"Who" cần người. "train" câu hỏi là đào tạo, câu sai là tàu hỏa.
 Who took notes at yesterday's meeting?|I did, would you like a copy?|It took two hours.|In the notebook.|"I did" = tôi ghi. "took" và "note" bị lặp ở câu sai.
-Whose phone keeps ringing?|It must be Daniel's.|A gold ring.|I'll keep it.|"Whose" cần chủ sở hữu: Daniel's.
+Whose phone keeps ringing?|It must be Daniel's.|It's a plain gold ring.|I'll keep it for you.|"Whose" cần chủ sở hữu: Daniel's.
 Who can I ask about parking permits?|The security desk downstairs.|In the parking lot.|Yes, you can.|Đáp bằng nơi phụ trách. "Who" không trả lời Yes.
 When does your lease end?|Not until next March.|At least three rooms.|To the end of the road.|"Not until" + thời gian. "least" bẫy âm "lease".
-When should I water these plants?|The instructions are on the pot.|Some cold water, please.|They're tall plants.|Đáp gián tiếp: hướng dẫn ghi trên chậu.
-When was this photograph taken?|During our trip to Peru.|By my brother.|I'll take two.|"When" cần thời điểm. "By my brother" trả lời cho Who.
+When should I water these plants?|The instructions are on the pot.|I'd like some cold water with ice, please.|They're tall plants.|Đáp gián tiếp: hướng dẫn ghi trên chậu.
+When was this photograph taken?|During our trip to Peru.|It was taken by my brother.|I'll take two of them, please.|"When" cần thời điểm. "By my brother" trả lời cho Who.
 Where can I exchange this shirt?|Go to the counter near the elevator.|It doesn't fit me.|Because it's too small.|"Where" cần địa điểm.
-Where did Ms. Cole park?|I think she came by taxi today.|A lovely park.|At half past nine.|Đáp gián tiếp: hôm nay cô ấy đi taxi, không lái xe.
+Where did Ms. Cole park?|I think she came by taxi today.|It's a lovely park with a small lake.|At half past nine.|Đáp gián tiếp: hôm nay cô ấy đi taxi, không lái xe.
 Where will the new sign be hung?|Above the main entrance.|I signed it already.|Next Wednesday morning.|"sign" là biển hiệu. "signed" là đã ký.
 Why are all the lights off?|We're saving energy at lunchtime.|Turn right at the light.|It's very light.|"Why" cần lý do.
 Why didn't you answer my call?|I was driving.|The answer is seven.|I'll call a taxi.|Lý do: lúc đó đang lái xe.
@@ -436,16 +436,16 @@ Why was the picnic moved indoors?|Have you seen the sky?|The door is open.|We mo
 How do I get a visitor's badge?|Show your ID at the reception desk.|It's a red badge.|About twenty visitors.|"How do I" hỏi cách làm.
 How long will the repairs take?|The mechanic hasn't told me.|I'll take the blue one.|It's two meters long.|Đáp "chưa biết". "two meters long" là chiều dài, không phải thời gian.
 How often do the buses run on Sundays?|Once an hour.|He runs every day.|For six dollars.|"How often" cần tần suất.
-How did you hear about this job?|From a friend who works here.|I can't hear you.|It's a full-time job.|Hỏi nguồn thông tin: từ một người bạn.
+How did you hear about this job?|From a friend who works here.|I can't hear you.|It's a full-time job in an office.|Hỏi nguồn thông tin: từ một người bạn.
 What's in this package?|Probably the lamp I ordered.|It's quite heavy.|I'll pack tomorrow.|Hỏi bên trong có gì.
 What should I wear to the dinner?|Something formal would be best.|The chicken, I think.|I'm not hungry.|Hỏi trang phục, không hỏi món ăn.
-Which team won the design contest?|They'll announce it tonight.|Ten people on each team.|I like the design.|Đáp gián tiếp: tối nay mới công bố.
+Which team won the design contest?|They'll announce it tonight.|Ten people on each team.|I like the design of the new team shirt.|Đáp gián tiếp: tối nay mới công bố.
 Has the rent gone up this year?|Yes, by five percent.|I went up the stairs.|A two-bedroom apartment.|"by five percent" = tăng năm phần trăm.
 Do you have time to review this report?|I'm free after lunch.|A clear view.|The newspaper reporter.|Đáp gián tiếp: sau bữa trưa tôi rảnh.
 Isn't the pharmacy closed by now?|It stays open all night.|Close the window, please.|The farm is far away.|Câu hỏi phủ định, đáp: mở suốt đêm, tức là chưa đóng.
 Could you water my garden while I'm away?|I'd be happy to.|It's a beautiful garden.|The hotel has a pool.|Đồng ý lời nhờ: "I'd be happy to".
 Would you like to try our dessert?|I'm too full, thank you.|I tried to call you.|In the desert.|Từ chối lịch sự. "desert" (sa mạc) bẫy âm "dessert".
-Why don't I carry one of those boxes?|That would be a big help.|Because they're heavy.|He doesn't care.|"Why don't I" là lời đề nghị giúp. "care" bẫy âm "carry".
+Why don't I carry one of those boxes?|That would be a big help.|Because they're very heavy.|He doesn't care about that.|"Why don't I" là lời đề nghị giúp. "care" bẫy âm "carry".
 Should I print the tickets, or can I show them on my phone?|Either is fine.|Yes, you should.|The printer is new.|Câu lựa chọn: "Either is fine" = cách nào cũng được.
 Is the workshop in the morning or the afternoon?|It lasts all day.|Yes, in the workshop.|I shop online.|Không chọn cái nào mà cho biết kéo dài cả ngày.
 You've been to this restaurant before, haven't you?|A few times, actually.|I haven't eaten yet.|The rest is for you.|Câu hỏi đuôi: đã đến vài lần. "rest" bẫy âm "restaurant".

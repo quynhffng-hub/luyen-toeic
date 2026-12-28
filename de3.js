@@ -9,7 +9,7 @@ What time does the train leave?|In ten minutes.|From platform two.|To the airpor
 Who made this soup?|My brother did.|It's very hot.|With tomatoes.|"Who" cần tên người.
 Do you want some help with those bags?|Yes, please.|They're in the closet.|He's helpful.|Nhận lời giúp: "Yes, please".
 How much is this notebook?|Three dollars.|Two hundred pages.|It's on the table.|"How much" hỏi giá.
-Why are you leaving so early?|I have a doctor's appointment.|At half past two.|The left side.|"Why" cần lý do. "left" bẫy với "leaving".
+Why are you leaving so early?|I have a doctor's appointment.|At half past two.|It's the door on the left side.|"Why" cần lý do. "left" bẫy với "leaving".
 Which room is the class in?|Room twelve.|It's a glass door.|At ten o'clock.|"Which room" cần tên phòng. "glass" bẫy âm "class".
 Is Mr. Bell in his office?|No, he's at lunch.|It's a nice office.|Yes, I rang the bell.|Hỏi có mặt hay không. "bell" lặp lại tên riêng để bẫy.
 Can you turn down the music?|Sorry, is it too loud?|Turn right at the corner.|I like that song, too.|Lời nhờ: xin lỗi và chuẩn bị vặn nhỏ. "turn" bẫy nghĩa "rẽ".
@@ -267,14 +267,14 @@ qs:[["What is true about the Basic plan?",["It cannot be used on weekends","It i
 p1:[["meeting","A chart is displayed on a board.","A woman is closing the curtains.","A laptop is being put into a bag.","People are shaking hands across a table.","Biểu đồ cột đang hiện trên bảng. Laptop để trên bàn, không ai đang cất."],
 ["airport","An airplane can be seen through a window.","Passengers are getting off an airplane.","A woman is packing a suitcase.","The travelers are seated in a row.","Nhìn qua cửa sổ thấy một chiếc máy bay. Các hành khách đang đứng."],
 ["busstop","A woman is holding an umbrella.","People are getting into a taxi.","A bench is being painted.","A man is hanging up his coat.","Người phụ nữ cầm ô màu hồng đứng dưới mưa."]],
-p2:`Who's going to tell the staff about the pay cut?|I was hoping you would.|A smaller amount.|At the staff entrance.|Đáp khéo: mong người hỏi làm việc đó.
-Has the board made up its mind yet?|They're meeting as we speak.|The wooden one.|Mine is upstairs.|Chưa: họ đang họp ngay lúc này. "mine" bẫy âm "mind".
-Why isn't the new menu on the Web site?|Didn't Hugo upload it?|Two main dishes.|It's a nice sight.|Đáp bằng câu hỏi ngược tỏ ý ngạc nhiên. "sight" đồng âm "site".
-Shall we go over the contract once more?|I think we've covered everything.|She's over there.|A new contractor.|Từ chối khéo: đã xem hết rồi. "go over" = xem lại.
+p2:`Who's going to tell the staff about the pay cut?|I was hoping you would.|It was a smaller amount.|They're at the staff entrance.|Đáp khéo: mong người hỏi làm việc đó.
+Has the board made up its mind yet?|They're meeting as we speak.|I'd like the wooden one, please.|Mine is upstairs.|Chưa: họ đang họp ngay lúc này. "mine" bẫy âm "mind".
+Why isn't the new menu on the Web site?|Didn't Hugo upload it?|There are two main dishes.|It's a beautiful sight, isn't it?|Đáp bằng câu hỏi ngược tỏ ý ngạc nhiên. "sight" đồng âm "site".
+Shall we go over the contract once more?|I think we've covered everything.|She's over there by the front door.|A new contractor.|Từ chối khéo: đã xem hết rồi. "go over" = xem lại.
 How far along is the renovation?|The walls are up, at least.|About five kilometers.|A long hallway.|"How far along" hỏi tiến độ, không hỏi khoảng cách.
-You're not taking the job in Lyon, are you?|My family wouldn't hear of it.|It's a job for two people.|The train takes an hour.|Không nhận: gia đình nhất định không chịu.
-What if the caterer cancels again?|There's a deli across the street.|I can sell it for you.|On page eight.|Đưa ra phương án dự phòng. "sell" bẫy âm "cancels".
-Do you want the good news or the bad news?|Get the worst over with.|Yes, I read the news.|That's good to hear.|Câu lựa chọn: muốn nghe tin xấu trước cho xong.
+You're not taking the job in Lyon, are you?|My family wouldn't hear of it.|It's a job for at least two people.|The train takes about two hours.|Không nhận: gia đình nhất định không chịu.
+What if the caterer cancels again?|There's a deli across the street.|I can sell it for you at a good price.|On page eight.|Đưa ra phương án dự phòng. "sell" bẫy âm "cancels".
+Do you want the good news or the bad news?|Get the worst over with.|Yes, I read the news online.|That's very good to hear, thanks.|Câu lựa chọn: muốn nghe tin xấu trước cho xong.
 I thought the deadline was the fifteenth.|It was, until this morning.|A fifty-dollar fine.|Along the fence line.|Hạn vừa bị đổi sáng nay. "fifty" bẫy âm "fifteenth".
 Would it help if I spoke to the landlord?|It couldn't hurt.|On the land by the river.|He speaks loudly.|"It couldn't hurt" = cứ thử, không mất gì.`,
 talks:[

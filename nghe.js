@@ -104,9 +104,9 @@ Who should sign this form?|Your supervisor.|By Friday at noon.|A new sign.|Hỏi
 Whose car is blocking the gate?|Let me ask around.|It's a blue car.|The gate is locked.|Đáp gián tiếp: để tôi đi hỏi thử, tức là chưa biết của ai.
 Who's responsible for updating the calendar?|That changed last week.|A calendar for next year.|Yes, I'm responsible.|Đáp gián tiếp: việc đó vừa đổi người tuần trước. Câu hỏi Who không trả lời bằng Yes.
 When does the farmers' market start?|As soon as the road is closed.|Fresh vegetables and fruit.|It's right next to the city park.|"As soon as..." cho biết thời điểm: ngay khi đường được chặn lại.
-When will the painters be finished?|They've hardly begun.|A lighter color.|In the living room.|Đáp gián tiếp: họ mới chỉ bắt đầu, nên còn lâu mới xong.
+When will the painters be finished?|They've hardly begun.|I'd like a lighter color.|They're in the living room.|Đáp gián tiếp: họ mới chỉ bắt đầu, nên còn lâu mới xong.
 When did you last have your eyes checked?|About two years ago.|At the check-in desk.|They're brown.|Hỏi lần gần nhất: khoảng hai năm trước. "check-in" bẫy từ "checked".
-When is the next shuttle to the airport?|You've just missed one.|Terminal B.|It's a short flight.|Đáp gián tiếp: bạn vừa lỡ một chuyến, tức là phải đợi thêm.
+When is the next shuttle to the airport?|You've just missed one.|It leaves from Terminal B.|It's only a short flight.|Đáp gián tiếp: bạn vừa lỡ một chuyến, tức là phải đợi thêm.
 Where do we keep the visitors' badges?|In the top drawer.|About fifteen visitors.|You can keep it.|Hỏi nơi cất: ngăn kéo trên cùng. "keep" bị lặp lại với nghĩa khác.
 Where did you hear about this apartment?|A friend used to live here.|It has two bedrooms and a balcony.|I can hear you well.|Đáp gián tiếp: bạn tôi từng ở đây, tức là biết qua bạn.
 Where's the nearest gas station?|There isn't one for miles.|She's waiting at the train station.|It's quite expensive.|Đáp: nhiều dặm nữa cũng không có. "station" bẫy từ.
@@ -117,7 +117,7 @@ Why aren't the sprinklers working?|The city turned off the water.|In the garden 
 Why was the conference held online this year?|To save on travel costs.|About two hundred people.|Hold the line, please.|"To + động từ" nêu mục đích: tiết kiệm chi phí đi lại.
 How do I get reimbursed for the train ticket?|Give the receipt to Paula.|Platform six.|It was a comfortable trip.|Hỏi cách làm: đưa hóa đơn cho Paula.
 How many pages is the new manual?|It hasn't been printed yet.|The answer is on page nine.|A user manual.|Đáp gián tiếp: chưa in nên chưa biết số trang.
-How long is the lunch break?|Usually forty-five minutes.|At a quarter to one.|It broke this morning.|"How long" hỏi khoảng thời gian, không hỏi giờ. "broke" bẫy âm "break".
+How long is the lunch break?|Usually forty-five minutes.|It starts at a quarter to one.|It broke this morning.|"How long" hỏi khoảng thời gian, không hỏi giờ. "broke" bẫy âm "break".
 How did you get here so quickly?|There was no traffic.|Here you are.|It'll be ready by next week.|Đáp gián tiếp: đường không đông xe nên đến nhanh.
 How often is this machine cleaned?|After every use.|It's very clean.|With warm water.|Hỏi tần suất: sau mỗi lần dùng. "With warm water" trả lời cho câu hỏi bằng gì.
 What's the password for the guest network?|It's written on that card.|Our guests arrive at six.|I work with a large network.|Đáp: ghi trên tấm thẻ kia.
@@ -134,7 +134,7 @@ Is it too late to change my order?|The kitchen has already started on it.|No, it
 Didn't we already pay this bill?|No, that was last month's.|Bill is on vacation until Monday.|At the cash machine.|Câu hỏi phủ định: chưa, đó là hóa đơn tháng trước. "Bill" còn là tên người.
 Could you show me how the scanner works?|Sure, give me two minutes.|He works downstairs.|The show starts at eight.|Nhận lời giúp: được, chờ tôi hai phút.
 Would you like me to call you a taxi?|My brother's picking me up.|I called him yesterday.|The tax is already included.|Từ chối gián tiếp: anh tôi đến đón. "tax" bẫy âm "taxi".
-Shall we put the sofa by the window?|The sun might damage it.|I'll close the window.|It seats three people.|Không đồng ý một cách gián tiếp: nắng có thể làm hỏng ghế.
+Shall we put the sofa by the window?|The sun might damage it.|I'll close the window for you.|It seats three or four people.|Không đồng ý một cách gián tiếp: nắng có thể làm hỏng ghế.
 Would you prefer an aisle seat or a window seat?|Whichever is closer to the front.|Yes, I would like that very much.|Please be seated.|Câu lựa chọn: ghế nào gần phía trước hơn. Không trả lời bằng Yes.
 Is the package going to Lima or to Santiago?|Check the label.|It's quite heavy.|Yes, it's going well.|Đáp gián tiếp: hãy xem nhãn trên gói hàng.
 You're coming to the farewell lunch, aren't you?|I wouldn't miss it.|He came by train.|It was delicious.|"I wouldn't miss it" = nhất định tôi sẽ đến.

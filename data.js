@@ -138,25 +138,25 @@ instead of|/ɪnˈsted əv/|prep|thay vì (+ V-ing / danh từ)|I take the bus in
 
 // Part 2: câu hỏi | đúng | sai | sai | giải thích
 const P2 = `
-Where is the quarterly report kept?|In the cabinet by the window.|Every three months.|Yes, I reported it.|Hỏi "Where" nên cần nơi chốn. "Every three months" bẫy nghĩa của quarterly, "reported" bẫy âm.
+Where is the quarterly report kept?|In the cabinet by the window.|It comes out every three months.|Yes, I reported it to the police last night.|Hỏi "Where" nên cần nơi chốn. "Every three months" bẫy nghĩa của quarterly, "reported" bẫy âm.
 When does the training session begin?|Right after lunch.|In the main hall.|The train was late.|Hỏi "When" nên cần thời gian. "train" là bẫy âm giống "training".
 Who is in charge of the new project?|Ms. Alvarez is.|It's free of charge.|By next Friday.|Hỏi "Who" nên cần người. "free of charge" lặp từ "charge" với nghĩa khác.
-Why was the flight delayed?|Because of the heavy fog.|At gate twelve.|Yes, a direct flight.|Hỏi "Why" nên cần lý do. Câu hỏi Wh- không trả lời bằng Yes/No.
+Why was the flight delayed?|Because of the heavy fog.|At gate twelve.|Yes, it's a direct flight to Rome.|Hỏi "Why" nên cần lý do. Câu hỏi Wh- không trả lời bằng Yes/No.
 How often do you visit the Osaka office?|About twice a year.|By train, usually.|It's on the fifth floor.|"How often" hỏi tần suất. "By train" chỉ hợp với "How".
 Would you like coffee or tea?|Tea, please.|Yes, I made a copy.|He likes it very much.|Câu hỏi lựa chọn: chọn một trong hai. "copy" bẫy âm "coffee".
-Haven't you finished the presentation yet?|I just need one more hour.|It was a nice present.|To the board members.|Trả lời gián tiếp: cần thêm một giờ, nghĩa là chưa xong.
+Haven't you finished the presentation yet?|I just need one more hour.|It was a nice present.|To all of the board members.|Trả lời gián tiếp: cần thêm một giờ, nghĩa là chưa xong.
 You've met our new accountant, haven't you?|Yes, at the staff lunch.|The account is closed.|A discount of ten percent.|Câu hỏi đuôi xác nhận: "Yes" kèm thông tin phù hợp. "account" và "discount" là bẫy âm.
 Could you help me move these boxes?|Sure, where do they go?|We moved last year.|The box office is closed.|Câu nhờ vả: đồng ý rồi hỏi lại là cách đáp tự nhiên.
 How much did the repairs cost?|I haven't seen the bill yet.|A pair of gloves.|It took three days.|Trả lời gián tiếp "chưa thấy hóa đơn". "It took three days" đáp cho "How long".
-Which printer should I use?|The one next to the elevator.|I printed ten copies.|Yes, you should.|"Which" cần chỉ ra một cái cụ thể: "The one...".
+Which printer should I use?|The one next to the elevator.|I printed ten copies of the report yesterday.|Yes, you should.|"Which" cần chỉ ra một cái cụ thể: "The one...".
 Why don't we take a short break?|That sounds like a good idea.|Because it's broken.|No, I didn't take it.|"Why don't we" là lời đề nghị, không phải hỏi lý do.
-The air conditioner isn't working.|I'll call the maintenance team.|He works on weekends.|The weather forecast.|Câu trần thuật nêu vấn đề: đáp hợp lý là đưa ra cách giải quyết.
-Do you know where Mr. Tanaka is?|He's in a meeting until three.|Yes, I know the way.|It's a new wear collection.|Câu hỏi gián tiếp: trọng tâm là "where". Đang họp cho biết ông ấy ở đâu.
+The air conditioner isn't working.|I'll call the maintenance team.|He works on weekends.|The weather forecast says it will rain.|Câu trần thuật nêu vấn đề: đáp hợp lý là đưa ra cách giải quyết.
+Do you know where Mr. Tanaka is?|He's in a meeting until three.|Yes, I know the way to the station.|It's a new wear collection for summer.|Câu hỏi gián tiếp: trọng tâm là "where". Đang họp cho biết ông ấy ở đâu.
 What's the fastest way to the airport?|Take the express train.|A two-hour flight.|No, it's not very fast.|Hỏi cách đi: "Take the express train". "flight" chỉ là từ liên quan.
 Should I send the contract by e-mail or by post?|Either is fine with me.|I posted it on the wall.|The contact list.|"Either is fine": cách nào cũng được, đáp án hay gặp cho câu hỏi lựa chọn.
 Has the shipment from Berlin arrived?|Let me check with the warehouse.|She arrived at the hotel.|A shipping company.|Trả lời gián tiếp: để tôi hỏi kho.
-Whose jacket is this?|I think it's Daniel's.|It's made of wool.|In the closet.|"Whose" hỏi chủ sở hữu nên cần sở hữu cách.
-How long have you worked here?|Since the store opened.|It's two meters long.|About ten kilometers.|"How long" hỏi khoảng thời gian: "Since..." phù hợp.
+Whose jacket is this?|I think it's Daniel's.|It's made of wool and cotton.|In the closet.|"Whose" hỏi chủ sở hữu nên cần sở hữu cách.
+How long have you worked here?|Since the store opened.|It's about two meters long.|About ten kilometers from here.|"How long" hỏi khoảng thời gian: "Since..." phù hợp.
 Isn't the library open on Sundays?|Only during the exam period.|A book about history.|Next to the library.|Trả lời gián tiếp: chỉ mở Chủ nhật vào mùa thi.`;
 
 // Part 3 & 4: script = [người nói, lời]; câu hỏi không phụ thuộc giọng nam/nữ

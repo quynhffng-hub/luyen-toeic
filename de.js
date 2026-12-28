@@ -6,12 +6,12 @@ p1:[["meeting","Some people are seated at a table.","A woman is handing out pape
 ["park","A man is seated next to a dog.","A woman is resting under a tree.","Some people are sitting around a table.","A bicycle is leaning against a bench.","Người đàn ông ngồi trên ghế, con chó ở bên cạnh. Chiếc xe đạp đang được đạp, không dựa vào ghế."],
 ["library","The shelves are filled with books.","A lamp is being carried to a table.","Someone is choosing books from a cart.","A woman is writing on a board.","Các kệ đầy sách. Câu có \"is being carried\" cần người đang bê đèn."]],
 p2:`When does the post office close?|At five thirty.|On Baker Street.|Yes, it's very close.|"When" hỏi thời gian. "close" (gần) bẫy cùng mặt chữ với động từ close.
-Who's going to pick up the visitors?|Anita said she would.|At the airport.|Three of them.|"Who" cần tên người.
+Who's going to pick up the visitors?|Anita said she would.|At the airport at noon.|There are three of them.|"Who" cần tên người.
 Where did you put the scissors?|In the top drawer.|To cut some paper.|Yes, I did.|"Where" hỏi nơi chốn, không trả lời Yes/No.
 Would you like some more tea?|No, thank you.|He likes it.|At the tea shop.|Lời mời: từ chối lịch sự bằng "No, thank you".
 How many copies do you need?|About thirty.|Black and white.|Yes, I need it.|"How many" hỏi số lượng.
 Is there a bank near here?|There's one on the next corner.|I'll pay in cash.|You're welcome.|"one" thay cho "a bank". "cash" chỉ liên quan về chủ đề.
-Why is the window open?|It was getting hot in here.|At the end of the hall.|No, just the door.|"Why" cần lý do: trong phòng nóng.
+Why is the window open?|It was getting hot in here.|It's at the end of the long hall.|No, just the door.|"Why" cần lý do: trong phòng nóng.
 Should we eat inside or outside?|Let's sit outside.|Yes, I did.|It was delicious.|Câu lựa chọn: chọn một trong hai, không trả lời Yes/No.
 You've met Mr. Cole, haven't you?|Yes, at last year's party.|It's rather cold.|He'll meet you there.|Câu hỏi đuôi: đã gặp ở bữa tiệc năm ngoái. "cold" bẫy âm "Cole".
 Can you help me move this table?|Sure, just a second.|A table for four.|They moved to Boston.|Lời nhờ: đồng ý bằng "Sure".`,
@@ -130,14 +130,14 @@ qs:[["How long are the courses?",["Eight weeks","Six weeks","Ten weeks","One yea
 p1:[["cafe","Some lamps are hanging above a counter.","Customers are seated at a table.","A worker is putting on an apron.","A woman is looking for something in her bag.","Ba chiếc đèn treo phía trên quầy. Nhân viên đang mặc sẵn tạp dề, còn \"putting on\" là đang mặc vào."],
 ["truck","One of the men is bending over some boxes.","The men are getting into a truck.","Some boxes are being weighed.","A truck is parked inside a garage.","Người bên trái đang cúi xuống chỗ các thùng hàng."],
 ["diner","There are flowers on the tables.","Some chairs are stacked against a wall.","A picture is being hung on a wall.","Plates are being cleared from a table.","Mỗi bàn có một lọ hoa. Tranh đã treo sẵn, không ai đang treo."]],
-p2:`What time should I arrive for the interview?|Ten minutes early would be best.|It went very well.|In the main office.|"What time" được trả lời bằng cách nói tương đối: sớm mười phút.
-Why hasn't the heating been fixed?|The repair person comes tomorrow.|It's fixed to the wall.|A warm coat.|Lý do chưa sửa: ngày mai thợ mới đến. "fixed to" là gắn vào.
+p2:`What time should I arrive for the interview?|Ten minutes early would be best.|It went very well, thank you for asking.|In the main office.|"What time" được trả lời bằng cách nói tương đối: sớm mười phút.
+Why hasn't the heating been fixed?|The repair person comes tomorrow.|It's fixed to the wall next to the door.|A warm coat.|Lý do chưa sửa: ngày mai thợ mới đến. "fixed to" là gắn vào.
 Didn't you order the salad?|No, I asked for the soup.|In alphabetical order.|The kitchen is over there.|Câu hỏi phủ định, trả lời như câu thường: No = không gọi salad.
-Could you send me the address?|I'll text it to you now.|That's a nice dress.|About five kilometers.|Lời nhờ được đồng ý gián tiếp. "dress" bẫy âm "address".
+Could you send me the address?|I'll text it to you now.|That's a very nice dress, too.|It's about five kilometers away.|Lời nhờ được đồng ý gián tiếp. "dress" bẫy âm "address".
 Who approved these expenses?|It was the finance director.|They're too expensive.|Last Wednesday.|"Who" cần chức danh hoặc tên. "expensive" bẫy âm "expenses".
-How long have you lived in this city?|Since I finished school.|About ten kilometers.|It's a lively place.|"How long" hỏi khoảng thời gian, đáp bằng "since".
+How long have you lived in this city?|Since I finished school.|It's about ten kilometers long.|It's a very lively little place.|"How long" hỏi khoảng thời gian, đáp bằng "since".
 Do you want to drive, or shall I?|I'm happy to drive.|On the left side.|A long way.|Câu lựa chọn: tôi lái cũng được.
-The elevator isn't working again.|I'll take the stairs, then.|He works on Mondays.|It's on the eighth floor.|Câu trần thuật nêu vấn đề, đáp bằng cách giải quyết.
+The elevator isn't working again.|I'll take the stairs, then.|He only works on Mondays and Fridays.|It's on the eighth floor.|Câu trần thuật nêu vấn đề, đáp bằng cách giải quyết.
 Where can I leave my coat?|There's a closet by the door.|It's quite cold today.|He left an hour ago.|"Where" cần nơi chốn. "left" bẫy với "leave".
 Isn't the store open on Sundays?|Only until noon.|I've already opened it.|Some new shoes.|Có mở, nhưng chỉ đến trưa. Từ "Yes" được lược đi.`,
 talks:[
@@ -255,14 +255,14 @@ p1:[["busstop","A man is reading under a shelter.","Passengers are boarding a bu
 ["harbor","A lighthouse overlooks the water.","Some boats are being loaded with goods.","People are fishing from a dock.","Passengers are walking along a pier.","Tranh không có người, nên loại ngay các câu nhắc đến người hoặc việc đang được làm."],
 ["airport","Each of the travelers has a suitcase.","A suitcase is being placed on a scale.","The travelers are sitting in a waiting area.","A worker is cleaning a window.","Ba hành khách, mỗi người một vali."]],
 p2:`When will the budget be announced?|We're still waiting for the final numbers.|In the conference room.|It was a small budget.|Đáp gián tiếp: chưa có số cuối nên chưa biết ngày.
-Who's leading the workshop this afternoon?|Haven't you seen the e-mail?|It leads to the lobby.|About two hours.|Đáp bằng câu hỏi ngược: thông tin có trong email.
+Who's leading the workshop this afternoon?|Haven't you seen the e-mail?|It leads to the lobby downstairs.|It takes about two hours in all.|Đáp bằng câu hỏi ngược: thông tin có trong email.
 How did the client like the design?|She wants to see one more version.|By express mail.|I'd like that, too.|Ý là khách chưa hoàn toàn hài lòng.
-Why don't we share a taxi?|My wife is picking me up.|Because of the traffic.|A fair price.|"Why don't we" là lời rủ, không hỏi lý do. Đáp án từ chối gián tiếp.
-Haven't the new chairs arrived yet?|They're still at the warehouse.|Please have a seat.|There are six of us.|Chưa đến: vẫn còn ở kho. "have a seat" bẫy chủ đề ghế.
+Why don't we share a taxi?|My wife is picking me up.|Because of all the traffic.|That was a fair price for a taxi.|"Why don't we" là lời rủ, không hỏi lý do. Đáp án từ chối gián tiếp.
+Haven't the new chairs arrived yet?|They're still at the warehouse.|Please have a seat.|There are six of us in the family.|Chưa đến: vẫn còn ở kho. "have a seat" bẫy chủ đề ghế.
 Would you rather present first or last?|Whichever you prefer.|It was a lovely present.|Yes, I would.|Để người kia chọn. "present" ở đáp án sai là món quà.
 Where's the nearest place to charge my phone?|You can borrow my cable.|There's no charge for that.|It rang twice.|Không chỉ chỗ mà đề nghị cho mượn dây. "charge" bẫy nghĩa "phí".
-We should replace the lobby carpet.|It is looking rather old.|He parked the car.|In second place.|Đồng tình với đề xuất. "car" và "place" bẫy âm.
-You don't need the projector today, do you?|No, go ahead and take it.|The project is finished.|On a big screen.|Hiểu ý người hỏi muốn mượn máy chiếu. "project" bẫy âm.
+We should replace the lobby carpet.|It is looking rather old.|He parked the car near the lobby.|In second place.|Đồng tình với đề xuất. "car" và "place" bẫy âm.
+You don't need the projector today, do you?|No, go ahead and take it.|The project is finished at last.|We watched it on a big screen.|Hiểu ý người hỏi muốn mượn máy chiếu. "project" bẫy âm.
 What's the quickest way to reach Ms. Ortega?|She usually answers her cell.|It's out of my reach.|A quick lunch.|"reach" ở đây là liên lạc với ai.`,
 talks:[
 {part:3,title:"Ba người chuẩn bị gian hàng",script:[

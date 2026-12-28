@@ -4,14 +4,14 @@ Object.assign(EXAMS,{
 p1:[["shoes","Some boxes have been stacked on the floor.","A woman is paying for some shoes.","A man is standing behind a counter.","Some shoes are being put into a bag.","Các hộp giày xếp chồng trên sàn. Người bán đang quỳ, chưa ai trả tiền."],
 ["gas","A woman is wiping a car window.","A man is looking under the hood of a car.","A tire is being changed.","Some cars are waiting in line.","Người phụ nữ lau kính trước. \"wipe\" = lau. Chỉ có một chiếc xe."],
 ["bakery","Loaves of bread are arranged on shelves.","A man is slicing some bread.","Some eggs are being broken into a bowl.","Some customers are standing at a counter.","Bánh mì xếp trên hai kệ. Người đàn ông lấy khay khỏi lò, không cắt bánh."]],
-p2:`When will the new tables be delivered?|Not before Thursday.|To the third floor.|Four chairs each.|"Not before Thursday" = sớm nhất là thứ Năm.
-Who approved this design?|You'd have to ask Farida.|It was a sign.|Blue and gray.|Không biết rõ nên chỉ sang người khác. "sign" bẫy âm "design".
+p2:`When will the new tables be delivered?|Not before Thursday.|To the third floor, please.|There are four chairs each.|"Not before Thursday" = sớm nhất là thứ Năm.
+Who approved this design?|You'd have to ask Farida.|It was a sign on the front door.|Blue and gray.|Không biết rõ nên chỉ sang người khác. "sign" bẫy âm "design".
 Why don't we take the stairs?|Good idea, the elevator is so slow.|Because I took them.|Just two pairs.|"Why don't we" là lời rủ, không hỏi lý do. "pairs" bẫy âm "stairs".
 Has the plumber come yet?|He's in the basement now.|A new number.|Yes, they're comfortable.|Đã đến: đang ở tầng hầm.
-Is there somewhere to hang my coat?|There are hooks behind the door.|At about seven.|It's quite cold.|Hỏi chỗ treo áo. "hooks" = móc treo.
+Is there somewhere to hang my coat?|There are hooks behind the door.|It closes at about seven in the evening.|It's quite cold.|Hỏi chỗ treo áo. "hooks" = móc treo.
 Should I print the report or just e-mail it?|The manager likes to have it on paper.|Yes, that's the one.|I reported it yesterday.|Đáp gián tiếp: sếp thích bản giấy, tức là nên in.
 You ordered lunch for everyone, didn't you?|Oh no, was that today?|It's a long table.|In alphabetical order.|Đáp bằng câu hỏi ngược: quên mất. "order" bẫy nghĩa khác.
-How was the training session?|I learned more than I expected.|Every other Monday.|At the train station.|"How was" hỏi cảm nhận. "train" bẫy với "training".
+How was the training session?|I learned more than I expected.|Every other Monday.|I'll meet you at the train station.|"How was" hỏi cảm nhận. "train" bẫy với "training".
 Could you look over this letter for me?|Can it wait until after lunch?|Over by the window.|I got a letter, too.|Lời nhờ: hỏi lại xem để sau bữa trưa được không.
 I can't find the key to the supply room.|Try the top drawer.|Paper and pens.|That's the key point.|Câu kể một vấn đề: đáp bằng gợi ý chỗ tìm.`,
 talks:[
@@ -129,12 +129,12 @@ qs:[["What is true about all of the classes?",["They last for eight weeks","They
 p1:[["postoff","A package has been placed on a scale.","A clerk is putting a package on a shelf.","A man is setting a box down on the floor.","Some envelopes are lying on the floor.","Trên cân có một gói hàng. Người đàn ông có râu vẫn đang ôm thùng hàng."],
 ["camp","A meal is being prepared over a fire.","A tent is being folded up.","A man is chopping wood with an ax.","Some people are rowing across a lake.","Người phụ nữ khuấy nồi trên lửa trại: món ăn đang được nấu."],
 ["snow","Snow is being cleared from a path.","The roof of a house is being repaired.","A child is taking off a scarf.","A man is getting into a car.","Người đàn ông đang xúc tuyết khỏi lối đi. Đứa trẻ quàng khăn cho người tuyết."]],
-p2:`Are you coming to the budget meeting?|I wasn't told about one.|A fifty-page budget.|Nice to meet you.|Đáp gián tiếp: không ai báo cho mình có cuộc họp.
+p2:`Are you coming to the budget meeting?|I wasn't told about one.|The budget is fifty pages long.|It's very nice to meet you.|Đáp gián tiếp: không ai báo cho mình có cuộc họp.
 How do I get the projector to work?|Let me show you.|About twenty minutes by bus.|It's a good project.|Hỏi cách dùng. "get ... to work" bẫy nghĩa "đi làm".
 Who left all these boxes in the hallway?|They're going out this afternoon.|On the left side.|Several small ones.|Không trả lời ai, mà báo chiều nay sẽ dọn đi.
 Isn't the pharmacy open on Sundays?|Only in the morning.|It's next to the bank.|Yes, a prescription.|Có mở, nhưng chỉ buổi sáng.
-Would you rather sit near the stage or farther back?|Wherever there's more legroom.|I stayed there last year.|Yes, I would.|Câu lựa chọn, đáp theo điều kiện: chỗ nào rộng chân. "stayed" bẫy âm "stage".
-Why was the shipment sent to the wrong address?|We're still looking into it.|The dress is a bit long.|By overnight mail.|Chưa biết lý do: vẫn đang tìm hiểu. "dress" bẫy âm "address".
+Would you rather sit near the stage or farther back?|Wherever there's more legroom.|I stayed there last year for a week.|Yes, I would.|Câu lựa chọn, đáp theo điều kiện: chỗ nào rộng chân. "stayed" bẫy âm "stage".
+Why was the shipment sent to the wrong address?|We're still looking into it.|The dress is a little too long.|It was sent by overnight mail.|Chưa biết lý do: vẫn đang tìm hiểu. "dress" bẫy âm "address".
 You've used this software before, haven't you?|A much older version.|It's very soft.|No, I'll wear the other one.|Đã dùng, nhưng là bản cũ hơn nhiều.
 What did you think of the candidate?|She'd fit right in here.|On the last date.|I think it's Thursday.|Hỏi nhận xét: cô ấy hợp với chỗ này. "date" bẫy âm "candidate".
 Someone should water these plants.|Isn't that Theo's job?|At the power plant.|I'd like some, thanks.|Đáp bằng câu hỏi: đó là việc của Theo mà. "plant" bẫy nghĩa nhà máy.
@@ -257,15 +257,15 @@ qs:[["What is included in every package?",["A drawing of the garden","A fountain
 p1:[["museum","Some visitors are being shown a painting.","A painting is being hung on a wall.","A rope is being tied around a vase.","Some visitors are leaning over a railing.","Hướng dẫn viên đang chỉ bức tranh cho khách: \"are being shown\" = đang được cho xem."],
 ["studio","Some lights have been mounted above a desk.","A camera is being taken off a stand.","Some papers are being handed across a desk.","A map is being rolled up.","Đèn đã được gắn sẵn phía trên. Các câu còn lại tả hành động không ai làm."],
 ["recycle","Some containers have been set side by side.","A container is being emptied into a truck.","Some newspapers are strewn across the ground.","A man is reaching into a cardboard box.","Ba thùng rác xếp cạnh nhau. \"strewn\" = vương vãi; chồng báo vẫn nằm trên tay người đàn ông."]],
-p2:`Did the client seem happy with the prototype?|She kept asking when she could order.|A type of plastic.|Yes, I'm happy to.|Đáp ngầm là rất hài lòng: cứ hỏi khi nào đặt được.
+p2:`Did the client seem happy with the prototype?|She kept asking when she could order.|It's a type of plastic that bends easily.|Yes, I'm happy to.|Đáp ngầm là rất hài lòng: cứ hỏi khi nào đặt được.
 Where should we hold the retirement party?|Doesn't Mona usually handle that?|He's worked here for thirty years.|I can hold it for you.|Đáp bằng câu hỏi: thường Mona lo việc đó. "hold" bẫy nghĩa "cầm".
-The air conditioner has been making a strange noise.|I've already put in a repair request.|Fresh air is good for you.|It's a strange story.|Câu than phiền: đã gửi yêu cầu sửa rồi.
+The air conditioner has been making a strange noise.|I've already put in a repair request.|Fresh air is good for you, so go outside.|It's a strange story.|Câu than phiền: đã gửi yêu cầu sửa rồi.
 How long do you intend to keep the old accounts?|That's a question for our lawyers.|About two meters.|I opened one yesterday.|Không tự trả lời được, chuyển cho luật sư.
-Weren't you going to Lisbon this week?|The conference was called off.|A direct flight.|Yes, he comes from Portugal.|Lý do không đi nữa: hội nghị đã bị hủy. "call off" = hủy.
+Weren't you going to Lisbon this week?|The conference was called off.|It's a direct flight to Madrid.|Yes, he comes from the south of Portugal.|Lý do không đi nữa: hội nghị đã bị hủy. "call off" = hủy.
 Do we have enough brochures for the trade fair?|It depends on how many people turn up.|It wasn't a fair price.|Just a brief introduction.|Còn tùy số người đến. "fair" bẫy nghĩa "hợp lý".
-Why hasn't the invoice been paid?|There was a discrepancy in the total.|With a credit card.|Her voice was very clear.|Chưa trả vì tổng tiền bị lệch. "voice" bẫy âm "invoice".
-Shouldn't someone be at the reception desk?|Lorna just stepped out for a second.|The reception starts at six.|Some deskwork.|Giải thích: Lorna vừa ra ngoài một lát. "reception" bẫy nghĩa "tiệc".
-Would you mind if I sat in on your presentation?|I'd welcome the feedback.|It's a comfortable seat.|Presents for the staff.|"Would you mind" mà đáp "tôi rất mong được góp ý" nghĩa là đồng ý.
+Why hasn't the invoice been paid?|There was a discrepancy in the total.|With a credit card.|Her voice was very clear on the phone.|Chưa trả vì tổng tiền bị lệch. "voice" bẫy âm "invoice".
+Shouldn't someone be at the reception desk?|Lorna just stepped out for a second.|The reception starts at six in the garden.|Some deskwork.|Giải thích: Lorna vừa ra ngoài một lát. "reception" bẫy nghĩa "tiệc".
+Would you mind if I sat in on your presentation?|I'd welcome the feedback.|It's a very comfortable seat.|They're presents for the staff.|"Would you mind" mà đáp "tôi rất mong được góp ý" nghĩa là đồng ý.
 Is it worth fixing this laptop, or should we replace it?|The repair would cost more than a new one.|On top of the desk.|Yes, it's in the right place.|Đáp gián tiếp: sửa đắt hơn mua mới, tức nên thay.`,
 talks:[
 {part:3,title:"Bàn về tên sản phẩm mới",script:[
@@ -387,12 +387,12 @@ qs:[["Why was Mr. Moraru allowed to travel first class?",["The journey lasted lo
 p1:[["interview","One of the people is jotting something down.","A glass is being filled with water.","A folder is being passed across a desk.","The blinds have been lowered over a window.","Người phụ nữ đeo kính đang ghi chép. \"jot down\" = ghi nhanh. Tập hồ sơ nằm trên đùi ứng viên."],
 ["factory","An item is being held up for inspection.","Some jars are being packed into cardboard boxes.","A pallet is being loaded onto a truck.","Some machinery is being wiped down.","Một hũ mứt được giơ lên để kiểm tra. Không ai đóng thùng hay lau máy."],
 ["window","The exterior of a building is being cleaned.","Scaffolding is being put up on a street corner.","A ladder has been leaned against a wall.","Some workers are unloading equipment from a van.","\"exterior\" = mặt ngoài. Không có thang, họ đứng trên sàn treo."]],
-p2:`Who's been assigned to the Kessler account?|That's still up in the air.|He signed it this morning.|I'll count them again.|"up in the air" = chưa quyết định. "signed" và "count" bẫy âm.
-You don't happen to have a spare charger, do you?|What kind of phone is it?|There's no extra charge.|It happened last night.|Hỏi lại loại điện thoại, ngầm là có thể có. "charge" bẫy nghĩa "phí".
-How are we ever going to finish this by Friday?|Let's ask for an extension.|I'm fine, thanks.|It has a glossy finish.|Than thở về thời hạn: đáp bằng đề nghị xin gia hạn.
-The keynote speaker still hasn't checked in.|Her flight was rerouted through Oslo.|I'll pay by check.|The speakers are too loud.|Giải thích lý do: chuyến bay bị chuyển hướng qua Oslo.
+p2:`Who's been assigned to the Kessler account?|That's still up in the air.|He signed it early this morning.|I'll count them again tomorrow.|"up in the air" = chưa quyết định. "signed" và "count" bẫy âm.
+You don't happen to have a spare charger, do you?|What kind of phone is it?|There's no extra charge for that.|It happened late last night.|Hỏi lại loại điện thoại, ngầm là có thể có. "charge" bẫy nghĩa "phí".
+How are we ever going to finish this by Friday?|Let's ask for an extension.|I'm fine, thanks for asking.|It has a very glossy finish.|Than thở về thời hạn: đáp bằng đề nghị xin gia hạn.
+The keynote speaker still hasn't checked in.|Her flight was rerouted through Oslo.|I'll pay by check.|The speakers in this room are too loud.|Giải thích lý do: chuyến bay bị chuyển hướng qua Oslo.
 Wouldn't it be cheaper to lease the equipment?|Not in the long run.|A two-year-old model.|At least I tried.|Về lâu dài thì không rẻ hơn. "at least" bẫy âm "lease".
-Did you manage to get hold of Mr. Ferreira?|His assistant says he's in transit.|Yes, he's the manager.|Hold it with both hands.|"get hold of" = liên lạc được. Đáp ngầm: chưa, vì ông đang di chuyển.
+Did you manage to get hold of Mr. Ferreira?|His assistant says he's in transit.|Yes, he's the manager.|Please hold it with both of your hands.|"get hold of" = liên lạc được. Đáp ngầm: chưa, vì ông đang di chuyển.
 Whose idea was it to cut the training budget?|It certainly wasn't mine.|A sharper pair of scissors.|About ten percent.|Phủ nhận: chắc chắn không phải ý của tôi. "cut" bẫy nghĩa "cắt".
 I hear the Rotterdam branch is being shut down.|Where did you get that impression?|The door doesn't shut properly.|I can't hear you, either.|Hỏi lại nguồn tin, tỏ ý nghi ngờ.
 Should we bring this up at the board meeting?|I'd rather sound out Ms. Ito first.|It's boarding at gate nine.|Bring it down to the lobby.|"bring up" = nêu ra; "sound out" = thăm dò ý kiến trước.

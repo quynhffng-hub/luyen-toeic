@@ -123,15 +123,15 @@ qs:[["Where do the buses leave from?",["City Hall","The castle","The harbor","Th
 p1:[["market","There are some items in a shopping cart.","A man is putting boxes on a shelf.","A woman is paying for her groceries.","Some fruit is being weighed.","Xe đẩy có vài món hàng. Người đàn ông cầm trái cây, không xếp hộp lên kệ."],
 ["shake","One of the people is holding a folder.","They are seated on a sofa.","A man is signing a document.","A plant is being moved to a corner.","Người phụ nữ phía sau cầm bìa hồ sơ màu vàng. Ghế sofa không có ai ngồi."],
 ["artist","A cat is resting on a stool.","A woman is washing some brushes.","A picture is being taken off a wall.","Paint is being poured into a bucket.","Con mèo nằm ngủ trên ghế đẩu bên phải."]],
-p2:`Where should I put these boxes?|Just leave them by the door.|About ten kilos each.|He's in the next room.|"Where" hỏi chỗ đặt đồ. "leave" ở đây là để lại.
+p2:`Where should I put these boxes?|Just leave them by the door.|About ten kilos each.|He's waiting in the next room.|"Where" hỏi chỗ đặt đồ. "leave" ở đây là để lại.
 Has the mail arrived yet?|I haven't checked.|He's a tall man.|By airplane.|Đáp gián tiếp: chưa kiểm tra. "male" và "mail" đồng âm.
-What did you think of the training session?|It was longer than I expected.|On platform five.|No, I thought so.|"training" bẫy chủ đề tàu hỏa (train).
+What did you think of the training session?|It was longer than I expected.|The train leaves from platform five.|No, I thought so.|"training" bẫy chủ đề tàu hỏa (train).
 Who should I give this form to?|Leave it with the receptionist.|It's a formal event.|For about a month.|"Who" được đáp bằng câu mệnh lệnh có chức danh. "formal" bẫy âm "form".
 How often does the filter need changing?|Every six months or so.|It's near the sink.|I don't have any change.|"How often" hỏi tần suất. "change" bẫy nghĩa tiền lẻ.
-Aren't you coming to the concert tonight?|I have to work late.|It was wonderful.|A new guitar.|Từ chối gián tiếp bằng lý do. "It was" sai thì vì buổi diễn chưa xảy ra.
+Aren't you coming to the concert tonight?|I have to work late.|It was wonderful, thanks.|He bought a new guitar.|Từ chối gián tiếp bằng lý do. "It was" sai thì vì buổi diễn chưa xảy ra.
 Would you mind closing the blinds?|Not at all.|I've changed my mind.|The shop closes at six.|"Would you mind" đồng ý bằng "Not at all". "mind" và "close" là bẫy lặp từ.
 Which flight are you taking to Denver?|The one at noon.|It takes three hours.|With my supervisor.|"Which" chỉ một chuyến cụ thể: The one ....
-This coffee tastes a little strange.|Maybe the milk is old.|Two sugars, please.|He's a stranger here.|Câu trần thuật nêu vấn đề, đáp bằng phỏng đoán nguyên nhân.
+This coffee tastes a little strange.|Maybe the milk is old.|Two sugars for me, please.|He's a stranger around here.|Câu trần thuật nêu vấn đề, đáp bằng phỏng đoán nguyên nhân.
 You've finished the sales report, haven't you?|I'm adding the last chart now.|They're on sale this week.|A radio reporter.|Đáp gián tiếp: sắp xong. "sale" và "reporter" bẫy âm.`,
 talks:[
 {part:3,title:"Chọn quán cho buổi họp khách",script:[
@@ -241,15 +241,15 @@ qs:[["Why did Ms. Osborne call Perry's Plumbing?",["Her shower was not working p
 p1:[["ladder","A worker is standing on a ladder.","A woman is carrying a ladder outside.","Some paint cans are being stacked.","A wall is being taken down.","Người thợ đứng trên thang để sơn tường."],
 ["street","There are trees along the road.","Some cars are being washed.","Pedestrians are waiting to cross the road.","A traffic light is being installed.","Tranh không có người, nên loại các câu có người hoặc việc đang được làm. Cây trồng dọc theo đường."],
 ["warehouse","Boxes are stacked on a cart.","A woman is sealing a package.","Some shelves are being assembled.","A man is lifting a box onto a shelf.","Các thùng hàng xếp chồng trên xe đẩy. Người đàn ông đẩy xe, không nhấc thùng lên kệ."]],
-p2:`Why was the launch moved to September?|You'd better ask the marketing team.|Yes, a very large lunch.|To the second floor.|Đáp gián tiếp: không biết, hãy hỏi đội marketing. "lunch" bẫy âm "launch".
-How soon can you send a technician?|We're short-staffed this week.|A technical school.|I sent it yesterday.|Ý là không thể sớm vì thiếu người.
+p2:`Why was the launch moved to September?|You'd better ask the marketing team.|Yes, we had a very large lunch that day.|To the second floor.|Đáp gián tiếp: không biết, hãy hỏi đội marketing. "lunch" bẫy âm "launch".
+How soon can you send a technician?|We're short-staffed this week.|She went to a technical school.|I sent it to you yesterday morning.|Ý là không thể sớm vì thiếu người.
 Do you know who's replacing Ms. Tanaka?|They're still interviewing.|The place is quite nice.|She's been there for years.|Chưa chọn được người. "place" bẫy âm "replacing".
 Shouldn't we wait for the others before we order?|They said to start without them.|In numerical order.|No, the other one.|Không cần đợi. "order" bẫy nghĩa "thứ tự".
 Would it be cheaper to rent the equipment or buy it?|That depends on how often we'd use it.|Yes, much cheaper.|The rent is due on Friday.|Câu lựa chọn, đáp bằng "depends". Không trả lời Yes.
-I heard you're moving to the Madrid office.|Nothing's been decided yet.|The movie was too long.|It's an official letter.|Câu trần thuật xác nhận tin đồn. "movie" bẫy âm "moving".
+I heard you're moving to the Madrid office.|Nothing's been decided yet.|The movie was too long for me.|It's an official letter from Madrid.|Câu trần thuật xác nhận tin đồn. "movie" bẫy âm "moving".
 Where do you keep the spare batteries?|I used the last ones this morning.|He plays baseball.|For about two hours.|Ý là hết pin rồi, không trả lời đúng chỗ để.
-Wasn't the invoice supposed to go out last week?|The client changed the order.|A clear voice.|I suppose it's outside.|Giải thích lý do bị trễ. "voice" và "suppose" bẫy âm.
-How about inviting Mr. Lindqvist to speak?|He charges quite a lot.|About fifteen minutes.|He speaks Swedish.|Từ chối khéo vì phí cao.
+Wasn't the invoice supposed to go out last week?|The client changed the order.|She has a very clear voice.|I suppose it's colder outside.|Giải thích lý do bị trễ. "voice" và "suppose" bẫy âm.
+How about inviting Mr. Lindqvist to speak?|He charges quite a lot.|It's about fifteen minutes.|He speaks Swedish at home.|Từ chối khéo vì phí cao.
 When are you going to have that tooth looked at?|I keep putting it off.|Two of them, actually.|It looks fine on you.|"put off" = trì hoãn: vẫn chưa đi khám.`,
 talks:[
 {part:3,title:"Ba người bàn về bao bì",script:[

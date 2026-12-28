@@ -87,44 +87,44 @@ function flo2(x,y,c){return[0,72,144,216,288].map(a=>ci((x+9*Math.sin(a*Math.PI/
 ].forEach(([s,o,e],i)=>{const u={id:`p1-${i+7}`,part:1,scene:s,qs:[{q:"Chọn câu tả đúng bức tranh",o,e,tag:"Tả tranh"}]};UNITS.push(u);prep(u)});
 
 const P2B=`
-Where should I put these flowers?|On the table by the entrance.|They smell wonderful.|About five dollars.|Hỏi "Where" cần nơi chốn. Hai câu kia chỉ liên quan đến hoa.
+Where should I put these flowers?|On the table by the entrance.|They smell wonderful.|They were about five dollars each.|Hỏi "Where" cần nơi chốn. Hai câu kia chỉ liên quan đến hoa.
 Where did you buy that coat?|At a shop near my office.|Last winter.|It's too cold.|"Where" hỏi nơi mua. "Last winter" đáp cho "When".
-Where can I find the restroom?|Down the hall, on your left.|Yes, I need some rest.|It's cleaned every day.|Hỏi đường đi. "rest" bẫy âm "restroom".
-When will the new menu be ready?|By the end of the week.|The soup is very good.|Yes, I've read it.|"When" cần thời gian. "read" bẫy âm "ready".
+Where can I find the restroom?|Down the hall, on your left.|Yes, I need some rest.|It's cleaned twice every day, I think.|Hỏi đường đi. "rest" bẫy âm "restroom".
+When will the new menu be ready?|By the end of the week.|The soup on the menu is very good.|Yes, I've already read it.|"When" cần thời gian. "read" bẫy âm "ready".
 When did Ms. Park leave?|Just a few minutes ago.|To the train station.|She'll live in Seoul.|"When" + did cần mốc quá khứ. "live" bẫy âm "leave".
-When is the rent due?|On the first of every month.|The apartment upstairs.|Nine hundred dollars.|"due" = đến hạn nên cần ngày. Số tiền đáp cho "How much".
+When is the rent due?|On the first of every month.|The apartment on the top floor.|It's nine hundred dollars a month.|"due" = đến hạn nên cần ngày. Số tiền đáp cho "How much".
 Who left this umbrella here?|Maybe it's Carlos's.|Because it's raining.|Turn left at the corner.|"Who" cần người. "left" bẫy: rẽ trái và để quên.
 Who should I talk to about my schedule?|Try the shift manager.|It's a tight schedule.|At nine thirty.|"Who" cần người: shift manager = quản lý ca.
 Who's going to pick up the clients?|Haven't they canceled?|A blue pickup truck.|At the airport hotel.|Đáp bằng câu hỏi ngược: chẳng phải họ hủy rồi sao? "pickup" bẫy âm.
 What time does the pharmacy open?|There's a sign on the door.|Yes, it's open.|The medicine is on the shelf.|Trả lời gián tiếp: xem biển trên cửa. Câu hỏi Wh- không đáp Yes/No.
 What did you think of the speaker?|He was easy to follow.|I'll speak louder.|About two hundred people.|"What ... think of" hỏi ý kiến. easy to follow = dễ hiểu.
-What's wrong with the elevator?|It keeps stopping between floors.|On the third floor.|No, take the right one.|Hỏi sự cố. "right" là bẫy trái nghĩa với "wrong".
+What's wrong with the elevator?|It keeps stopping between floors.|On the third floor.|No, take the one on the right, please.|Hỏi sự cố. "right" là bẫy trái nghĩa với "wrong".
 What color should we paint the lobby?|Something light, I think.|A famous painting.|Next to the lobby.|Hỏi màu: "Something light" = màu gì đó nhạt.
 What are you having for lunch?|Probably just a salad.|At half past twelve.|We had a long meeting.|Hỏi món ăn. "At half past twelve" đáp cho "When".
 Which bus goes to the stadium?|Number eleven does.|It was a great game.|Every fifteen minutes.|"Which bus" cần một chuyến cụ thể.
 Which of these photos do you prefer?|The one with the bridge.|I'll take a photo of you.|Yes, I prefer it.|"Which" thường đáp bằng "The one...".
-Why is the office so quiet today?|Most people are at a conference.|It's quite far.|On the quiet street.|"Why" cần lý do. "quite" bẫy âm "quiet".
+Why is the office so quiet today?|Most people are at a conference.|It's quite far.|It's on a quiet street near the station.|"Why" cần lý do. "quite" bẫy âm "quiet".
 Why did you change your phone number?|I was getting too many sales calls.|Yes, last month.|You can keep the change.|"Why" cần lý do. "change" ở câu cuối là tiền thừa.
-Why hasn't the package arrived?|The address was wrong.|It's a nice package.|She arrived early.|Lý do gói hàng chưa đến: sai địa chỉ.
+Why hasn't the package arrived?|The address was wrong.|It's a nice package.|She arrived early this morning.|Lý do gói hàng chưa đến: sai địa chỉ.
 How do I turn on this projector?|Press the green button.|It's my turn.|A new project.|"How do I" hỏi cách làm. "project" bẫy âm "projector".
-How far is the hotel from here?|It's a ten-minute walk.|For three nights.|Two hundred rooms.|"How far" có thể đáp bằng thời gian đi.
+How far is the hotel from here?|It's a ten-minute walk.|We stayed for three nights.|It has two hundred rooms.|"How far" có thể đáp bằng thời gian đi.
 How was your trip to the coast?|It rained the whole time.|By car.|It costs too much.|"How was" hỏi cảm nhận. "costs" bẫy âm "coast".
-How many chairs will we need?|That depends on who replies.|He's the chairperson.|They're made of wood.|Trả lời gián tiếp: còn tùy ai nhận lời.
+How many chairs will we need?|That depends on who replies.|He's the chairperson.|They're made of wood and leather.|Trả lời gián tiếp: còn tùy ai nhận lời.
 How long does the tour take?|Around ninety minutes.|Take a jacket.|Forty people.|"How long" hỏi thời lượng.
-Do you have this shirt in a larger size?|Let me look in the back.|It's a large company.|I washed my shirt.|Câu hỏi Yes/No đáp gián tiếp: để tôi xem trong kho.
+Do you have this shirt in a larger size?|Let me look in the back.|It's quite a large company now.|I washed my shirt.|Câu hỏi Yes/No đáp gián tiếp: để tôi xem trong kho.
 Did you remember to lock the door?|Yes, I checked it twice.|It's two o'clock.|The key is new.|Xác nhận bằng Yes và thông tin thêm. "o'clock" bẫy âm "lock".
 Are you coming to Leo's farewell party?|I wouldn't miss it.|It was fairly good.|He's coming from Leeds.|"I wouldn't miss it" = nhất định đến. "fairly" bẫy âm "farewell".
-Is there a bank around here?|There's one across from the park.|I'll thank her for you.|Yes, around noon.|"one" thay cho "a bank". "Yes, around noon" có Yes nhưng sai nghĩa.
+Is there a bank around here?|There's one across from the park.|I'll thank her for you when I see her.|Yes, around noon.|"one" thay cho "a bank". "Yes, around noon" có Yes nhưng sai nghĩa.
 Has anyone fed the fish?|I did it this morning.|I'd like the fish, please.|It's a federal holiday.|Hỏi đã cho cá ăn chưa. "federal" bẫy âm "fed", câu còn lại là gọi món cá.
 Will the store be open on the holiday?|Only until noon.|I bought it there.|A two-week holiday.|Đáp gián tiếp: có mở, nhưng chỉ đến trưa.
 Can you drive me to the station tomorrow?|What time is your train?|The driver's license.|The station was crowded.|Hỏi lại giờ tàu là cách nhận lời tự nhiên.
 Would you mind closing the window?|Not at all.|It's close to my house.|Yes, a new window.|"Would you mind" đồng ý thì đáp "Not at all". "close" bẫy nghĩa: gần.
 Could I borrow your calculator?|Sorry, I'm using it right now.|I calculated the total.|You can borrow money.|Lời từ chối lịch sự kèm lý do.
-Let's order some food for the meeting.|Good idea. How about sandwiches?|It's in alphabetical order.|The meeting room is upstairs.|Lời rủ "Let's..." đáp bằng đồng ý. "order" câu hai là thứ tự.
+Let's order some food for the meeting.|Good idea. How about sandwiches?|It's in alphabetical order, I believe.|The meeting room is upstairs.|Lời rủ "Let's..." đáp bằng đồng ý. "order" câu hai là thứ tự.
 Would you rather sit inside or on the terrace?|It's a lovely day, so outside.|Yes, I'd like to.|I sat there yesterday.|Câu hỏi lựa chọn không đáp Yes/No. "outside" = trên sân hiên.
 Is the interview on Monday or Tuesday?|It's been moved to Wednesday.|Yes, it is.|I viewed the house.|Không chọn cái nào mà đưa thông tin mới: đã dời sang thứ Tư.
 This soup is a little salty, isn't it?|I think it's fine.|A bowl and a spoon.|It's sold out.|Câu hỏi đuôi xin ý kiến. "sold" bẫy âm "salty".
-You ordered the business cards, didn't you?|They'll be here on Thursday.|I pay by card.|It's a busy street.|Đáp gián tiếp: thứ Năm sẽ có, nghĩa là đã đặt.
-The printer is out of paper again.|There's more in the cabinet.|I read it in the newspaper.|Go out and turn right.|Câu trần thuật nêu vấn đề: chỉ chỗ lấy giấy.
+You ordered the business cards, didn't you?|They'll be here on Thursday.|I pay by card.|It's a busy street in the morning.|Đáp gián tiếp: thứ Năm sẽ có, nghĩa là đã đặt.
+The printer is out of paper again.|There's more in the cabinet.|I read about it in the newspaper.|Go out and turn right.|Câu trần thuật nêu vấn đề: chỉ chỗ lấy giấy.
 I can't find my access card.|Did you check your coat pocket?|Success takes time.|A birthday card.|Đáp hợp lý là gợi ý tìm chỗ khác. "Success" bẫy âm "access".`;
 rowsOf(P2B).forEach((a,i)=>{const u={id:`p2-${i+21}`,part:2,ask:a[0],qs:[{q:"Chọn câu đáp phù hợp nhất",o:a.slice(1,4),e:a[4],tag:"Hỏi đáp"}]};UNITS.push(u);prep(u)});
