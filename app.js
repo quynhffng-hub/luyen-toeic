@@ -15,7 +15,7 @@ const TM=Object.fromEntries(TASKS.map(t=>[t.id,t])), DRILLT=TASKS.filter(t=>!t.e
 const num=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const lim=(x,a,b,d)=>Math.min(b,Math.max(a,num(x??d,d)||d));
 const BANK_KEYS=new Set("pa nu mn gp dt he pr sh si as tk cx fi pp op re od fx jo tr wr cf gr gi st ph pc rs tb so or ml to eo ts ev".split(" ")); // loại bài trong kho
-const exName=e=>e=="f"?"Đề đầy đủ":Object.hasOwn(EXAMS,e)?EXAMS[e].name:Object.hasOwn(SWEX,e)?SWEX[e].name:"";
+const exName=e=>e=="f"?"Đề trộn 200 câu":Object.hasOwn(EXAMS,e)?EXAMS[e].name:Object.hasOwn(SWEX,e)?SWEX[e].name:"";
 function clean(o){ // dữ liệu đọc về luôn được ép kiểu trước khi dùng
   const r=blank(); if(!o||typeof o!="object")return r; r.rs=num(o.rs);
   for(const k in o.ans||{})if(QM[k])r.ans[k]={ok:o.ans[k].ok?1:0,n:num(o.ans[k].n,1),t:num(o.ans[k].t)};
@@ -320,7 +320,7 @@ LVG.W=LVG.S.map(g=>[...g.slice(0,3),g[3].replaceAll("S","W")]);LVG.W[0][1]="Làm
 const LVT={1:"Nên thi trước",3:"Nhiều câu đáp gián tiếp",12:"Nhiều ý ngầm và từ học thuật",13:"Khó nhất, mục tiêu 800 trở lên",S1:"Nên thi trước",W1:"Nên thi trước",S12:"Khó nhất",W12:"Khó nhất"},LVO={}; // LVO: nhóm người dùng đã mở hay đóng
 function levels(k){
   const all=k=="L"?EXAMS:SWEX,max=k=="L"?990:200,gs=LVG[k].map(g=>[...g.slice(0,3),g[3].split(" ").filter(e=>Object.hasOwn(all,e))]),known=new Set(gs.flatMap(g=>g[3]));
-  gs.at(-1)[3].push(...Object.keys(all).filter(e=>(k=="L"||e[0]==k)&&!known.has(e)));
+  gs.at(-1)[3].push(...Object.keys(all).filter(e=>(k=="L"||e[0]==k)&&!known.has(e)&&!all[e].full));
   const best=e=>{const a=P.tests.filter(t=>t.e==e);return a.length?[a.length,Math.max(...a.map(t=>t.l+t.r))]:null},you=k=="L"?level():swEst(k)||0;
   let fit=gs.findIndex(g=>you<g[2]);if(fit<0)fit=gs.length-1;while(fit<gs.length-1&&gs[fit][3].every(best))fit++; // làm hết mức này thì gợi ý mức sau
   return`<div class="lvls">${gs.map(([n,h,,es],i)=>{const d=es.filter(best).length,id=k+i,open=LVO[id]??(k=="L"&&i==fit);
@@ -328,11 +328,11 @@ function levels(k){
     <ul>${es.map(e=>{const b=best(e),x=all[e];return`<li><span><b>${x.name}</b><span class="small soft">${b?`Đã thi ${b[0]} lần, cao nhất ${b[1]}/${max}`:LVT[e]||"Chưa thi"}</span></span><button class="btn ${b?"":"go"}" data-do="${k=="L"?"exam":"swexam"}" data-v="${e}" aria-label="${b?"Thi lại":"Thi"} ${x.name}">${b?"Thi lại":"Thi"}</button></li>`}).join("")}</ul></details>`}).join("")}</div>`;
 }
 function exams(){
-  const a=P.tests.filter(t=>t.e=="f");
+  const big=(e,h,p)=>{const a=P.tests.filter(t=>t.e==e);return`<div class="pt"><h3>${h}</h3><p>${p}</p>${a.length?`<p class="small soft">Đã thi ${a.length} lần, cao nhất ${Math.max(...a.map(t=>t.l+t.r))}/990.</p>`:""}<div><button class="btn ${a.length?"":"go"}" data-do="exam" data-v="${e}">${a.length?"Thi lại":"Thi"} ${h}</button></div></div>`};
   return`<h2>Đề thi thử Nghe và Đọc</h2><p class="soft">Mỗi đề 50 câu, 30 phút, câu hỏi không có trong phần luyện tập. Mỗi bài nghe chỉ phát một lần, đáp án và giải thích hiện sau khi nộp. Đồng hồ vẫn chạy khi bạn đóng trang.</p>${levels("L")}
-  <div class="pt"><h3>Đề đầy đủ</h3><p>200 câu, 120 phút, đủ số câu từng part như đề thật. Lấy từ phần luyện tập, câu chưa làm được ưu tiên.</p>${a.length?`<p class="small soft">Đã thi ${a.length} lần, cao nhất ${Math.max(...a.map(t=>t.l+t.r))}/990.</p>`:""}<div><button class="btn ${a.length?"":"go"}" data-do="exam" data-v="f">${a.length?"Thi lại":"Thi"} Đề đầy đủ</button></div></div>`;
+  <h2>Đề dài 200 câu, như thi thật</h2><p class="soft">Đủ số câu từng part, 120 phút: nên dành khoảng 45 phút cho phần Nghe và 75 phút cho phần Đọc. Chọn lúc rảnh hẳn hai tiếng rồi hãy bắt đầu.</p><div class="cols">${Object.entries(EXAMS).filter(([,x])=>x.full).map(([k,x])=>big(k,x.name,`${x.lv}. Câu hỏi mới, không có trong phần luyện tập.`)).join("")}${big("f","Đề trộn 200 câu","Trộn từ phần luyện tập, câu chưa làm được ưu tiên. Mỗi lần thi một đề khác.")}</div>`;
 }
-// Đề đầy đủ: đúng số câu mỗi part. Bỏ bớt bài từ cuối danh sách (bài đã làm) sao cho phần dư vừa khít
+// Đề trộn 200 câu: đúng số câu mỗi part. Bỏ bớt bài từ cuối danh sách (bài đã làm) sao cho phần dư vừa khít
 function fullIds(){
   const fits=(us,n)=>{const r=new Set([0]);us.forEach(u=>[...r].forEach(x=>r.add(x+u.qs.length)));return r.has(n)};
   return Object.keys(PARTS).flatMap(p=>{
@@ -1623,7 +1623,7 @@ const ACT={
   cards:startCards, part:v=>start(fresh(v).slice(0,SIZE[v]).map(u=>u.id)), unit:v=>start([v]), wrong:()=>start(shuf(wrongUnits()).slice(0,10).map(u=>u.id)),
   weak:v=>start(shuf(UNITS.filter(u=>(!u.ex||u.qs.some(q=>P.ans[q.id]))&&u.qs.some(q=>q.tag==v))).slice(0,10).map(u=>u.id)),
   test:()=>start([[1,2],[2,8],[3,1],[4,1],[5,14],[6,1],[7,2]].flatMap(([p,n])=>shuf(UNITS.filter(u=>u.part==p&&!u.ex&&!u.kho)).slice(0,n).map(u=>u.id)),"test"),
-  exam:v=>v=="f"?start(fullIds(),"test","Đề đầy đủ",120,"f"):start(EXAMS[v].ids,"test",EXAMS[v].name,30,v),
+  exam:v=>v=="f"?start(fullIds(),"test","Đề trộn 200 câu",120,"f"):start(EXAMS[v].ids,"test",EXAMS[v].name,EXAMS[v].min||30,v),
   jump:v=>{hush();S.i=+v;keep();render(true)},
   redo:()=>start(S.ids.filter(i=>UM[i].qs.some(q=>S.picks[q.id]!==q.a))),
   quit:()=>{if(S&&S.mode=="test"&&!S.done&&!S.ask&&Object.keys(S.picks).length){S.ask=1;const b=main.querySelector('[data-do="quit"]');b.textContent="Bỏ bài thi?";setTimeout(()=>{if(S){S.ask=0;if(b.isConnected)b.textContent="Thoát"}},4000);return}

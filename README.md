@@ -43,6 +43,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `de3.js` | Đề thi thử số 7, 8, 9, cùng cấu trúc với `de.js` |
 | `de4.js` | Đề thi thử số 10 đến 13, mỗi đề khó hơn đề trước |
 | `de5.js` | Đề thi thử Nghe và Đọc số 14 đến 17, chặng mới từ vừa sức đến khó (tự viết) |
+| `de6.js` | Đề 200 câu số 1 (mã 18), đủ số câu từng part như thi thật, 120 phút (tự viết). Đề 200 câu tiếp theo thêm vào `DE200` trong file này |
 | `denv.js` | Đề thi thử Nói và Viết số 1 đến 8 |
 | `denv2.js` | Đề thi thử Nói và Viết số 9 đến 12, khó dần, kèm 4 tranh mới (tự viết, tự vẽ) |
 | `denv3.js` | Đề thi thử Nói và Viết số 13 đến 15, chặng mới từ vừa sức đến khó, kèm 2 tranh mới (tự viết, tự vẽ) |
