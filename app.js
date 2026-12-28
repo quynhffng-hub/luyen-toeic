@@ -274,15 +274,38 @@ const PACT={petkind:v=>{const p=P.pet;if(p.k==v||!Object.hasOwn(PETS,v))return;[
   petpat:()=>{const k=WORDS.filter(w=>P.cards[w.id]),w=k.length&&Math.random()<.5?shuf(k)[0]:null;SAYS_={m:"yay",t:w?`Đố bạn nhớ: <b lang="en">${w.w}</b> nghĩa là ${w.vi}.`:shuf([PETS[P.pet.k].say,...CHEER].filter(x=>x!=SAYS_?.t))[0]};render();main.querySelector(".stagev")?.focus({preventScroll:true})}};
 const wordRow=w=>{if(w.basic)return`<div class="word"><div><b>${w.w}</b><br>${w.vi}<br><span class="small soft">Từ thông dụng, chưa có ví dụ</span></div><button class="say" data-do="csay" data-v="${w.w}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`;const c=P.cards[w.id];return`<div class="word"><div><b>${w.w}</b> <span class="soft small">${w.ipa} · ${w.pos}</span><br>${w.vi}<br><span class="small soft"><span lang="en">${w.ex}</span>${find.trim()?`<br>${w.exVi}`:""}</span>${c?`<br><span class="small" style="color:var(--rose)">${c.b>=4?"Đã thuộc":"Đang học"}</span>`:""}</div><button class="say" data-do="say" data-v="${w.id}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`};
 const lvW=VBAC.map((_,i)=>VOCAB.filter(t=>t.lv==i+1).flatMap(t=>t.words)); // từ của mỗi bậc
-const topicSel=l=>`<label for="topic">${l}<select id="topic"><option value="-1">Tất cả chủ đề (${WORDS.length})</option><optgroup label="Trọn một bậc">${VBAC.map(([n],i)=>`<option value="${-2-i}" ${-2-i==topic?"selected":""}>Bậc ${i+1}: ${n} (${lvW[i].length})</option>`).join("")}</optgroup>${[0,...VBAC.map((_,i)=>i+1)].map(l=>`<optgroup label="${l?`Chủ đề của Bậc ${l}`:"Chủ đề chung"}">${VOCAB.map((t,i)=>(t.lv||0)==l?`<option value="${i}" ${i==topic?"selected":""}>${t.topic} (${t.words.length})</option>`:"").join("")}</optgroup>`).join("")}</select></label>`;
-const pool=()=>topic<-1?lvW[-2-topic]:topic<0?WORDS:VOCAB[topic].words; // topic: -1 là tất cả, -2 là Bậc 1, -6 là Bậc 5
+// Chủ đề chung gom thành bảy nhóm cho dễ tìm: tên, mô tả, số thứ tự chủ đề trong VOCAB, hình
+const VNH=[["Công sở & nhân sự","Tuyển dụng, họp hành, thư từ, lịch hẹn.",[1,16,13,17,15,58,14,77,51,34,57,0,19,18,20,35,59],'<path d="M3 8H21V20H3ZM9 8V4.500H15V8M3 13H21"/>'],
+  ["Kinh doanh & tiền bạc","Hợp đồng, quảng cáo, ngân hàng, báo cáo.",[2,24,60,43,25,61,26,12,11,56,55,6,10,54,44],'<path d="M4 20V13H8.500V20ZM10 20V8H14.500V20ZM16 20V4H20.500V20Z"/>'],
+  ["Mua bán & sản xuất","Đặt hàng, giao nhận, kho, nhà máy.",[3,21,22,5,62,23,27],'<path d="M3 7.500L12 3L21 7.500V16.500L12 21L3 16.500ZM3 7.500L12 12L21 7.500M12 12V21"/>'],
+  ["Đi lại, ăn uống & giải trí","Vé tàu, khách sạn, nhà hàng, triển lãm.",[4,30,64,42,28,45,63,29,46,32,65,66],'<path d="M5 8H19V20H5ZM9 8V4H15V8M9 12V16M15 12V16"/>'],
+  ["Đời sống & sức khỏe","Nhà cửa, thuê xe, bệnh viện, bảo hiểm.",[7,69,31,49,48,50,33,67,47,68],'<path d="M4 11L12 4L20 11V20H4ZM10 20V14.500H14V20"/>'],
+  ["Từ dùng mọi lúc","Hành động, số lượng, nhận xét, từ dễ nhầm.",[40,38,39,78,37,36,70,71,52,53],'<path d="M12 3L14.800 9L21 9.800L16.500 14.200L17.600 20.500L12 17.500L6.400 20.500L7.500 14.200L3 9.800L9.200 9Z"/>'],
+  ["Mẫu câu & cụm từ","Câu nói, câu viết, cụm động từ, thành ngữ.",[8,9,41,72,73,74,76,75,79],'<path d="M4 5H20V16H11L6.500 20V16H4Z"/><path d="M8 9H16M8 12H13"/>']];
+const vnW=VNH.map(g=>g[2].flatMap(i=>VOCAB[i].words)),vsets=[...lvW,...vnW];
+const topicSel=l=>{const op=(v,n,k)=>`<option value="${v}" ${v==topic?"selected":""}>${n} (${k})</option>`,one=i=>op(i,VOCAB[i].topic,VOCAB[i].words.length);
+  return`<label for="topic">${l}<select id="topic">${op(-1,"Tất cả chủ đề",WORDS.length)}<optgroup label="Trọn một bậc">${VBAC.map(([n],i)=>op(-2-i,`Bậc ${i+1}: ${n}`,lvW[i].length)).join("")}</optgroup><optgroup label="Trọn một nhóm">${VNH.map(([n],i)=>op(-2-lvW.length-i,n,vnW[i].length)).join("")}</optgroup>${VNH.map(g=>`<optgroup label="${g[0]}">${g[2].map(one).join("")}</optgroup>`).join("")}${VBAC.map((_,i)=>`<optgroup label="Chủ đề của Bậc ${i+1}">${VOCAB.map((t,j)=>t.lv==i+1?one(j):"").join("")}</optgroup>`).join("")}</select></label>`};
+const pool=()=>topic<-1?vsets[-2-topic]:topic<0?WORDS:VOCAB[topic].words; // topic: -1 là tất cả, -2 đến -6 là Bậc 1 đến 5, từ -7 là các nhóm trong VNH
+const topicN=()=>topic<-1-lvW.length?VNH[-2-lvW.length-topic][0]:topic<-1?`Bậc ${-1-topic}: ${VBAC[-2-topic][0]}`:topic<0?"Tất cả từ":VOCAB[topic].topic;
+const vst=a=>{const k=a.filter(w=>P.cards[w.id]).length,b=a.filter(w=>P.cards[w.id]?.b>=4).length;return{n:a.length,k,b,d:a.filter(w=>P.cards[w.id]?.due<=Date.now()).length,t:`Đã học ${k}/${a.length} từ${b?`, ${b} từ đã thuộc`:""}`}};
+const vtopics=a=>klist(a.map(i=>{const x=vst(VOCAB[i].words);return`<button data-do="vtop" data-v="${i}"><span style="flex:1">${VOCAB[i].topic}</span><span class="small soft">${x.k}/${x.n} từ</span></button>`}));
+// Bốn mục của trang Từ vựng, mỗi lần chỉ hiện một mục
 function vbacL(){
-  const nw=a=>a.filter(w=>!P.cards[w.id]).length,go=lvW.findIndex(nw);
-  return`<h2 id="tu-bac" tabindex="-1" style="scroll-margin-top:130px">Học từ theo bậc, khó dần</h2><p class="soft">${lvW.flat().length} từ và cụm từ mới, xếp từ dễ đến khó. Mỗi lượt gồm từ đến hạn ôn và vài từ mới của bậc đó. Bậc nào cũng mở sẵn.</p><div class="cols">${VBAC.map(([n,d],i)=>{const a=lvW[i],k=a.length-nw(a),b=a.filter(w=>P.cards[w.id]?.b>=4).length;
-    return`<div class="pt"><h3>Bậc ${i+1}: ${n}</h3><p>${d}</p><div class="bar"><i style="width:${pct(k,a.length)}%"></i></div><p class="small soft">Đã học ${k}/${a.length} từ${b?`, ${b} từ đã thuộc`:""}${i==go?". <b>Nên học bậc này</b>":""}</p>
-    <div class="row"><button class="btn ${i==go?"go":""}" data-do="vbac" data-v="${i+1}">${k==a.length?"Ôn":k?"Học tiếp":"Bắt đầu"} Bậc ${i+1}</button></div>
-    <details><summary>Chọn từng chủ đề</summary><div class="tlist">${VOCAB.map((t,j)=>[t,j]).filter(([t])=>t.lv==i+1).map(([t,j])=>{const m=t.words.length-nw(t.words);return`<button data-do="vtop" data-v="${j}"><span style="flex:1">${t.topic}</span><span class="small soft">${m}/${t.words.length} từ</span></button>`}).join("")}</div></details></div>`}).join("")}</div>`;
+  const go=lvW.findIndex(a=>a.some(w=>!P.cards[w.id]));
+  return`<section class="stackv" id="tu-bac"><div><h2>Học từ theo bậc, khó dần</h2><p class="soft">Mỗi lượt gồm từ đến hạn ôn và vài từ mới của bậc đó. Bậc nào cũng mở sẵn.</p></div><div class="kgrid k5">${VBAC.map(([n,d],i)=>{const x=vst(lvW[i]),now=i==go;
+    return kcard({id:"vb"+i,no:i+1,now,tag:now?"Nên học bậc này":"",h:`Bậc ${i+1}: ${n}`,d,w:pct(x.k,x.n),st:x.t,b:`<button class="btn ${now?"go":""}" data-do="vbac" data-v="${i+1}">${x.k==x.n?"Ôn":x.k?"Học tiếp":"Bắt đầu"} Bậc ${i+1}</button>`,sum:"Chọn từng chủ đề",more:vtopics(VOCAB.map((_,j)=>j).filter(j=>VOCAB[j].lv==i+1))})}).join("")}</div></section>`;
 }
+const vnhL=()=>`<section class="stackv" id="tu-nhom"><div><h2>Học từ theo chủ đề</h2><p class="soft">Học cả nhóm, hoặc mở ra chọn đúng chủ đề bạn cần.</p></div><div class="kgrid">${VNH.map(([n,d,a,ic],i)=>{const x=vst(vnW[i]);
+  return kcard({id:"vn"+i,ic,h:n,d,w:pct(x.k,x.n),st:x.t,b:`<button class="btn go" data-do="vnhom" data-v="${i}">${x.k==x.n?"Ôn nhóm này":x.k?"Học tiếp":"Học nhóm này"}</button>`,sum:`Chọn trong ${a.length} chủ đề`,more:vtopics(a)})}).join("")}</div></section>`;
+function vcardL(){
+  const x=vst(pool()),o=(k,l,m)=>ksel("fc-"+k,l,Object.entries(m),FC[k]);
+  return`<section class="stackv" id="tu-the"><div><h2>Flashcard tự chọn</h2><p class="soft">Từ bạn nhớ sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày. Từ quên quay lại ngay.</p></div>
+  <div class="vfc">${topicSel("Chủ đề")}${o("mode","Kiểu thẻ",MODES)}${o("grp","Từ cần học",GROUPS)}${o("size","Số thẻ",{10:"10 thẻ",20:"20 thẻ",30:"30 thẻ",50:"50 thẻ"})}<div class="row"><button class="btn go" data-do="cards">Học flashcard</button><span id="fcn">${x.d} đến hạn, ${x.n-x.k} từ mới, ${x.b} đã thuộc</span></div></div><p id="fcmsg" role="status"></p></section>`;
+}
+const vlistL=()=>`<section class="stackv" id="tu-ds"><div><h2>${topicN()}</h2><p class="soft">${vst(pool()).t}. Bấm loa để nghe từ và câu ví dụ.</p></div><div class="free">${topicSel("Chủ đề")}<button class="btn go" data-do="cards">Học flashcard</button></div><p id="fcmsg" role="status"></p><div class="words" id="words">${listHtml()}</div></section>`;
+const VV={bac:["Theo bậc","Đi từ dễ đến khó",vbacL,'<path d="M3 21V16H9V11H15V6H21V21Z"/>'],cd:["Chủ đề","Chọn điều bạn cần",vnhL,'<path d="M4 4H11V11H4ZM13 4H20V11H13ZM4 13H11V20H4ZM13 13H20V20H13Z"/>'],
+  fc:["Flashcard","Tự chọn kiểu thẻ",vcardL,'<path d="M8 3.500H20V16H8Z"/><path d="M4 7.500H16V20.500H4Z"/><path d="M7.500 12H12.500M7.500 15.500H10.500"/>'],ds:["Danh sách","Xem và nghe từng từ",vlistL,'<path d="M4 4H20V20H4Z"/><path d="M8 8.500H16M8 12H16M8 15.500H13"/>']};
+const vview=()=>Object.hasOwn(VV,FC.v)?FC.v:"bac",vgo=v=>{FC.v=v;write("toeic-fc",FC)};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
 // Tìm trong cả kho, không phụ thuộc chủ đề đang chọn. Từ khớp nhất đứng trước.
 const found=()=>{
@@ -293,18 +316,14 @@ const found=()=>{
   return[...WORDS,...basic].map(w=>[rank(w),w]).filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 };
 const listHtml=()=>{const a=found();return a.slice(0,shown).map(wordRow).join("")+(a.length>shown?`<div class="word"><button class="btn" data-do="more">Xem thêm ${Math.min(40,a.length-shown)} từ</button></div>`:"")||`<p>App chưa có từ này. Thử gõ ngắn hơn, hoặc gõ nghĩa tiếng Việt.</p>`};
-const listHead=()=>find.trim()?`Tìm thấy ${found().length} từ`:"Danh sách từ";
-const refind=()=>{shown=40;$("#vocab").classList.toggle("finding",!!find.trim());$("#wordsh").textContent=listHead();$("#words").innerHTML=listHtml()};
+const vbody=()=>find.trim()?`<section class="stackv"><h2>Tìm thấy ${found().length} từ</h2><div class="words" id="words">${listHtml()}</div></section>`:VV[vview()][2]();
+const refind=()=>{shown=40;$("#vocab").classList.toggle("finding",!!find.trim());$("#vbody").innerHTML=vbody();$("#vfound").textContent=find.trim()?`Tìm thấy ${found().length} từ`:""};
 function vocab(){
-  const p=pool(),d=p.filter(w=>P.cards[w.id]?.due<=Date.now()).length,n=p.filter(w=>!P.cards[w.id]).length,k=p.filter(w=>P.cards[w.id]?.b>=4).length;
-  return `<section class="stackv ${find.trim()?"finding":""}" id="vocab"><h1>Từ vựng</h1><p class="soft">Từ bạn nhớ sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày. Từ quên quay lại ngay. Muốn học từ dễ đến khó, xem mục <a href="#tu-vung" data-do="vjump">Học từ theo bậc</a>.</p>
-  <div class="set">${topicSel("Chủ đề")}
-  <label for="find">Tra từ<input id="find" type="search" enterkeyhint="search" autocomplete="off" value="${esc(find)}" placeholder="Gõ tiếng Anh hoặc nghĩa tiếng Việt"></label></div>
-  <div class="stackv unfind"><h2>Flashcard</h2><div class="set">${[["mode","Kiểu thẻ",MODES],["grp","Từ cần học",GROUPS],["size","Số thẻ",{10:"10 thẻ",20:"20 thẻ",30:"30 thẻ",50:"50 thẻ"}]].map(([k,l,o])=>`<label for="fc-${k}">${l}<select id="fc-${k}">${Object.entries(o).map(([v,t])=>`<option value="${v}" ${FC[k]==v?"selected":""}>${t}</option>`).join("")}</select></label>`).join("")}</div>
-  <div class="row"><button class="btn go" data-do="cards">Học flashcard</button><span id="fcn">${d} đến hạn, ${n} từ mới, ${k} đã thuộc</span></div><p id="fcmsg" role="status"></p>
-  ${vbacL()}
-  <p>Học xong rồi thì ôn lại bằng <a href="#tro-choi">trò chơi</a> cho nhớ lâu nhé.</p></div>
-  <h2 id="wordsh" role="status">${listHead()}</h2><div class="words" id="words">${listHtml()}</div></section>`;
+  const v=vview(),x=vst(WORDS);
+  return `<section class="stackv ${find.trim()?"finding":""}" id="vocab"><h1>Từ vựng</h1>
+  <label for="find">Tra từ<input id="find" type="search" enterkeyhint="search" autocomplete="off" value="${esc(find)}" placeholder="Gõ tiếng Anh hoặc nghĩa tiếng Việt"></label><span id="vfound" class="vh" role="status"></span>
+  <div class="stackv unfind">${x.k?`<div class="vdue"><p><b>${x.d?`${x.d} từ đến hạn ôn`:"Hôm nay không còn từ phải ôn"}</b><span class="small soft">${x.t}</span></p>${x.d?`<button class="btn go" data-do="cards" data-v="due">Ôn ngay</button>`:`<a class="btn" href="#tro-choi">Vào trò chơi</a>`}</div>`:`<p class="soft">Có ${x.n} từ trong kho. Mới bắt đầu thì học Bậc 1, học xong ôn lại bằng <a href="#tro-choi">trò chơi</a> cho nhớ lâu.</p>`}
+  <div class="kvs" role="group" aria-label="Cách học từ">${Object.entries(VV).map(([k,a])=>`<button data-do="vview" data-v="${k}" aria-pressed="${k==v}">${kico(a[3])}<span><b>${a[0]}</b><span class="small">${a[1]}</span></span></button>`).join("")}</div></div></section><div id="vbody">${vbody()}</div>`;
 }
 function practice(){
   const wr=wrongUnits().length;
@@ -564,8 +583,8 @@ function runEnd(){
 const MODES={ev:"Anh sang Việt",ve:"Việt sang Anh",au:"Nghe rồi đoán nghĩa",ty:"Gõ từ tiếng Anh"};
 const GROUPS={plan:"Theo lịch ôn",new:"Chỉ từ mới",weak:"Từ chưa vững",known:"Từ đã thuộc",all:"Trộn tất cả"};
 FC={mode:"ev",grp:"plan",size:20,...(read("toeic-fc")||{})};if(!MODES[FC.mode])FC.mode="ev";if(!GROUPS[FC.grp])FC.grp="plan";
-function startCards(){
-  const inV=tab()=="tu-vung",p=inV?pool():WORDS,c=w=>P.cards[w.id],size=inV?num(FC.size,20):20,grp=inV?FC.grp:"plan";
+function startCards(v){ // v là "due": chỉ ôn từ đến hạn của cả kho
+  const inV=tab()=="tu-vung",od=v=="due"&&due().length>0,p=od?due():inV?pool():WORDS,c=w=>P.cards[w.id],size=inV?num(FC.size,20):20,grp=inV&&!od?FC.grp:"plan";
   let q,extra=false;
   if(grp=="plan"){
     q=shuf(p.filter(w=>c(w)?.due<=Date.now())).slice(0,size);
@@ -575,11 +594,11 @@ function startCards(){
     q=(grp=="new"?p.filter(w=>!c(w)):shuf(p.filter(w=>grp=="weak"?c(w)&&c(w).b<=1:grp=="known"?c(w)?.b>=4:true))).slice(0,size);
     if(!q.length){$("#fcmsg").textContent=grp=="new"?"Chủ đề này không còn từ mới. Hãy chọn nhóm khác.":grp=="weak"?"Chưa có từ nào chưa vững. Hãy học vài từ mới trước.":"Chưa có từ nào đã thuộc. Từ được tính là thuộc sau bốn lần nhớ đúng.";return}
   }
-  endG();W=null;F={q:q.map(w=>w.id),i:0,open:false,n:q.length,ok:0,extra,mode:inV?FC.mode:"ev",typed:null};render(true);
+  endG();W=null;F={q:q.map(w=>w.id),i:0,open:false,n:q.length,ok:0,extra,mode:inV?FC.mode:"ev",typed:null,due:od};render(true);
 }
 const same=(a,b)=>norm(a.trim().replace(/\s+/g," "))==norm(b);
 function cards(){
-  if(F.i>=F.q.length)return`<div class="sess">${lamb("yay",170)}<h1>Xong ${F.n} từ</h1><p>Bạn nhớ ngay ${F.ok} từ. ${F.extra?"Đây là lượt ôn thêm nên lịch ôn vẫn giữ nguyên.":"Các từ này sẽ quay lại đúng ngày cần ôn."}</p><div class="row"><button class="btn go" data-do="cards">Học tiếp</button><button class="btn" data-do="quit">Về màn hình chính</button></div></div>`;
+  if(F.i>=F.q.length)return`<div class="sess">${lamb("yay",170)}<h1>Xong ${F.n} từ</h1><p>Bạn nhớ ngay ${F.ok} từ. ${F.extra?"Đây là lượt ôn thêm nên lịch ôn vẫn giữ nguyên.":"Các từ này sẽ quay lại đúng ngày cần ôn."}</p><div class="row"><button class="btn go" data-do="cards" data-v="${F.due&&due().length?"due":""}">${F.due&&due().length?"Ôn tiếp":"Học tiếp"}</button><button class="btn" data-do="quit">Về trang trước</button></div></div>`;
   const w=WORDS.find(x=>x.id==F.q[F.i]),c=P.cards[w.id],nx=GAP[Math.min(6,(c?.b||0)+1)];
   return`<div class="sess"><div class="top"><button class="btn" data-do="quit">Thoát</button><div class="bar"><i style="width:${pct(F.i,F.q.length)}%"></i></div><span>${F.i+1}/${F.q.length}</span></div>
   <div class="card ${F.open?"open":""}"><span class="soft">${VOCAB[w.topic].topic}${c?"":", từ mới"}</span>
@@ -1515,7 +1534,7 @@ function tgoP(p){const a=tpick(p);if(!a.length){const m=$("#tm-"+p);if(m)m.textC
   start(a);S.more=p;keep()}
 const tdone=k=>TPART[k].length?TPART[k].flatMap(p=>tpool(p)).flatMap(u=>u.qs).filter(q=>P.ans[q.id]).length:Object.keys(TYPES).filter(t=>TYPES[t].sk==k).flatMap(ttasks).filter(t=>P.sw[t.id]).length;
 // Một thẻ bài trong kho: tên, mô tả, tiến độ, nút luyện; phần lọc và danh sách từng bài gập lại trong "Chọn kĩ hơn"
-const kcard=o=>`<div class="kc ${o.now?"now":""}"><div class="kh">${o.no?`<span class="kn" aria-hidden="true">${o.no}</span>`:""}<h3>${o.h}</h3></div><p>${o.d}</p><div class="ke"><div class="bar"><i style="width:${o.w}%"></i></div><div class="row kst"><p class="small soft">${o.st}</p>${o.tag?`<span class="fit">${o.tag}</span>`:""}</div><div class="row">${o.b}</div>${o.more?`<details data-lv="${o.id}" ${LVO[o.id]?"open":""}><summary>${o.sum||"Chọn từng bài"}</summary><div class="stackv">${o.more}</div></details>`:""}</div></div>`;
+const kcard=o=>`<div class="kc ${o.now?"now":""}"><div class="kh">${o.no?`<span class="kn" aria-hidden="true">${o.no}</span>`:o.ic?kico(o.ic,30):""}<h3>${o.h}</h3></div><p>${o.d}</p><div class="ke"><div class="bar"><i style="width:${o.w}%"></i></div><div class="row kst"><p class="small soft">${o.st}</p>${o.tag?`<span class="fit">${o.tag}</span>`:""}</div><div class="row">${o.b}</div>${o.more?`<details data-lv="${o.id}" ${LVO[o.id]?"open":""}><summary>${o.sum||"Chọn từng bài"}</summary><div class="stackv">${o.more}</div></details>`:""}</div></div>`;
 const kdot=(d,v,ok,h,x="")=>`<button data-do="${d}" data-v="${v}"><span class="bub ${ok==null?"":ok?"ok":"no"}" role="img" aria-label="${ok==null?"Chưa làm":ok?"Đã đạt":"Cần làm lại"}"></span><span style="flex:1">${h}</span>${x}</button>`;
 const klist=a=>`<div class="tlist">${a.join("")}</div>`;
 const ksel=(id,l,o,v,att="")=>`<label for="${id}">${l}<select id="${id}" ${att}>${o.map(([a,b])=>`<option value="${esc(a)}" ${a==v?"selected":""}>${b}</option>`).join("")}</select></label>`;
@@ -1637,8 +1656,9 @@ const ACT={
   self:v=>{T.fb={self:1,p:+v};saveWork(+v);render()},
   hear:async v=>{if(playing)return hush();const t=TM[T.id];const ok=await speak([{text:v=="t"?t.text:t.ask[+v],voice:"airy"}],T.id+v);if(ok===false)$("#live"+(v=="t"?0:v)).textContent="Trình duyệt này không phát được giọng đọc."},
   model:()=>{const m=$("#model"),t=TM[T.id];m.hidden=!m.hidden;if(!m.hidden)m.innerHTML=`<h3>${t.outline?"Dàn ý mẫu":"Bài mẫu"}</h3><div class="pass" lang="en">${t.text?esc(t.text):t.model.map((x,i)=>(t.model.length>1?`<b>${i+1}.</b> `:"")+esc(x)).join("\n\n")}</div>`},
-  vbac:v=>{topic=-1-v;FC.grp="plan";startCards()}, vtop:v=>{topic=+v;find="";shown=40;render();$("#topic").scrollIntoView({block:"center"});$("#topic").focus({preventScroll:true})}, vjump:()=>{const h=$("#tu-bac");h.scrollIntoView();h.focus({preventScroll:true})},
-  cards:startCards, part:v=>start(fresh(v).slice(0,SIZE[v]).map(u=>u.id)), unit:v=>start([v]), wrong:()=>start(shuf(wrongUnits()).slice(0,10).map(u=>u.id)),
+  vbac:v=>{topic=-1-v;FC.grp="plan";startCards()}, vnhom:v=>{topic=-2-lvW.length-v;FC.grp="plan";startCards()}, vtop:v=>{topic=+v;find="";shown=40;vgo("ds");render();main.querySelector(".kvs").scrollIntoView();$("#topic").focus({preventScroll:true})},
+  vview:v=>{vgo(v);shown=40;render();main.querySelector(`[data-do=vview][data-v=${v}]`)?.focus({preventScroll:true})},
+  cards:v=>startCards(v), part:v=>start(fresh(v).slice(0,SIZE[v]).map(u=>u.id)), unit:v=>start([v]), wrong:()=>start(shuf(wrongUnits()).slice(0,10).map(u=>u.id)),
   gram:v=>start(gunits(v).map(u=>u.id),"practice",v),
   weak:v=>start(shuf(UNITS.filter(u=>(!u.ex||u.qs.some(q=>P.ans[q.id]))&&u.qs.some(q=>q.tag==v))).slice(0,10).map(u=>u.id)),
   test:()=>start([[1,2],[2,8],[3,1],[4,1],[5,14],[6,1],[7,2]].flatMap(([p,n])=>shuf(UNITS.filter(u=>u.part==p&&!u.ex&&!u.kho)).slice(0,n).map(u=>u.id)),"test"),
