@@ -1,15 +1,27 @@
 /* ---------- Biểu cảm của linh vật: thỏ và hải cẩu dùng chung một bộ, mỗi bạn chỉ khác chỗ đặt mắt, miệng và màu mực ----------
-   MOODS[tên] = [tên gọi, khi nào hiện]. faceM trả về e: mắt và mày, m: miệng, x: hình bay quanh đầu, c: má [màu, cỡ] */
+   MOODS[tên] = [tên gọi, khi nào hiện, nhóm]. faceM trả về e: mắt và mày, m: miệng, x: hình bay quanh đầu, c: má [màu, cỡ] */
+const MGR=["Khi học bài","Theo từng ngày","Khi vuốt ve, trêu đùa"];
 const MOODS={
-hi:["Bình thường","Lúc chờ bạn vào học"],vui:["Vui vẻ","Hôm nay bạn đã học"],yay:["Reo hò","Đủ 20 lượt trong ngày"],tuhao:["Tự hào","Học liền từ 3 ngày"],
-lim:["Lim dim","Vừa được vuốt ve"],yeu:["Yêu ơi là yêu","Được vuốt ve lâu"],cuoi:["Cười khúc khích","Bị cù vào bụng"],nguong:["Ngượng","Bị chạm vào má"],
-nhay:["Nháy mắt","Đố bạn một từ"],le:["Lè lưỡi","Trêu bạn"],me:["Mắt sao","Thử món đồ quý"],ngac:["Ngạc nhiên","Bị chạm vào mũi"],
-nghi:["Suy nghĩ","Khi đang nhớ từ"],chong:["Chóng mặt","Vuốt nhanh quá"],gian:["Dỗi","Bị chọc liên tục"],ngu:["Buồn ngủ","Sau 22 giờ"],
-doi:["Đói bài","Bụng no dưới 45%"],buon:["Buồn","Mấy hôm học ít"],khoc:["Khóc","Nhiều ngày không gặp"],oops:["Tiếc quá","Bạn làm sai một câu"]};
+hoc:["Chăm chú","Đang học cùng bạn",0],vui:["Vui vẻ","Đúng một câu",0],nhay:["Nháy mắt","Đúng 2 câu liền",0],tuhao:["Tự hào","Đúng từ 3 câu liền, hoặc điểm cao hơn lần trước",0],me:["Mắt sao","Đúng từ 5 câu liền, hoặc đúng từ 90% cả bài",0],yeu:["Yêu ơi là yêu","Đúng 10 câu liền, hoặc được vuốt ve lâu",0],
+yay:["Reo hò","Đúng từ 80% cả bài, gỡ lại được câu sai, đủ 20 lượt một ngày",0],tiec:["Mở tiệc","Đúng hết cả bài, hoặc qua mục tiêu",0],oops:["Tiếc quá","Sai một câu",0],nghi:["Suy nghĩ","Sai 2 câu liền, hoặc đúng khoảng một nửa",0],covu:["Cổ vũ","Sai từ 3 câu liền, linh vật cổ vũ bạn",0],ngac:["Ngạc nhiên","Đứt chuỗi đúng dài, hoặc bị chạm vào mũi",0],
+hi:["Bình thường","Lúc chờ bạn vào học",1],ngu:["Buồn ngủ","Sau 22 giờ",1],doi:["Đói bài","Bụng no dưới 45%",1],buon:["Buồn","Mấy hôm học ít, hoặc bài quá khó",1],khoc:["Khóc","Nhiều ngày không gặp",1],
+lim:["Lim dim","Vừa được vuốt ve",2],cuoi:["Cười khúc khích","Bị cù vào bụng",2],nguong:["Ngượng","Bị chạm vào má",2],le:["Lè lưỡi","Trêu bạn",2],chong:["Chóng mặt","Vuốt nhanh quá",2],gian:["Dỗi","Bị chọc liên tục",2]};
+/* ---------- Phản ứng theo việc học. Trả về [biểu cảm, lời nói] ----------
+   up, dn: số câu đúng, sai liền nhau tính cả câu này; cu: chuỗi đúng vừa bị đứt; go: số câu sai liền ngay trước; lai: câu này lần trước làm sai */
+const mot=a=>a[Math.random()*a.length|0];
+const phanUng=(ok,{up=0,dn=0,cu=0,go=0,lai=0,dv="câu"})=>ok?
+  up&&up%10==0?["yeu",`${up} ${dv} liền không sai, mình mê bạn luôn!`]:up>=5?["me",`${up} ${dv} liền, đỉnh quá!`]:lai?["tuhao",dv=="từ"?"Từ này lúc nãy quên, giờ nhớ rồi. Mình tự hào ghê!":"Câu này lần trước sai, giờ đúng rồi. Mình tự hào ghê!"]:go>1?["yay","Gỡ lại được rồi, hoan hô!"]:up>=3?["tuhao",`${up} ${dv} liền rồi đó!`]:up==2?["nhay",`Hai ${dv} liền, giữ đà nhé!`]:["vui",mot(["Giỏi lắm!","Chuẩn luôn!","Mình biết bạn làm được mà."])]
+  :dn>=3?["covu",mot(["Phần này khó thật. Mình đọc chậm lại cùng nhau nhé!","Cố lên! Sai lúc luyện thì lúc thi sẽ nhớ.","Đừng nản, mình vẫn ở đây với bạn!"])]:dn==2?["nghi",dv=="từ"?"Từ khó thì lát nữa mình gặp lại, đừng lo nhé.":"Hai câu rồi, mình chậm lại một nhịp nhé."]:cu>=5?["ngac",`Ơ, đứt chuỗi ${cu} ${dv} rồi. Mình làm chuỗi mới nào!`]:["oops",dv=="từ"?mot(["Không sao, từ này sẽ quay lại cho bạn nhớ.","Quên một chút thôi, lát mình ôn lại nhé."]):mot(["Tiếc quá, câu sau gỡ lại nhé.","Không sao, sai một câu là biết thêm một điều."])];
+// Cuối bài: p tỉ lệ đúng từ 0 đến 1, n số câu, lam số câu đã làm, hon số điểm cao hơn lần trước, dich: vừa qua mục tiêu
+const ketQua=(p,{n=9,lam=n,hon=0,dich=0,dv="câu"}={})=>!lam?["doi","Chưa có câu nào hết, mình vẫn ngồi chờ bạn đây."]:dich?["tiec",`Qua mục tiêu ${dich} rồi! Mở tiệc ăn mừng thôi!`]:p>=1&&n>2?["tiec",dv=="từ"?"Nhớ hết sạch! Mở tiệc ăn mừng thôi!":"Không sai câu nào! Mở tiệc ăn mừng thôi!"]:p>=.9?["me","Giỏi quá trời, mắt mình sáng rực luôn nè!"]:hon>0?["tuhao",`Cao hơn lần trước ${hon} điểm. Mình tự hào về bạn lắm!`]
+  :p>=.8?["yay","Làm tốt lắm! Mình muốn nhảy cẫng lên đây."]:p>=.6?["vui",dv=="từ"?"Khá lắm! Ôn lại mấy từ còn quên là chắc ngay.":"Khá lắm! Xem lại vài câu sai là chắc ngay."]:p>=.4?["nghi",`Được khoảng một nửa. Mình cùng xem lại mấy ${dv} ${dv=="từ"?"còn quên":"sai"} nhé.`]:p>=.2?["covu",dv=="từ"?"Nhiều từ mới quá mà. Gặp thêm vài lần là nhớ, cố lên!":"Bài này khó thật. Xem lời giải rồi làm lại, lần sau sẽ khác. Cố lên!"]:["buon","Bài này hơi quá sức nhỉ. Không sao, mình ôn bài dễ hơn trước nhé."];
+// Lúc rảnh, trong vòng nửa tiếng sau khi học: theo mười câu gần nhất
+const ganDay=(ok,n)=>{const p=ok/n,t=`Nãy giờ đúng ${ok}/${n} câu`;return p>=.9?["tuhao",`${t}. Mình khoe với cả xóm đây!`]:p>=.8?["yay",`${t}, giỏi quá!`]:p>=.6?["vui",`${t}, mình vui lắm!`]:p>=.4?["nghi",`${t}. Mình đang nghĩ xem nên ôn lại phần nào.`]:["covu",`${t}. Phần đó khó thật, nhưng mình tin bạn. Cố lên!`]};
 const GX={tho:{a:82,b:118,y:98,r:6.400,q:.82,w:4,mx:100,my:114,ms:1,bw:3.200},hc:{a:71.800,b:126.400,y:112,r:10.300,q:1,w:3.600,mx:99.800,my:124,ms:.95,bw:3.600}};
 const at=(x,y,s,v,r=0)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:""} scale(${s})">${v}</g>`,bay=(v,k=0)=>`<g class="bay" style="animation-delay:-${k}s">${v}</g>`;
 const timP=(x,y,s,f="#ff8fb0")=>at(x,y,s,pa("M0 9C-15 0-9-11 0-4.500 9-11 15 0 0 9Z",f)+el(-4.500,-3.500,1.800,2.500,"#fff",30,'opacity=".6"'));
 const tear=(x,y,s)=>at(x,y,s,pa("M0-7C4-1 5 1 5 3.500A5 5 0 0 1-5 3.500C-5 1-4-1 0-7Z","#a9dcf7",'stroke="#7cc0e8" stroke-width="1.2"')+ci(-1.800,3,1.300,"#fff"));
+let matNho=false; // mặt nhỏ trên đầu trang và thanh tiến độ: bỏ hình bay quanh đầu cho gọn
 const faceM=(mood,kind,ink)=>{
   const o=GX[kind],{a,b,y,r,q,w,mx,my,ms,bw}=o,hc=kind=="hc",E=[[a,-1],[b,1]],L=(d,k=w)=>ln(d,ink,k),two=f=>E.map(([x,m])=>f(x,m)).join("");
   const open=(x,k=1,dx=0,dy=0)=>`<ellipse cx="${x}" cy="${y}" rx="${r*q*k}" ry="${r*k}" fill="${ink}"/>`+ci(x+r*(.26+dx),y-r*(.32-dy),r*.36,"#fff")+ci(x-r*(.34-dx),y+r*(.36+dy),r*.18,"#fff");
@@ -36,14 +48,17 @@ const faceM=(mood,kind,ink)=>{
   nghi:()=>[two(x=>open(x,1,.18,-.28))+L(`M${a-r*.9} ${y-r*1.500}Q${a} ${y-r*1.750} ${a+r*.9} ${y-r*1.500}`,bw)+L(`M${b-r*.9} ${y-r*1.850}Q${b} ${y-r*2.500} ${b+r*.9} ${y-r*1.900}`,bw),mo(1,ln("M-4 3q5-3 8 0",ink,2.600)),bay(ci(160,64,2.600,"#c9a6ee")+ci(168,54,4,"#c9a6ee"))+bay(ci(182,36,14,"#f0e4ff").replace("/>",' stroke="#c9a6ee" stroke-width="2"/>')+ln("M178 32q0-5 4.500-5t4.500 4.500q0 3-4.500 5v2","#9a72cf",2.800)+ci(182.500,43.500,1.700,"#9a72cf"),.3)],
   chong:()=>[two((x,m)=>ln(`M${x} ${y}a${r*.25} ${r*.25} 0 0 1 ${r*.5} 0a${r*.5} ${r*.5} 0 0 1-${r} 0a${r*.75} ${r*.75} 0 0 1 ${r*1.500} 0a${r} ${r} 0 0 1-${r*2} 0`,ink,2.400)),mo(1,ln("M-8 3q2-5 4 0t4 0 4 0 4 0",ink,2.400)),bay(star5(160,54,.6)+star5(182,64,.75)+star5(38,56,.65)),[P0,1]],
   gian:()=>[two((x,m)=>L(`M${x-r} ${y+(m<0?-1:1)*r*.2}Q${x} ${y+r*.45} ${x+r} ${y-(m<0?-1:1)*r*.2}`))+brow(1.150,-1.300,0),mo(1,ln("M-4 4q4-5 8 0",ink,2.800)),bay(ln("M166 62q-6-2-7-8M172 60q-1-6 4-10M176 66q6 0 8 6M168 70q4 5 1 9","#f27a98",3.600)),["#ff93ad",1.550]],
+  hoc:()=>[two(x=>open(x,1.040,.1,-.1))+brow(1.700,.25,.8),mo(.95,ln("M-5 2Q0 5.500 5 2",ink,2.600)),bay(at(170,58,1,pa("M-20-9Q-10-15 0-8Q10-15 20-9V10Q10 4 0 11Q-10 4-20 10Z","#fff",'stroke="#8fb4ea" stroke-width="2.200" stroke-linejoin="round"')+ln("M0-8V10","#8fb4ea",1.800)+ln("M-15-4q5-3 10 0M-15 2q5-3 10 0M6-4q4-3 9 0","#c3d6f3",1.800)+ln("M9 4L21-13","#ffc56e",5)+ln("M8.200 5.200L7 7","#7a5a66",2.600)+ln("M20.200-11.800L21.400-13.600","#ff9db3",5)))],
+  covu:()=>[two(x=>open(x,1.120))+brow(1.850,-.2,1),mo(1,laugh),bay(at(168,64,1,ln("M-6 26L4-26","#c98f6b",3.800)+pa("M4-26Q14-33 27-25Q24-17 26-6Q13-13 0-5Z","#ff8fb0",'stroke="#e0708f" stroke-width="1.600" stroke-linejoin="round"')+star5(14,-17,.42,"#fff")))+bay(ln("M27 74l-10-4M24 87l-11 1M29 62l-8-7","#ffb3c7",3.600),.7),[HOT,1.200]],
+  tiec:()=>[two(up),mo(1.100,laugh),[["#ff8fb0",22,52,30],["#8fd0c0",12,78,-20],["#ffd45e",36,36,60],["#c9a6ee",166,42,-35],["#ff8fb0",186,60,20],["#8fb4ea",178,86,70],["#ffd45e",194,38,-15],["#8fd0c0",152,26,40]].map(([c,x,z,g],i)=>bay(`<rect x="${x-4}" y="${z-2.500}" width="8" height="5" rx="1.500" fill="${c}" transform="rotate(${g} ${x} ${z})"/>`,i*.37)).join("")+bay(ln("M8 60q5-5 1-10t2-10","#ff9dbd",3)+ln("M190 78q-5-5 0-10t-1-10","#c9a6ee",3),.5)+bay(star5(26,92,.55)+star5(172,66,.6),1),[HOT,1.300]],
   ngu:()=>[two(dn),mo(.8,el(0,4,3.200,3.800,"#ef7f9c",0,st2)),[[158,72,.7,0],[170,56,.95,.6],[184,34,1.250,1.200]].map(([x,z,s,k])=>bay(at(x,z,s,ln("M-5-6H5L-5 6H5","#a98fd8",3.200)),k)).join("")],
   doi:()=>[two(x=>wet(x,1.100))+brow(1.800,.7,.4),mo(.9,laugh+pa("M5 5c3 4 3.500 6 2 8s-5 1-4-2z","#a9dcf7")),bay(ci(156,62,2.600,"#f3a9c3")+ci(163,53,4,"#f3a9c3"))+bay(el(180,34,19,16,"#fff6fa",0,'stroke="#f3a9c3" stroke-width="2"')+(hc?fishP(180,34,.8,"#8fc4ea",-10):at(180,35,.85,pa("M-10 10Q-12-6 2-9 12-6 6 2-2 8-10 10Z","#ff9f5a",'stroke="#e27e36" stroke-width="1.4"',0)+ln("M-3 0l4 3M0-4l4 3","#e27e36",1.500)+ln("M4-7q2-8 8-8M5-6q6-5 11-1","#7dbb7f",3))),.3),[PAL,.9]],
   buon:()=>[two(x=>wet(x))+brow(1.750,1.150,.2),mo(1,frown),`<g class="roi">${tear(b+r*.7,y+r*1.700,hc?.85:.7)}</g>`,[PAL,.9]],
   khoc:()=>[two(dn)+brow(1.300,1.300,.1),mo(1,pa("M-7 8Q-6-1 0-1T7 8Q0 4.500-7 8Z","#ef7f9c",st2)),two((x,m)=>`<g class="roi" style="animation-delay:${m>0?-.7:0}s">${tear(x+m*r*.35,y+r*1.500,hc?1:.8)}</g><g class="roi" style="animation-delay:${m>0?-1.300:-.5}s">${tear(x+m*r*.8,y+r*2.700,hc?.75:.6)}</g>`),[PAL,.9]],
   oops:()=>[hc?ln("M65 110q7 6 16 4M135 110q-7 6-16 4",ink,3.600)+ln("M64 103q8-2 14-7M136 103q-8-2-14-7",ink,3.400):ln("M76 96q6 6 13 4M124 96q-6 6-13 4",ink,4),hc?ln("M95 125q5-4 10 0",ink,2.200):ln("M94 120q6-5 12 0",ink,2.600)]};
-  const[e,m,x="",c=[P0,1]]=(Object.hasOwn(M,mood)?M[mood]:M.hi)();return{e:mood=="hi"||mood=="vui"?`<g class="mat">${e}</g>`:e,m,x,c};
+  const[e,m,x="",c=[P0,1]]=(Object.hasOwn(M,mood)?M[mood]:M.hi)();return{e:mood=="hi"||mood=="vui"?`<g class="mat">${e}</g>`:e,m,x:matNho?"":x,c};
 };
-const UPM=["yay","me"]; // hai lúc giơ cao hai tay
+const UPM=["yay","me","tiec"]; // lúc giơ cao hai tay
 // Món đồ mới dùng chung cho cả hai bạn: phần vẽ riêng của từng bạn nằm trong x.tho và x.hc
 const itm=(id,kind)=>{const x=ITEMS[id];return x?.[kind]?{...x,...x[kind]}:x};
 /* ---------- Được vuốt ve: lăn ra nằm ngửa phơi bụng. Áo và cánh tạm cởi cho lộ bụng, mũ và kính vẫn đội.

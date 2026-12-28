@@ -71,4 +71,5 @@ const petSvg=(st,wear={},mood="hi",w=150,label="",kind=petKind(),fit=1)=>{if(kin
   ${mood=="yay"||st==4&&mood!="me"&&mood!="tuhao"?star5(24,60,1)+star5(178,54,.9)+(st==4?star5(16,112,.6)+star5(186,110,.6):""):""}</svg>`;
 };
 const petFace=(st,wear,w,kind=petKind(),mood="hi")=>{const H=itm(wear?.head,kind),p=STAGES[st][2],y=H?.tall;
-  return petSvg(st,wear&&{head:wear.head,face:wear.face},mood,w,"",kind).replace(/viewBox="[^"]*"/,`viewBox="${y?`${100-(134-y)/2*p} ${190+(y-190)*p} ${(134-y)*p} ${(134-y)*p}`:kind=="hc"&&(H?.top||H?.big)?`${100-77*p} ${190-187*p} ${154*p} ${154*p}`:kind=="hc"?`${100-68*p} ${190-172*p} ${136*p} ${136*p}`:`${100-62*p} ${190-184*p} ${124*p} ${136*p}`}"`)};
+  matNho=true;const v=petSvg(st,wear&&{head:wear.head,face:wear.face},mood,w,"",kind);matNho=false;
+  return v.replace(/viewBox="[^"]*"/,`viewBox="${y?`${100-(134-y)/2*p} ${190+(y-190)*p} ${(134-y)*p} ${(134-y)*p}`:kind=="hc"&&(H?.top||H?.big)?`${100-77*p} ${190-187*p} ${154*p} ${154*p}`:kind=="hc"?`${100-68*p} ${190-172*p} ${136*p} ${136*p}`:`${100-62*p} ${190-184*p} ${124*p} ${136*p}`}"`)};
