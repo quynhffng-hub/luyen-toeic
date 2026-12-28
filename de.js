@@ -99,10 +99,10 @@ qs:[["What are team members asked to bring?",["A dessert","Sandwiches","Drinks",
 ["What is suggested about Green Lake Park?",["Parking is not always free","It has a bowling alley","It opens at 11 A.M.","Families cannot enter"],"Chỗ đỗ xe miễn phí vào cuối tuần, tức là ngày thường có thể mất phí.","Suy luận"]]},
 {title:"Hai văn bản: tờ rơi khóa học và email",text:`TOWN LANGUAGE CENTER: Summer courses
 
-Spanish 1    Mon. and Wed.    6 P.M.     Room 3
-Spanish 2    Tue. and Thu.    6 P.M.     Room 3
-French 1     Mon. and Wed.    7:30 P.M.  Room 5
-Japanese 1   Saturday         10 A.M.    Room 1
+Spanish 1    Mon. and Wed.    6 P.M.      Room 3
+Spanish 2    Tue. and Thu.    6 P.M.      Room 3
+French 1     Mon. and Wed.    7:30 P.M.   Room 5
+Japanese 1   Saturday         10 A.M.     Room 1
 
 Each course is eight weeks long and costs $120. Students with a valid student card pay $90. Books are not included.
 
