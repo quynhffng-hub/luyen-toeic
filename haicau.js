@@ -68,13 +68,13 @@ const sealSvg=(st,wear={},mood="hi",w=150,label="")=>{
   const lay=(k,p,f=k)=>{let v=I(k)?.[p]||"";if(typeof v=="function")v=v(id+k);return v&&`<g transform="${FIT[f]}">${v}</g>`},clip=(c,v)=>v&&`<g clip-path="url(#${id}${c})">${v}</g>`;
   const arm=(k,sh)=>`<g>${net(k+"F",b?.c||"#fff")}${b?.af?`<clipPath id="${id}${k}"><path d="${NET[k+"F"]}"/></clipPath><g clip-path="url(#${id}${k})">${b.af[k]}</g>`:b?.c?"":`<g transform="${PX}">${pa(sh,SHD)}</g>`}${net(k+"L",NL)}</g>`;
   const eye=I("face")?.hide?"":mood=="hi"?["mat1","mat2","may1","may2"].map(k=>net(k,ND)).join(""):yay?line("M64 114q8.500-11 17 0M119 114q8.500-11 17 0",ND,3.600)+line("M65 99q7-4 14-1M121 98q7-3 14 1",ND,3.400):line("M65 110q7 6 16 4M135 110q-7 6-16 4",ND,3.600)+line("M64 103q8-2 14-7M136 103q-8-2-14-7",ND,3.400);
-  const hx=yay?153:149,hy=yay?155:163;
+  const hx=yay?153:149,hy=yay?155:163,neck=clip("t",lay("neck","u"))+lay("neck","d");
   return`<svg viewBox="${vbox(st,wear)}" width="${w}" height="${w}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}><clipPath id="${id}t"><path d="${NET.thanF}"/><path d="${NET.tayTF}"/><path d="${NET.tayPF}"/></clipPath><clipPath id="${id}d"><path d="${NET.dauF}"/></clipPath><radialGradient id="${id}m"><stop offset="0" stop-color="#ffc9cd"/><stop offset=".45" stop-color="#ffd3d6" stop-opacity=".8"/><stop offset="1" stop-color="#ffe1e2" stop-opacity="0"/></radialGradient>
   <g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${el(96,186.500,43,6.800,"#f0e7ea")}
   ${lay("back","b")}${lay("body","b","wing")}${lay("head","b")}${b?.t?`<g transform="${FIT.body}">${b.t(id)}</g>`:net("duoiF","#fff")+`<g transform="${PX}">${pa("M384 1112Q432 1092 440 1050L468 1106 420 1130Z",SHD)}</g>`+net("duoiL",NL)}
   ${net("thanF","#fff")}${clip("t",(b?"":`<g transform="${PX}">${pa("M846 955C850 1062 762 1130 640 1135 545 1138 482 1108 452 1040L420 1060 430 1200H900V955Z",SHD)}</g>`)+lay("body","u"))}${net("thanL",NL)}${b?.t?line("M70.500 171Q71.500 176 75 181",NL,3):""}
-  ${arm("tayT","M384 952Q430 985 482 955 476 985 452 990L400 992Z")}${arm("tayP","M842 955Q890 975 930 958L915 990 870 990Z")}
-  ${lay("body","d")}${clip("t",lay("neck","u"))}${lay("neck","d")}
+  ${b?.cv?"":arm("tayT","M384 952Q430 985 482 955 476 985 452 990L400 992Z")}${b?.cv?"":arm("tayP","M842 955Q890 975 930 958L915 990 870 990Z")}
+  ${lay("body","d")}${b?.cv&&!I("neck")?.over?"":neck}
   ${net("dauF","#fff")}<g transform="${PX}">${pa("M296 812C340 850 410 868 482 871L455 884C380 876 320 845 290 806ZM1000 812C956 850 890 866 822 871L852 884C920 876 975 845 1005 806Z",SHD)}${el(350,692,118,112,`url(#${id}m)`)}${el(935,692,118,112,`url(#${id}m)`)}${line("M356 714L350 737M386 715L388 737M901 715L902 737M932 714L939 737","#ffbfc6",13)}</g>
   ${clip("d",lay("face","u")+lay("head","u"))}${net("dauL",NL)}
   ${["r1","r2","r3","r4"].map(k=>net(k,"#9c7476")).join("")}${eye}${net("mui",ND)}<g transform="${PX}">${el(615,677,27,22,"#694949")}${el(676,677,27,22,"#694949")}</g>${net("ruoi",ND)}${yay?line("M93.500 121.500q3.200 4.500 6.500 0 3.200 4.500 6.500 0",ND,2.200):mood=="oops"?line("M95 125q5-4 10 0",ND,2.200):""}
