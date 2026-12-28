@@ -55,6 +55,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `nguphap.js` | Ngữ pháp mức 700+: 6 bài giảng, 72 câu Part 5, 36 câu sửa lỗi (tự soạn) |
 | `tuvung.js` | 390 từ và cụm từ thêm sau, 26 chủ đề (tự soạn) |
 | `tucap.js` | 300 từ và cụm từ theo bốn bậc khó dần, 20 chủ đề (tự soạn) |
+| `tucap5.js` | Bậc 5: 195 từ và cụm từ hướng tới 750 trở lên, 13 chủ đề (tự soạn) |
 | `nangcao.js` | Part 3, 4, 7 mức khó, có bảng biểu và bài đọc 1-3 văn bản dài (tự soạn) |
 | `nghe.js` | Bài nghe thêm: 8 tranh tự vẽ cho Part 1, Part 2, 3, 4 (tự soạn) |
 | `docthem.js` | Bài đọc thêm cho Part 5, 6, 7 (tự soạn) |

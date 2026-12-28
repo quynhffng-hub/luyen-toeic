@@ -25,7 +25,7 @@ function clean(o){ // dữ liệu đọc về luôn được ép kiểu trước
   for(const k in o.sw||{})if(TM[k])r.sw[k]={s:lim(o.sw[k].s,0,100,0),n:num(o.sw[k].n,1),t:num(o.sw[k].t)};
   for(const k in o.bk||{})if(/^[a-z]{2}:[a-z0-9-]+$/.test(k)&&BANK_KEYS.has(k.slice(0,2)))r.bk[k]=num(o.bk[k]);
   for(const k in o.flip||{})if(/^[1-9]\d{0,3}$/.test(k))r.flip[k]=lim(o.flip[k],0,999,0); // số ván Lật thẻ: điểm cao nhất
-  for(const g in r.ai)for(let i=1;i<=12;i++){const x=lim(o.ai?.[g]?.[i],0,3,0);if(x)r.ai[g][i]=x} // Leo ải: số sao của từng ải
+  for(const g in r.ai)for(let i=1;i<=15;i++){const x=lim(o.ai?.[g]?.[i],0,3,0);if(x)r.ai[g][i]=x} // Leo ải: số sao của từng ải
   for(const k of Object.keys(o.own||{}).slice(0,100)){const x=o.own[k];if(!x||typeof x!="object"||!k.trim()||k.length>60||k=="__proto__")continue; // đề nghe của riêng bạn: chỉ có đáp án và điểm, không có âm thanh
     const s=v=>String(v||"").replace(/[^A-D-]/g,"").slice(0,100).padEnd(100,"-");
     r.own[k]=x.x?{t:num(x.t),x:1}:{t:num(x.t),f:x.f=="o"||x.f=="r"?x.f:"m",a:s(x.a),k:s(x.k),g:x.g?1:0,h:(Array.isArray(x.h)?x.h:[]).map(y=>({t:num(y?.t),ok:lim(y?.ok,0,100,0),n:lim(y?.n,1,100,100)})).slice(-10)}}
@@ -172,7 +172,7 @@ function hush(){token++;playing="";try{tts?.stop()}catch{}try{window.speechSynth
 // Viết chữ viết tắt ra đúng cách đọc: Mr. là mister, không phải "em a"
 const SAY=[[/résumés/gi,"rezzamays"],[/résumé/gi,"rezzamay"],[/\bMr\b\.?/g,"Mister"],[/\bMrs\b\.?/g,"Missus"],[/\bMs\b\.?/g,"Miz"],[/\bDr\b\.?/g,"Doctor"],[/\b([AaPp])\.[Mm]\.(?=\s+[A-Z]|\s*$)/g,"$1M."],[/\b([AaPp])\.[Mm]\./g,"$1M"]];
 // Từ một mình mà giọng máy hay đọc nhầm: động từ thêm "to" để nhấn đúng âm tiết, "live" là /lɪv/
-const SOLO={live:"liv"};"present conduct permit estimate coordinate escort update refund increase decrease delegate".split(" ").forEach(w=>{if(WORDS.some(x=>x.w==w&&x.pos=="v"))SOLO[w]="to "+w});
+const SOLO={live:"liv"};"present conduct permit estimate coordinate escort update refund increase decrease delegate attribute".split(" ").forEach(w=>{if(WORDS.some(x=>x.w==w&&x.pos=="v"))SOLO[w]="to "+w});
 const spoken=t=>SOLO[String(t).trim().toLowerCase()]||SAY.reduce((x,[a,b])=>x.replace(a,b),String(t));
 async function speak(ls,id){ls=ls.map(l=>({...l,text:spoken(l.text)})); // trả về true nếu nghe hết
   hush();const my=token;playing=id;paintPlay();let ok=true;
@@ -274,7 +274,7 @@ const PACT={petkind:v=>{const p=P.pet;if(p.k==v||!Object.hasOwn(PETS,v))return;[
   petpat:()=>{const k=WORDS.filter(w=>P.cards[w.id]),w=k.length&&Math.random()<.5?shuf(k)[0]:null;SAYS_={m:"yay",t:w?`Đố bạn nhớ: <b lang="en">${w.w}</b> nghĩa là ${w.vi}.`:shuf([PETS[P.pet.k].say,...CHEER].filter(x=>x!=SAYS_?.t))[0]};render();main.querySelector(".stagev")?.focus({preventScroll:true})}};
 const wordRow=w=>{if(w.basic)return`<div class="word"><div><b>${w.w}</b><br>${w.vi}<br><span class="small soft">Từ thông dụng, chưa có ví dụ</span></div><button class="say" data-do="csay" data-v="${w.w}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`;const c=P.cards[w.id];return`<div class="word"><div><b>${w.w}</b> <span class="soft small">${w.ipa} · ${w.pos}</span><br>${w.vi}<br><span class="small soft"><span lang="en">${w.ex}</span>${find.trim()?`<br>${w.exVi}`:""}</span>${c?`<br><span class="small" style="color:var(--rose)">${c.b>=4?"Đã thuộc":"Đang học"}</span>`:""}</div><button class="say" data-do="say" data-v="${w.id}" aria-label="Nghe từ ${w.w}">${icon}</button></div>`};
 const lvW=VBAC.map((_,i)=>VOCAB.filter(t=>t.lv==i+1).flatMap(t=>t.words)); // từ của mỗi bậc
-const pool=()=>topic<-1?lvW[-2-topic]:topic<0?WORDS:VOCAB[topic].words; // topic: -1 là tất cả, -2 là Bậc 1, -5 là Bậc 4
+const pool=()=>topic<-1?lvW[-2-topic]:topic<0?WORDS:VOCAB[topic].words; // topic: -1 là tất cả, -2 là Bậc 1, -6 là Bậc 5
 function vbacL(){
   const nw=a=>a.filter(w=>!P.cards[w.id]).length,go=lvW.findIndex(nw);
   return`<h2 id="tu-bac" tabindex="-1" style="scroll-margin-top:130px">Học từ theo bậc, khó dần</h2><p class="soft">${lvW.flat().length} từ và cụm từ mới, xếp từ dễ đến khó. Mỗi lượt gồm từ đến hạn ôn và vài từ mới của bậc đó. Bậc nào cũng mở sẵn.</p><div class="cols">${VBAC.map(([n,d],i)=>{const a=lvW[i],k=a.length-nw(a),b=a.filter(w=>P.cards[w.id]?.b>=4).length;
@@ -297,7 +297,7 @@ const refind=()=>{shown=40;$("#vocab").classList.toggle("finding",!!find.trim())
 function vocab(){
   const p=pool(),d=p.filter(w=>P.cards[w.id]?.due<=Date.now()).length,n=p.filter(w=>!P.cards[w.id]).length,k=p.filter(w=>P.cards[w.id]?.b>=4).length;
   return `<section class="stackv ${find.trim()?"finding":""}" id="vocab"><h1>Từ vựng</h1><p class="soft">Từ bạn nhớ sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày. Từ quên quay lại ngay. Muốn học từ dễ đến khó, xem mục <a href="#tu-vung" data-do="vjump">Học từ theo bậc</a>.</p>
-  <div class="set"><label for="topic">Chủ đề<select id="topic"><option value="-1">Tất cả chủ đề (${WORDS.length})</option><optgroup label="Trọn một bậc">${VBAC.map(([n],i)=>`<option value="${-2-i}" ${-2-i==topic?"selected":""}>Bậc ${i+1}: ${n} (${lvW[i].length})</option>`).join("")}</optgroup>${[0,1,2,3,4].map(l=>`<optgroup label="${l?`Chủ đề của Bậc ${l}`:"Chủ đề chung"}">${VOCAB.map((t,i)=>(t.lv||0)==l?`<option value="${i}" ${i==topic?"selected":""}>${t.topic} (${t.words.length})</option>`:"").join("")}</optgroup>`).join("")}</select></label>
+  <div class="set"><label for="topic">Chủ đề<select id="topic"><option value="-1">Tất cả chủ đề (${WORDS.length})</option><optgroup label="Trọn một bậc">${VBAC.map(([n],i)=>`<option value="${-2-i}" ${-2-i==topic?"selected":""}>Bậc ${i+1}: ${n} (${lvW[i].length})</option>`).join("")}</optgroup>${[0,...VBAC.map((_,i)=>i+1)].map(l=>`<optgroup label="${l?`Chủ đề của Bậc ${l}`:"Chủ đề chung"}">${VOCAB.map((t,i)=>(t.lv||0)==l?`<option value="${i}" ${i==topic?"selected":""}>${t.topic} (${t.words.length})</option>`:"").join("")}</optgroup>`).join("")}</select></label>
   <label for="find">Tra từ<input id="find" type="search" enterkeyhint="search" autocomplete="off" value="${esc(find)}" placeholder="Gõ tiếng Anh hoặc nghĩa tiếng Việt"></label></div>
   <div class="stackv unfind"><h2>Flashcard</h2><div class="set">${[["mode","Kiểu thẻ",MODES],["grp","Từ cần học",GROUPS],["size","Số thẻ",{10:"10 thẻ",20:"20 thẻ",30:"30 thẻ",50:"50 thẻ"}]].map(([k,l,o])=>`<label for="fc-${k}">${l}<select id="fc-${k}">${Object.entries(o).map(([v,t])=>`<option value="${v}" ${FC[k]==v?"selected":""}>${t}</option>`).join("")}</select></label>`).join("")}</div>
   <div class="row"><button class="btn go" data-do="cards">Học flashcard</button><span id="fcn">${d} đến hạn, ${n} từ mới, ${k} đã thuộc</span></div><p id="fcmsg" role="status"></p>
@@ -654,21 +654,21 @@ const keysW=w=>[...norm(w.vi).split(/[,;]/).map(x=>"v"+x.replace(/\(.*?\)/g,"").
 const nearW=(a,b)=>{const t=w=>keysW(w).filter(x=>x[0]=="v").map(x=>x.slice(1)).filter(Boolean),B=t(b);return t(a).some(x=>B.some(y=>x==y||(" "+x+" ").includes(" "+y+" ")||(" "+y+" ").includes(" "+x+" ")))};
 // Trong một lượt Nối cặp, hai nghĩa không được mở đầu giống nhau (giảm nhẹ / giảm bớt), kẻo nối đúng ý mà vẫn bị tính sai
 const keysM=w=>[...keysW(w),...norm(w.vi).replace(/\(.*?\)/g,"").split(/[,;]/).map(x=>x.trim().split(/ +/).find(y=>!/^(su|viec|nguoi|nhan|vien|nha|cai|bi|co|khong|duoc|lam|ban|mot|cach|tinh|dieu|cho|o|phan|de)$/.test(y))).filter(Boolean).map(x=>"f"+x)];
-/* Leo ải: Nối cặp, Ghép chữ, Điền nhanh đều có 12 ải khó dần, mỗi bậc từ vựng 3 ải. Ải nào cũng mở sẵn, mỗi ải giữ số sao cao nhất
+/* Leo ải: Nối cặp, Ghép chữ, Điền nhanh đều có 15 ải khó dần, mỗi bậc từ vựng 3 ải. Ải nào cũng mở sẵn, mỗi ải giữ số sao cao nhất
    m: per cặp × r lượt, x nghĩa thừa, near cùng chủ đề, ear chỉ nghe, s giây cho cả ải
    l: từ dài a đến z chữ, n từ, x chữ thừa, h lượt gợi ý, ex chỉ cho câu ví dụ
    f: n câu, s giây mỗi câu, o lựa chọn, vi có bản dịch, near các từ trông giống nhau */
 const AI={
- m:[{per:5,r:2},{per:6,r:2},{per:6,r:2,s:90},{per:6,r:2,x:1},{per:5,r:2,ear:1},{per:6,r:3,x:1,s:120},{per:6,r:3,near:1},{per:6,r:2,x:1,ear:1},{per:6,r:3,x:1,near:1,s:110},{per:5,r:3,x:2,near:1},{per:6,r:3,x:1,ear:1,s:150},{per:5,r:4,x:2,near:1,s:100}],
- l:[{a:4,z:5,n:6,h:5},{a:5,z:6,n:6,h:4},{a:6,z:7,n:8,h:4},{a:6,z:7,n:8,x:1,h:4},{a:7,z:8,n:8,x:1,h:3},{a:7,z:9,n:8,x:2,h:3},{a:6,z:8,n:8,h:3,ex:1},{a:8,z:9,n:8,x:1,h:3,ex:1},{a:9,z:10,n:8,x:2,h:2,ex:1},{a:7,z:9,n:8,x:2,h:2,ex:1},{a:9,z:10,n:8,x:2,h:2,ex:1},{a:10,z:12,n:8,x:2,h:1,ex:1}],
- f:[{n:8,s:25,o:3,vi:1},{n:10,s:20,o:4,vi:1},{n:10,s:15,o:4,vi:1},{n:10,s:25,o:4},{n:10,s:20,o:4},{n:12,s:18,o:4,near:1},{n:12,s:22,o:4,near:1},{n:12,s:18,o:5,near:1},{n:12,s:15,o:5,near:1},{n:12,s:20,o:6,near:1},{n:14,s:16,o:6,near:1},{n:15,s:13,o:6,near:1}]
+ m:[{per:5,r:2},{per:6,r:2},{per:6,r:2,s:90},{per:6,r:2,x:1},{per:5,r:2,ear:1},{per:6,r:3,x:1,s:120},{per:6,r:3,near:1},{per:6,r:2,x:1,ear:1},{per:6,r:3,x:1,near:1,s:110},{per:5,r:3,x:2,near:1},{per:6,r:3,x:1,ear:1,s:150},{per:5,r:4,x:2,near:1,s:100},{per:6,r:3,x:2,near:1,s:100},{per:6,r:3,x:2,ear:1,s:140},{per:6,r:4,x:2,near:1,s:110}],
+ l:[{a:4,z:5,n:6,h:5},{a:5,z:6,n:6,h:4},{a:6,z:7,n:8,h:4},{a:6,z:7,n:8,x:1,h:4},{a:7,z:8,n:8,x:1,h:3},{a:7,z:9,n:8,x:2,h:3},{a:6,z:8,n:8,h:3,ex:1},{a:8,z:9,n:8,x:1,h:3,ex:1},{a:9,z:10,n:8,x:2,h:2,ex:1},{a:7,z:9,n:8,x:2,h:2,ex:1},{a:9,z:10,n:8,x:2,h:2,ex:1},{a:10,z:12,n:8,x:2,h:1,ex:1},{a:6,z:8,n:8,x:3,h:2,ex:1},{a:8,z:10,n:10,x:2,h:2,ex:1},{a:10,z:13,n:10,x:2,h:1,ex:1}],
+ f:[{n:8,s:25,o:3,vi:1},{n:10,s:20,o:4,vi:1},{n:10,s:15,o:4,vi:1},{n:10,s:25,o:4},{n:10,s:20,o:4},{n:12,s:18,o:4,near:1},{n:12,s:22,o:4,near:1},{n:12,s:18,o:5,near:1},{n:12,s:15,o:5,near:1},{n:12,s:20,o:6,near:1},{n:14,s:16,o:6,near:1},{n:15,s:13,o:6,near:1},{n:14,s:18,o:6,near:1},{n:15,s:14,o:6,near:1},{n:18,s:12,o:6,near:1}]
 };
 const tellA=(k,n)=>{const c=AI[k][n-1];return(k=="m"?[`${c.per*c.r} cặp`,c.ear&&"chỉ nghe, không thấy chữ",c.near&&"từ cùng chủ đề",c.x&&`${c.x} nghĩa thừa mỗi lượt`,c.s&&`${c.s} giây`]
   :k=="l"?[`${c.n} từ, ${c.a} đến ${c.z} chữ cái`,c.ex&&"chỉ có câu ví dụ",c.x&&`${c.x} chữ thừa`,`${c.h} gợi ý`]
   :[`${c.n} câu`,`${c.o} lựa chọn`,c.near&&"từ trông giống nhau",c.vi?"có bản dịch":"không có bản dịch",`${c.s} giây mỗi câu`]).filter(Boolean).join(", ")};
 const starA=(n,w=22)=>`<span role="img" aria-label="${n} trên 3 sao" style="white-space:nowrap">${[1,2,3].map(i=>`<svg viewBox="-11 -11 22 22" width="${w}" height="${w}" aria-hidden="true">${star5(0,0,1,i<=n?"#f2b632":"#f3d3df")}</svg>`).join("")}</span>`;
 const nextA=k=>{const i=AI[k].findIndex((_,i)=>!P.ai[k][i+1]);return i<0?0:i+1}; // ải đầu tiên chưa có sao
-const statA=k=>{const a=Object.values(P.ai[k]);return a.length?`Đã qua ${a.length}/12 ải, ${a.reduce((x,y)=>x+y,0)}/36 sao`:"12 ải, khó dần"};
+const statA=k=>{const a=Object.values(P.ai[k]);return a.length?`Đã qua ${a.length}/${AI[k].length} ải, ${a.reduce((x,y)=>x+y,0)}/${AI[k].length*3} sao`:`${AI[k].length} ải, khó dần`};
 function pickA(a,n){const rank=w=>{const c=P.cards[w.id];return!c?1:c.due<=Date.now()?0:2};return shuf(a).sort((x,y)=>rank(x)-rank(y)).slice(0,n)} // từ đến hạn trước, rồi từ mới
 function startA(k,n){
   const c=AI[k][n-1],b=(n-1)/3|0,W0=lvW[b];
@@ -697,7 +697,7 @@ const RULEA={m:"Nhầm nhiều nhất 1 lần được 3 sao, nhiều nhất 4 l
 function mapA(){
   const k=G.k,g=GAMES[k],go=nextA(k),old=P.best[k];
   return`<div class="sess"><div><button class="btn" data-do="quit">Thoát</button></div><div class="row">${lamb("hi",110)}<div style="flex:1 1 240px"><h1>${g.name}</h1><p>${statA(k)}. ${RULEA[k]}</p></div></div>
-  <div class="row">${go?`<button class="btn go" data-do="ai" data-v="${k}-${go}">${go>1?`Chơi tiếp ải ${go}`:"Bắt đầu ải 1"}</button>`:`<b>Bạn đã qua cả 12 ải. Chơi lại để lấy đủ 36 sao nhé.</b>`}<button class="btn" data-do="ai" data-v="${k}-0">Chơi tự do</button></div>
+  <div class="row">${go?`<button class="btn go" data-do="ai" data-v="${k}-${go}">${go>1?`Chơi tiếp ải ${go}`:"Bắt đầu ải 1"}</button>`:`<b>Bạn đã qua cả ${AI[k].length} ải. Chơi lại để lấy đủ ${AI[k].length*3} sao nhé.</b>`}<button class="btn" data-do="ai" data-v="${k}-0">Chơi tự do</button></div>
   <p class="soft small">Ải nào cũng mở sẵn, bạn chọn ải vừa sức cũng được. Chơi tự do dùng từ của chủ đề đang chọn ở trang Từ vựng, không tính sao${old?`. Kỷ lục của bạn: ${g.best(old)}`:""}.</p>
   ${VBAC.map(([t],b)=>`<h2>Bậc ${b+1}: ${t}</h2><div class="ais">${[1,2,3].map(i=>{const n=b*3+i;return`<button class="ai ${n==go?"now":""}" data-do="ai" data-v="${k}-${n}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>Ải ${n}</b>${starA(P.ai[k][n]||0,20)}</span><span class="small">${tellA(k,n)}</span></button>`}).join("")}</div>`).join("")}</div>`;
 }
@@ -705,7 +705,7 @@ function endA(){
   const k=G.k,n=G.n,c=AI[k][n-1],ws=[...G.log].sort((a,b)=>a[1]-b[1]).map(x=>WORDS.find(w=>w.id==x[0])),bad=G.log.filter(x=>!x[1]).length;
   const m=k=="m"?G.fail?`Hết giờ khi mới nối được ${G.i*G.per+G.done.length}/${G.all.length} cặp.`:`Nối ${G.all.length} cặp trong ${G.sec} giây, nhầm ${G.miss} lần.${G.show?" Bạn đã hiện chữ nên ải này được tối đa 2 sao.":""}`:k=="l"?`Tự ghép đúng ${G.ok}/${c.n} từ${G.half?`, thêm ${G.half} từ nhờ gợi ý`:""}.`:`Đúng ${G.ok}/${c.n} câu.`;
   return`<div class="sess">${lamb(G.star?"yay":"oops",150)}<h1>${G.star?`Qua ải ${n}!`:`Chưa qua ải ${n}`}</h1><p>${starA(G.star,40)}</p><p>${m}${G.rec?" Kết quả tốt nhất của bạn ở ải này!":""}${G.star?"":k=="m"?" Bình tĩnh, thử lại một lượt nữa nhé.":" Cần đúng ít nhất một nửa để qua ải."}</p>${bad?`<p class="soft">${bad} từ chưa chắc đã được xếp vào lượt ôn tiếp theo.</p>`:""}
-  <div class="row">${G.star&&n<12?`<button class="btn go" data-do="ai" data-v="${k}-${n+1}">Sang ải ${n+1}</button>`:""}<button class="btn ${G.star&&n<12?"":"go"}" data-do="ai" data-v="${k}-${n}">Chơi lại ải ${n}</button><button class="btn" data-do="game" data-v="${k}">Chọn ải khác</button><button class="btn" data-do="quit">Xong</button></div>
+  <div class="row">${G.star&&n<AI[k].length?`<button class="btn go" data-do="ai" data-v="${k}-${n+1}">Sang ải ${n+1}</button>`:""}<button class="btn ${G.star&&n<AI[k].length?"":"go"}" data-do="ai" data-v="${k}-${n}">Chơi lại ải ${n}</button><button class="btn" data-do="game" data-v="${k}">Chọn ải khác</button><button class="btn" data-do="quit">Xong</button></div>
   ${ws.length?`<h2>Các từ vừa gặp</h2><div>${ws.map(wordRow).join("")}</div>`:""}</div>`;
 }
 /* Lật thẻ: ván 1 có 5 cặp, mỗi ván thêm một cặp, từ ván 6 giữ 10 cặp. Mọi từ đều có mặt, thứ tự cố định nên ván nào cũng chơi lại được */
@@ -713,7 +713,7 @@ const LEVELS=(()=>{
   const h=x=>{let v=2166136261;for(const c of x)v=Math.imul(v^c.charCodeAt(0),16777619);v^=v>>>15;v=Math.imul(v,2246822519);return(v^v>>>13)>>>0};
   const keys=keysW,fits=(l,w)=>!keys(w).some(k=>l.k.has(k)),put=(l,w)=>{l.w.push(w);keys(w).forEach(k=>l.k.add(k))},cap=i=>Math.min(10,5+i),a=[];
   // từ thêm sau (chủ đề thứ 55 trở đi) xếp vào các ván phía sau, để các ván đã chơi giữ nguyên. Lần sau thêm từ thì thêm mốc vào đây
-  for(const[lo,hi]of[[0,54],[54,80],[80,1e9]]){
+  for(const[lo,hi]of[[0,54],[54,80],[80,100],[100,1e9]]){
   const all=WORDS.filter(w=>w.topic>=lo&&w.topic<hi).sort((x,y)=>h(x.w)-h(y.w)||(x.w<y.w?-1:1));
   for(const w of all){let i=a.findIndex((l,i)=>l.w.length<cap(i)&&fits(l,w));if(i<0){i=a.length;a.push({w:[],k:new Set()})}put(a[i],w)}
   a.forEach((l,i)=>{for(const w of all){if(l.w.length>=cap(i))break;if(fits(l,w))put(l,w)}}); // ván cuối thiếu thì ôn lại từ cũ
