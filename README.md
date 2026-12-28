@@ -50,6 +50,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `de10.js` | Đề 200 câu số 5 (mã 22), khó hơn đề số 4 (tự viết) |
 | `de11.js` | Đề 200 câu số 6 (mã 23), khó hơn đề số 5 (tự viết) |
 | `de12.js` | Đề 200 câu số 7 (mã 24), khó hơn đề số 6 (tự viết) |
+| `de13.js` | Đề thi thử Nghe và Đọc số 18 đến 22 (mã 25 đến 29), khó dần từ mức 450 đến trên 750 (tự viết) |
 | `denv.js` | Đề thi thử Nói và Viết số 1 đến 8 |
 | `denv2.js` | Đề thi thử Nói và Viết số 9 đến 12, khó dần, kèm 4 tranh mới (tự viết, tự vẽ) |
 | `denv3.js` | Đề thi thử Nói và Viết số 13 đến 15, chặng mới từ vừa sức đến khó, kèm 2 tranh mới (tự viết, tự vẽ) |

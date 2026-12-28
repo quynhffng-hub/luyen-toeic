@@ -372,7 +372,7 @@ qs:[["Who will receive a free night at a hotel?",["Mr. Holm","Ms. Moreau","Mr. L
 };
 function buildExam(k){
   const x=EXAMS[k];x.ids=[];
-  const add=(part,o)=>{const u={...o,id:`x${k}-${x.ids.length+1}`,part,ex:+k};UNITS.push(u);prep(u);x.ids.push(u.id)};
+  const add=(part,o)=>{const u={...o,id:`x${k}${x.sfx||""}-${x.ids.length+1}`,part,ex:+k};UNITS.push(u);prep(u);x.ids.push(u.id)};
   const q4=t=>t.map(q=>({q:q[0],o:q[1],e:q[2],tag:q[3]}));
   x.p1.forEach(a=>add(1,{scene:a[0],qs:[{q:"Chọn câu tả đúng bức tranh",o:a.slice(1,5),e:a[5],tag:"Tả tranh"}]}));
   rowsOf(x.p2).forEach(a=>add(2,{ask:a[0],qs:[{q:"Chọn câu đáp phù hợp nhất",o:a.slice(1,4),e:a[4],tag:"Hỏi đáp"}]}));

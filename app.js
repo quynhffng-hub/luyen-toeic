@@ -420,7 +420,7 @@ function practice(){
 }
 // Đề thi thử gom theo mức. Mỗi nhóm: [tên, hợp với mức nào, điểm trên của mức, các đề từ dễ đến khó]. Thêm đề mới thì thêm mã vào đây; đề chưa xếp nhóm hiện ở nhóm cuối
 const LVG={
-  L:[["Dễ","Hợp mức 400 đến 550",550,"1 14 4 7"],["Vừa","Hợp mức 550 đến 650",650,"2 5 8 15"],["Khá khó","Hợp mức 650 đến 750",750,"10 16"],["Khó","Hướng tới 750 trở lên",991,"3 6 9 11 17 12 13"]],
+  L:[["Dễ","Hợp mức 400 đến 550",550,"1 14 4 7 25"],["Vừa","Hợp mức 550 đến 650",650,"2 5 8 15 26"],["Khá khó","Hợp mức 650 đến 750",750,"10 16 27 28"],["Khó","Hướng tới 750 trở lên",991,"3 6 9 11 17 29 12 13"]],
   S:[["Cơ bản","Làm quen dạng đề, từ quen thuộc",100,"S1 S2 S3 S4 S5 S6 S7 S8"],["Vừa","Hợp người đang ở mức 450 đến 600",130,"S13 S9"],["Khá khó","Hợp người đang ở mức 600 đến 750",160,"S14 S10"],["Khó","Hướng tới 750 trở lên",201,"S11 S15 S12"]]};
 LVG.W=LVG.S.map(g=>[...g.slice(0,3),g[3].replaceAll("S","W")]);LVG.W[0][1]="Làm quen dạng đề, câu ngắn";
 const LVT={1:"Nên thi trước",3:"Nhiều câu đáp gián tiếp",12:"Nhiều ý ngầm và từ học thuật",13:"Khó nhất, mục tiêu 800 trở lên",S1:"Nên thi trước",W1:"Nên thi trước",S12:"Khó nhất",W12:"Khó nhất"},LVO={}; // LVO: nhóm người dùng đã mở hay đóng
