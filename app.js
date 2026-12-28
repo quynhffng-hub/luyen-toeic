@@ -149,7 +149,7 @@ const earned=()=>Object.values(P.days).reduce((a,n)=>a+n+(n>=DAYN?BONUS:0),0);
 const KHX=[0,30,45,60,80],payV=(v,c)=>c?.s?KHX[v.kh||1]+(c.w?0:10)+(c.d==3?20:0):0;
 // Hải Đăng Quillhaven: câu càng khó càng nhiều xu; câu đã bấm xem lời giải (chỉ còn 1 điểm) thì được 3 xu
 const QXU={20:6,30:8,40:10,50:12,60:15},qxu=k=>P.qh.p[k]==1?3:QXU[HDP[k]?.v]||6;
-const coins=()=>Math.max(0,earned()+P.det.x+VUAN.reduce((a,v,i)=>a+Math.max(0,payV(v,P.det.cs[i])-10),0)+Object.keys(P.qh.p).reduce((a,k)=>a+qxu(k),0)+60*((P.qh.e?1:0)+(P.qh.p.end2?1:0))-P.det.sp-Object.keys(P.pet.own).reduce((a,k)=>a+ITEMS[k].p,0));
+const coins=()=>Math.max(0,earned()+P.det.x+VUAN.reduce((a,v,i)=>a+Math.max(0,payV(v,P.det.cs[i])-10),0)+Object.keys(P.qh.p).reduce((a,k)=>a+qxu(k),0)+60*((P.qh.e?1:0)+(P.qh.p.end2?1:0)+(P.qh.p.end3?1:0))-P.det.sp-Object.keys(P.pet.own).reduce((a,k)=>a+ITEMS[k].p,0));
 const stage=()=>{const e=earned();return STAGES.findLastIndex(x=>e>=x[0])};
 const lamb=(mood="hi",w=150)=>petSvg(stage(),P.pet.wear,mood,w,PETS[P.pet.k].n+" "+nm(),P.pet.k,gay());
 /* Bụng no: tính từ số lượt học của bốn ngày gần nhất, hôm nay nặng nhất, nên học vài câu là đỡ đói ngay. Bụng xẹp thì linh vật buồn và gầy đi một chút, xu và chặng lớn không bị trừ */
@@ -1212,7 +1212,7 @@ const DACT={
   dcuff:v=>{const c=cst(G.c),s=VUAN[G.c].sus[+v];if(c.s||P.det.st<1)return;P.det.st--;if(s.bad>=0){c.w++;detSave();snd("no");return openD("wrong",+v)}c.s=1;P.det.x+=10;P.det.tea++;P.det.cake++;detSave();snd("bell");toast("yay",`Bắt đúng người rồi! Bạn được ${payV(VUAN[G.c],c)} xu, một tách trà và một chiếc bánh.`);openD("case",0)}
 };
 /* Hải Đăng Quillhaven: khám phá từng nơi, trò chuyện, giải câu đố đọc hiểu. Dữ liệu và tranh nằm ở haidang.js */
-const QN=4,ENDS=["end","end2"],chQ=i=>i/6|0,QPL=HD.map(p=>p.h.flatMap(h=>[h[9].p,h[9].q].filter(Boolean))),QVO=["rounded","airy","glassy"]; // giải QN câu ở một nơi thì tìm ra manh mối và mở nơi kế tiếp
+const QN=4,ENDS=["end","end2","end3"],chQ=i=>i/6|0,QPL=HD.map(p=>p.h.flatMap(h=>[h[9].p,h[9].q].filter(Boolean))),QVO=["rounded","airy","glassy"]; // giải QN câu ở một nơi thì tìm ra manh mối và mở nơi kế tiếp
 const ptsQ=()=>Object.values(P.qh.p).reduce((a,x)=>a+x,0),doneQ=i=>QPL[i].filter(k=>P.qh.p[k]).length,openQ=i=>i%6==0||doneQ(i-1)>=QN,readyQ=c=>HD.every((_,i)=>chQ(i)!=c||doneQ(i)>=QN);
 const coinQ=()=>Math.max(0,5+Object.keys(P.qh.c).length+Object.keys(P.qh.p).filter(k=>!P.qh.w[k]).length-Object.values(P.qh.h).reduce((a,x)=>a+x,0));
 const meanQ=w=>{const t=w.toLowerCase().replace(/’/g,"'").replace(/'s$/,"");return Object.hasOwn(HDTU,t)?[w,{vi:HDTU[t]}]:meaning(t)};
@@ -1260,7 +1260,7 @@ const clueQ=(i)=>{const c=HD[i].clue;return`<div class="paper"><b>${c.n}</b><p l
 const viB=()=>`<button class="btn" data-do="qvi" aria-expanded="${!!G.tr}">${G.tr?"Ẩn bản dịch":"Xem bản dịch"}</button>`;
 function quill(){
   const wrap=(x,o="")=>`<div class="sess quill ${o}">${x}</div>`,wm=`<div id="wm" class="why" hidden></div>`;
-  if(G.v=="map"){return wrap(`${hudQ("quit","Thoát")}<div class="row"><div style="flex:1 1 320px"><h1>Hải Đăng Quillhaven</h1><p class="soft">Bạn là người đưa thư của đảo Quillhaven. Cùng ${nm()} đi hỏi chuyện, đọc thật kỹ từng chữ và tìm ra điều gì đã xảy ra. Hai phần chơi độc lập, bắt đầu phần nào trước cũng được.</p></div></div><h2>Ai đi cùng bạn?</h2>${pickPet()}
+  if(G.v=="map"){return wrap(`${hudQ("quit","Thoát")}<div class="row"><div style="flex:1 1 320px"><h1>Hải Đăng Quillhaven</h1><p class="soft">Bạn là người đưa thư của đảo Quillhaven. Cùng ${nm()} đi hỏi chuyện, đọc thật kỹ từng chữ và tìm ra điều gì đã xảy ra. Ba phần chơi độc lập, bắt đầu phần nào trước cũng được.</p></div></div><h2>Ai đi cùng bạn?</h2>${pickPet()}
     ${HDC.map((C,c)=>{const cur=HD.findLastIndex((_,i)=>chQ(i)==c&&openQ(i)),fin=P.qh.p[ENDS[c]];return`<section class="stackv" style="gap:14px"><h2>Phần ${c+1}: ${C.n}</h2><p class="soft">${fin?C.done:C.intro}</p><div>${fin?`<button class="btn" data-do="qend" data-v="${c}">Xem lại hồi kết</button>`:readyQ(c)?`<button class="btn go" data-do="qpuz" data-v="${ENDS[c]}">Kể lại toàn bộ câu chuyện</button>`:`<button class="btn go" data-do="qplace" data-v="${cur}">${doneQ(c*6)?"Đi tiếp đến":"Bắt đầu ở"} ${HD[cur].n.toLowerCase()}</button>`}</div>
     <div class="files">${HD.map((p,i)=>{if(chQ(i)!=c)return"";const o=openQ(i),n=doneQ(i);return`<button class="file" data-do="qplace" data-v="${i}" ${o?"":"disabled"}><svg viewBox="0 0 900 560" aria-hidden="true">${p.bg}</svg><span><b>${p.n}</b><span class="small" lang="en">${p.en}</span><span class="small soft">${o?`Đã giải ${n}/${QPL[i].length} câu đố`:`Giải ${QN} câu đố ở ${HD[i-1].n.toLowerCase()} để mở`}</span></span></button>`}).join("")}</div></section>`}).join("")}
     <p class="small soft">Mỗi câu đố giải được cho bạn từ 6 đến 15 xu, câu càng khó càng nhiều, để mua đồ cho ${nm()}. Tiến độ tự lưu.</p>`,"wide")}
