@@ -48,6 +48,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `de8.js` | Đề 200 câu số 3 (mã 20), khó hơn đề số 2 (tự viết) |
 | `de9.js` | Đề 200 câu số 4 (mã 21), khó hơn đề số 3 (tự viết) |
 | `de10.js` | Đề 200 câu số 5 (mã 22), khó hơn đề số 4 (tự viết) |
+| `de11.js` | Đề 200 câu số 6 (mã 23), khó hơn đề số 5 (tự viết) |
 | `denv.js` | Đề thi thử Nói và Viết số 1 đến 8 |
 | `denv2.js` | Đề thi thử Nói và Viết số 9 đến 12, khó dần, kèm 4 tranh mới (tự viết, tự vẽ) |
 | `denv3.js` | Đề thi thử Nói và Viết số 13 đến 15, chặng mới từ vừa sức đến khó, kèm 2 tranh mới (tự viết, tự vẽ) |
