@@ -210,8 +210,8 @@ function finish(){
 }
 
 /* ---------- Màn hình ---------- */
-const TABS=[["hom-nay","Hôm nay"],["tu-vung","Từ vựng"],["tro-choi","Trò chơi"],["kho","Kho bài"],["luyen-de","Luyện đề"],["tien-do","Tiến độ"]];
-const tab=()=>{let h=location.hash.slice(1);if(h=="noi-viet"||h=="thi-thu")h="luyen-de";return h=="nha-tho"||h=="tai-khoan"||TABS.some(t=>t[0]==h)?h:"hom-nay"};
+const TABS=[["hom-nay","Hôm nay"],["tu-vung","Từ vựng"],["tro-choi","Trò chơi"],["kho","Kho bài"],["luyen-de","Luyện đề"],["tien-do","Tiến độ"],["nha-tho","Thú cưng"]];
+const tab=()=>{let h=location.hash.slice(1);if(h=="noi-viet"||h=="thi-thu")h="luyen-de";return h=="tai-khoan"||TABS.some(t=>t[0]==h)?h:"hom-nay"};
 const doneToday=()=>P.days[dkey()]||0;
 
 const sevDay=()=>new Date(new Date().toDateString()).getTime();
@@ -1609,7 +1609,7 @@ const kin=()=>{const e=$("#kin");if(e&&D.got==null)D.tx=e.value};
 
 function render(top){
   const f=document.activeElement?.id;
-  $("#nav").innerHTML=TABS.map(([k,n])=>`<a href="#${k}" ${k==tab()?'aria-current="page"':""}>${n}</a>`).join("");
+  $("#nav").innerHTML=TABS.map(([k,n])=>`<a href="#${k}" ${k==tab()?'aria-current="page"':""}><span>${n}</span></a>`).join("");
   main.innerHTML=S?session():F?cards():G?game():W?work():D?drill():N?nview():({"hom-nay":home,"tu-vung":vocab,"tro-choi":arcade,"kho":kho,"luyen-de":exam,"tien-do":progress,"nha-tho":petRoom,"tai-khoan":account})[tab()]();
   const st=stage(),w=P.pet.wear;$("#petchip").innerHTML=`${petFace(st,w,34)}<b>${coins()}</b><span class="vh"> xu, vào phòng của ${nm()}</span>`;
   const ac=$("#acc");ac.hidden=!ACC.on;if(ACC.on){ac.classList.toggle("in",!!ACC.user);ac.querySelector("b").textContent=ACC.user?"Tài khoản":"Đăng nhập"}
