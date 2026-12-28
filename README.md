@@ -77,6 +77,8 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `haicau.svg`, `haicau-180.png`, `chia-se.png` | Biểu tượng trang và ảnh hiện khi chia sẻ link (hình hải cẩu) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
 | `cham.js` | Máy chấm Nói và Viết chạy trên trình duyệt: kiểm tra yêu cầu của đề, độ dài, số liệu, lỗi ngữ pháp và chính tả thường gặp (điểm ước lượng) |
+| `hoithoai.js` | Trò chuyện theo chủ đề với linh vật: 18 hội thoại đóng vai, ba mức, có câu gợi ý và phản ứng theo từ khóa (tự soạn) |
+| `tanchuyen.js` | Tán gẫu tự do bằng tiếng Anh và bộ nhắc lỗi câu chat, chạy ngay trên trình duyệt, không cần AI |
 | `phatam.js` | Chấm phát âm phần Nói: so từng từ, dò âm sai, tốc độ, chỗ ngừng, độ lên xuống của giọng |
 | `firestore.rules` | Luật bảo vệ dữ liệu, dán vào Firebase |
 | `app.js` | Xử lý bài học, trò chơi, thi thử, tiến độ |
