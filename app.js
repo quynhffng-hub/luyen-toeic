@@ -1331,7 +1331,7 @@ const NACT={
 /* ---------- Kho bài tập: chia theo kỹ năng và phần muốn luyện, tách khỏi Luyện đề ---------- */
 const grp=(s,f)=>{let g="";const r=[];for(const l of s.trim().split("\n"))l[0]=="@"?g=l.slice(1):r.push({...f(l.split("|")),g});return r.map((x,i)=>({...x,id:i}))};
 const LVN={1:"Dễ",2:"Vừa",3:"Khó"},nl=s=>s.replace(/\\n/g,"\n");
-const pairs=grp(PAIRS,a=>({a})),nums=grp(NUMS,a=>({a})),says=grp(SAYS,a=>({q:a[0],m:a.slice(1)})),asks=grp(ASKS,a=>({q:a[0],m:[a[1]]})),fixes=grp(FIXES,a=>({a})),
+const pairs=grp(PAIRS,a=>({a})),nums=grp(NUMS,a=>({a})),says=grp(SAYS,a=>({q:a[0],m:a.slice(1)})),asks=grp(ASKS,a=>({q:a[0],m:[a[1]]})),fixes=grp(FIXES+FIXES_UP,a=>({a})),
  talk1=grp(TALK1,a=>({ti:a[0],q:a[1],h:a[2].split(" / "),m:[a[3]],g:""})),para=grp(PARA,a=>({a})),joins=grp(JOINS,a=>({a})),paras=grp(PARAS,a=>({ti:a[0],a:a.slice(1)})),
  writes=WRITES.trim().split("\n").map((l,id)=>{const[g,x]=l.split("@"),a=x.split("|");return{id,g,ti:a[0],q:a[1],h:a[2].split(" / "),m:[nl(a[3])],min:+a[4]}}),
  hears=HEARS.map((x,id)=>({...x,id,ti:x.title,g:LVN[x.lv]})).sort((a,b)=>a.lv-b.lv),reads=READS.map((x,id)=>({...x,id,ti:x.title,g:LVN[x.lv]})).sort((a,b)=>a.lv-b.lv),wds=WORDS.map(w=>({...w,g:VOCAB[w.topic].topic}));
@@ -1488,6 +1488,9 @@ function drill(){
 const TPART={L:[1,2,3,4],R:[5,6,7],S:[],W:[]},exDone=e=>P.tests.some(t=>t.e==e);
 const ASK2=[["Đề nghị, nhờ, mời",/^let's|^shall we|^how about/i],["Câu trần thuật",/\.$/],["Câu hỏi đuôi",/, (is|are|was|were|do|does|did|has|have|can|will|would|should)(n't)? \w+\?$/i],["Câu lựa chọn (or)",/ or /],["Đề nghị, nhờ, mời",/^(could|can) (you|i|we)|^would you (mind|like)|^why don't (we|you)|^let's|^should we/i],["Who, Whose",/^who/i],["When, What time",/^(when|what time)/i],["Where",/^where/i],["Why",/^why/i],["How",/^how/i],["What, Which",/^(what|which)/i],["Yes/No",/./]];
 const ASK34=[["Có bảng, sơ đồ",/^Look at the graphic/],["Hàm ý câu nói",/\bmean\b|imply|\bsay, "|"[^"]+"\?$/],["Việc sắp làm",/\bwill\b.*\b(do|visit|send|happen|hear)\b|do next|plan to do|want to tell/i],["Đề nghị, yêu cầu",/\b(asked|told|offer|suggest|recommend|encouraged|remind|ask for|ask about)\b|\b(tell|ask) .* to do|advice|should .* (do|contact|press)|must .* (do|show)/i],["Ý chính, mục đích",/main|purpose|discussing|talking about|\babout\?|^why is .*(call|phon)|kind of event|preparing/i],["Người nói, nơi chốn",/^who\b|^where do|most likely (work|are|is)/i],["Vấn đề, lý do",/problem|^why|dislike|disadvantage|caused|unable/i],["Chi tiết",/./]];
+const gunits=k=>UNITS.filter(u=>u.part==5&&!u.ex&&u.qs[0].tag==k); // câu Part 5 của một điểm ngữ pháp
+const lessonH=([k,[h,l]])=>{const us=gunits(k),up=LESSONS_UP[k],dn=us.filter(u=>P.ans[u.qs[0].id]),ok=dn.filter(u=>P.ans[u.qs[0].id].ok).length;
+  return`<details><summary>${k}${dn.length?` <span class="small soft">đúng ${ok}/${dn.length} câu đã làm</span>`:""}</summary><p>${h}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><div class="row" style="margin:12px 0 14px"><button class="btn" data-do="kgr" data-v="${k}">Sửa ${kpool("fx",k).length} câu sai</button><button class="btn" data-do="${up?"gram":"weak"}" data-v="${k}">Làm ${up?us.length:Math.min(10,us.length)} câu trắc nghiệm</button></div></details>`};
 const kindOf=(q,u)=>{const f=(a,t)=>a.find(x=>x[1].test(t))[0];
   if(u.part==1){const o=q.o[q.a];return/^(Some (people|travelers|students)|They|The (men|travelers|workers)|Two men|Each)/.test(o)?"Nhiều người":/^(A|The) (man|woman|waiter|worker|person|teacher|doctor|mechanic|customer)\b/.test(o)?"Một người":"Đồ vật, cảnh vật"}
   return u.part==2?f(ASK2,u.ask):u.part<5?(/is (suggested|indicated|mentioned|said)/.test(q.q)?"Chi tiết":f(ASK34,q.q)):q.tag.replace(/^Đọc: (.)/,(_,c)=>c.toUpperCase())};
@@ -1549,7 +1552,7 @@ function kho(){
     <div class="bar"><i style="width:${pct(v.length,p.length)}%"></i></div><p class="small soft">Đã làm ${v.length}/${p.length} bài${v.length?`, đúng ${pct(ok,v.length)}%`:""}</p>
     <div class="row"><button class="btn go" data-do="kgo" data-v="${k}">Luyện ${Math.min(klen(k),p.length)} bài</button><span id="km-${k}" class="small" role="status"></span></div>
     ${b.pick?`<details><summary>Chọn từng bài</summary><div class="tlist">${p.map(x=>{const v=kst(k,x);return`<button data-do="kone" data-v="${k}:${x.id}"><span class="bub ${v?kok(v)?"ok":"no":""}"></span><span style="flex:1">${x.ti}</span>${x.g?`<span class="small soft">${x.g}</span>`:""}</button>`}).join("")}</div></details>`:""}</div>`}).join("")}</div></section>
-  ${s=="R"||s=="W"?`<section class="stackv"><h2>Ngữ pháp nền</h2><p class="soft">Đọc một phút, rồi làm ngay bài cùng dạng.</p><div class="cols">${Object.entries(LESSONS).map(([k,[h,l]])=>{const n=QS.filter(q=>q.tag==k&&q.part==5).length;return`<details><summary>${k}</summary><p>${h}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><div class="row" style="margin:12px 0 14px"><button class="btn" data-do="kgr" data-v="${k}">Sửa ${kpool("fx",k).length} câu sai</button><button class="btn" data-do="weak" data-v="${k}">Làm ${Math.min(10,n)} câu trắc nghiệm</button></div></details>`}).join("")}</div></section>`:""}`;
+  ${s=="R"||s=="W"?`<section class="stackv" id="ngu-phap"><h2>Ngữ pháp nền</h2><p class="soft">Đọc một phút, rồi làm ngay bài cùng dạng.</p><div class="cols">${Object.entries(LESSONS).map(lessonH).join("")}</div><h2>Ngữ pháp mức 700+</h2><p class="soft">Sáu điểm hay gặp ở các câu khó. Nên học khi đã vững phần nền. Câu hỏi trong mỗi bài xếp từ dễ đến khó.</p><div class="cols">${Object.entries(LESSONS_UP).map(lessonH).join("")}</div></section>`:""}`;
 }
 const KACT={
   bac:v=>bacGo(v),bacbad:v=>bacGo(v,"bad"),
@@ -1621,6 +1624,7 @@ const ACT={
   model:()=>{const m=$("#model"),t=TM[T.id];m.hidden=!m.hidden;if(!m.hidden)m.innerHTML=`<h3>${t.outline?"Dàn ý mẫu":"Bài mẫu"}</h3><div class="pass" lang="en">${t.text?esc(t.text):t.model.map((x,i)=>(t.model.length>1?`<b>${i+1}.</b> `:"")+esc(x)).join("\n\n")}</div>`},
   vbac:v=>{topic=-1-v;FC.grp="plan";startCards()}, vtop:v=>{topic=+v;find="";shown=40;render();$("#topic").scrollIntoView({block:"center"});$("#topic").focus({preventScroll:true})}, vjump:()=>{const h=$("#tu-bac");h.scrollIntoView();h.focus({preventScroll:true})},
   cards:startCards, part:v=>start(fresh(v).slice(0,SIZE[v]).map(u=>u.id)), unit:v=>start([v]), wrong:()=>start(shuf(wrongUnits()).slice(0,10).map(u=>u.id)),
+  gram:v=>start(gunits(v).map(u=>u.id),"practice",v),
   weak:v=>start(shuf(UNITS.filter(u=>(!u.ex||u.qs.some(q=>P.ans[q.id]))&&u.qs.some(q=>q.tag==v))).slice(0,10).map(u=>u.id)),
   test:()=>start([[1,2],[2,8],[3,1],[4,1],[5,14],[6,1],[7,2]].flatMap(([p,n])=>shuf(UNITS.filter(u=>u.part==p&&!u.ex&&!u.kho)).slice(0,n).map(u=>u.id)),"test"),
   exam:v=>v=="f"?start(fullIds(),"test","Đề trộn 200 câu",120,"f"):start(EXAMS[v].ids,"test",EXAMS[v].name,EXAMS[v].min||30,v),
