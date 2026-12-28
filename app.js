@@ -312,9 +312,25 @@ function practice(){
     return`<div class="pt"><h3>Part ${p}: ${x.name}</h3><p class="small soft">Đề thật có ${x.real} câu. Ở đây có ${q.length} câu, bạn đã làm ${dn.length}${dn.length?`, đúng ${pct(ok.length,dn.length)}%`:""}.</p><p>${x.tip}</p><div><button class="btn go" data-do="part" data-v="${p}">Luyện Part ${p}</button></div></div>`}).join("")}</div>
   <p class="small soft">Toàn bộ câu hỏi là bài tự soạn theo dạng đề TOEIC, không phải đề của ETS.</p></section>`;
 }
+// Đề thi thử gom theo mức. Mỗi nhóm: [tên, hợp với mức nào, điểm trên của mức, các đề từ dễ đến khó]. Thêm đề mới thì thêm mã vào đây; đề chưa xếp nhóm hiện ở nhóm cuối
+const LVG={
+  L:[["Dễ","Hợp mức 400 đến 550",550,"1 14 4 7"],["Vừa","Hợp mức 550 đến 650",650,"2 5 8 15"],["Khá khó","Hợp mức 650 đến 750",750,"10 16"],["Khó","Hướng tới 750 trở lên",991,"3 6 9 11 17 12 13"]],
+  S:[["Cơ bản","Làm quen dạng đề, từ quen thuộc",100,"S1 S2 S3 S4 S5 S6 S7 S8"],["Vừa","Hợp người đang ở mức 450 đến 600",130,"S13 S9"],["Khá khó","Hợp người đang ở mức 600 đến 750",160,"S14 S10"],["Khó","Hướng tới 750 trở lên",201,"S11 S15 S12"]]};
+LVG.W=LVG.S.map(g=>[...g.slice(0,3),g[3].replaceAll("S","W")]);LVG.W[0][1]="Làm quen dạng đề, câu ngắn";
+const LVT={1:"Nên thi trước",3:"Nhiều câu đáp gián tiếp",12:"Nhiều ý ngầm và từ học thuật",13:"Khó nhất, mục tiêu 800 trở lên",S1:"Nên thi trước",W1:"Nên thi trước",S12:"Khó nhất",W12:"Khó nhất"},LVO={}; // LVO: nhóm người dùng đã mở hay đóng
+function levels(k){
+  const all=k=="L"?EXAMS:SWEX,max=k=="L"?990:200,gs=LVG[k].map(g=>[...g.slice(0,3),g[3].split(" ").filter(e=>Object.hasOwn(all,e))]),known=new Set(gs.flatMap(g=>g[3]));
+  gs.at(-1)[3].push(...Object.keys(all).filter(e=>(k=="L"||e[0]==k)&&!known.has(e)));
+  const best=e=>{const a=P.tests.filter(t=>t.e==e);return a.length?[a.length,Math.max(...a.map(t=>t.l+t.r))]:null},you=k=="L"?level():swEst(k)||0;
+  let fit=gs.findIndex(g=>you<g[2]);if(fit<0)fit=gs.length-1;while(fit<gs.length-1&&gs[fit][3].every(best))fit++; // làm hết mức này thì gợi ý mức sau
+  return`<div class="lvls">${gs.map(([n,h,,es],i)=>{const d=es.filter(best).length,id=k+i,open=LVO[id]??(k=="L"&&i==fit);
+    return`<details class="lvl" data-lv="${id}" ${open?"open":""}><summary><span><b>${n}</b>${i==fit?`<span class="fit">${you?"Hợp với bạn":"Bắt đầu từ đây"}</span>`:""}<span class="small soft">${h}</span></span><span class="small">${d?`Đã thi ${d}/${es.length}`:`${es.length} đề`}</span></summary>
+    <ul>${es.map(e=>{const b=best(e),x=all[e];return`<li><span><b>${x.name}</b><span class="small soft">${b?`Đã thi ${b[0]} lần, cao nhất ${b[1]}/${max}`:LVT[e]||"Chưa thi"}</span></span><button class="btn ${b?"":"go"}" data-do="${k=="L"?"exam":"swexam"}" data-v="${e}" aria-label="${b?"Thi lại":"Thi"} ${x.name}">${b?"Thi lại":"Thi"}</button></li>`}).join("")}</ul></details>`}).join("")}</div>`;
+}
 function exams(){
-  const b=(e,h,p)=>{const a=P.tests.filter(t=>t.e==e),m=Math.max(...a.map(t=>t.l+t.r));return`<div class="pt"><h3>${h}</h3><p>${p}</p>${a.length?`<p class="small soft">Đã thi ${a.length} lần, cao nhất ${m}/990.</p>`:""}<div><button class="btn ${a.length?"":"go"}" data-do="exam" data-v="${e}">${a.length?"Thi lại":"Thi"} ${h}</button></div></div>`};
-  return`<h2>Đề thi thử Nghe và Đọc</h2><p class="soft">Mỗi bài nghe chỉ phát một lần, đáp án và giải thích hiện sau khi nộp. Đồng hồ vẫn chạy khi bạn đóng trang. Đề số 10 đến 13 dành cho người đã khá, khó dần. Đề số 14 đến 17 bắt đầu từ mức vừa sức rồi khó dần tới 750 trở lên.</p><div class="cols">${Object.entries(EXAMS).map(([k,x])=>b(k,x.name,`${x.ids.reduce((a,i)=>a+UM[i].qs.length,0)} câu, 30 phút. ${x.lv}. Câu hỏi không có trong phần luyện tập.`)).join("")}${b("f","Đề đầy đủ","200 câu, 120 phút, đủ số câu từng part như đề thật. Lấy từ phần luyện tập, câu chưa làm được ưu tiên.")}</div>`;
+  const a=P.tests.filter(t=>t.e=="f");
+  return`<h2>Đề thi thử Nghe và Đọc</h2><p class="soft">Mỗi đề 50 câu, 30 phút, câu hỏi không có trong phần luyện tập. Mỗi bài nghe chỉ phát một lần, đáp án và giải thích hiện sau khi nộp. Đồng hồ vẫn chạy khi bạn đóng trang.</p>${levels("L")}
+  <div class="pt"><h3>Đề đầy đủ</h3><p>200 câu, 120 phút, đủ số câu từng part như đề thật. Lấy từ phần luyện tập, câu chưa làm được ưu tiên.</p>${a.length?`<p class="small soft">Đã thi ${a.length} lần, cao nhất ${Math.max(...a.map(t=>t.l+t.r))}/990.</p>`:""}<div><button class="btn ${a.length?"":"go"}" data-do="exam" data-v="f">${a.length?"Thi lại":"Thi"} Đề đầy đủ</button></div></div>`;
 }
 // Đề đầy đủ: đúng số câu mỗi part. Bỏ bớt bài từ cuối danh sách (bài đã làm) sao cho phần dư vừa khít
 function fullIds(){
@@ -325,9 +341,8 @@ function fullIds(){
     return(p>4?UNITS.filter(u=>keep.includes(u)):keep).map(u=>u.id)});
 }
 function testIntro(){
-  const nv=k=>{const x=SWEX[k],a=P.tests.filter(t=>t.e==k);return`<div class="pt"><h3>${x.name}</h3><p>${x.sk=="S"?"11 câu":"8 câu"}, ${x.min} phút.${x.lv?`<br><b>Mức: ${x.lv}</b>`:""}</p>${a.length?`<p class="small soft">Đã thi ${a.length} lần, cao nhất ${Math.max(...a.map(t=>t.l))}/200.</p>`:""}<div><button class="btn ${a.length?"":"go"}" data-do="swexam" data-v="${k}">${a.length?"Thi lại":"Thi"} ${x.name}</button></div></div>`};
   const c=(h,p,a,go)=>`<div class="pt"><h3>${h}</h3><p>${p}</p><div><button class="btn ${go?"go":""}" ${a}>Thi ${h}</button></div></div>`;
-  return `<section class="stackv"><h1>Luyện đề</h1><p class="soft">Ôn theo đúng dạng câu và thời gian của đề TOEIC. Muốn luyện kĩ một kỹ năng, hãy vào <a href="#kho">Kho bài tập</a>.</p>${exams()}<h2>Đề thi thử Nói và Viết</h2><p class="soft">Đủ số câu như đề thật, đề bài không có trong phần luyện tập. Bạn làm hết rồi nộp, sau đó xem điểm ước lượng, lỗi cần sửa và bài mẫu từng phần. Đề 1 đến 8 ở mức cơ bản, đề 9 đến 12 khó dần: từ khó hơn, bảng nhiều chi tiết hơn, email nhiều yêu cầu hơn. Đề 13 đến 15 bắt đầu lại từ mức vừa sức rồi khó dần tới 750 trở lên.</p>${["S","W"].map(k=>`<h3>${SK_NAME[k]}</h3><div class="cols">${Object.keys(SWEX).filter(e=>e[0]==k).map(nv).join("")}</div>`).join("")}<h2>Thi thử nhanh</h2><div class="cols">
+  return `<section class="stackv"><h1>Luyện đề</h1><p class="soft">Ôn theo đúng dạng câu và thời gian của đề TOEIC. Muốn luyện kĩ một kỹ năng, hãy vào <a href="#kho">Kho bài tập</a>.</p>${exams()}<h2>Đề thi thử Nói và Viết</h2><p class="soft">Đủ số câu như đề thật, đề bài không có trong phần luyện tập. Đề Nói 11 câu, 20 phút. Đề Viết 8 câu, 60 phút. Làm hết rồi nộp, sau đó xem điểm ước lượng, lỗi cần sửa và bài mẫu từng phần.</p><div class="cols" style="row-gap:22px">${["S","W"].map(k=>`<div class="stackv" style="gap:10px;align-content:start"><h3>${SK_NAME[k]}</h3>${levels(k)}</div>`).join("")}</div><h2>Thi thử nhanh</h2><div class="cols">
   ${c("Nghe và Đọc","40 câu bốc ngẫu nhiên từ phần luyện tập, làm trong 25 phút.",'data-do="test"',1)}
   ${c("Nói","5 phần, khoảng 10 phút: đọc to, tả tranh, trả lời câu hỏi, dùng thông tin, nêu ý kiến.",'data-do="run" data-v="S"')}
   ${c("Viết","5 phần, khoảng 45 phút: ba câu theo tranh, một email, một bài luận.",'data-do="run" data-v="W"')}</div></section>`;
@@ -1669,6 +1684,7 @@ addEventListener("keydown",e=>{
     if(i>=0&&e.key.length==1){const q=u.qs.find(q=>S.picks[q.id]==null)||(u.qs.length==1&&S.mode=="test"?u.qs[0]:null);if(q&&i<q.o.length)document.getElementById(`o-${q.id}-${i}`)?.click()}
     else if(e.key=="ArrowRight"&&S.i<S.ids.length-1)go(1);else if(e.key=="ArrowLeft"&&S.i)go(-1)}
 });
+main.addEventListener("toggle",e=>{const k=e.target.dataset?.lv;if(k)LVO[k]=e.target.open},true);
 $("#nav").addEventListener("click",e=>{const x=e.target.closest("a");if(x&&x.hash==location.hash&&(S||F||W||G||D||N)&&!(S&&S.mode=="test"&&!S.done)&&!exam2()){e.preventDefault();ACT.quit()}});
 addEventListener("hashchange",()=>{if(S&&S.mode=="test"&&!S.done||exam2()){if(exam2())stash();render();return}hush();nstop();find="";leave();endG();S=null;F=null;W=null;TRY="";SAYS_=null;keep();render(true)});
 addEventListener("claude:export",e=>{if($("#words"))e.detail.setRows("#words",found().map(w=>({"Từ":w.w,"Phiên âm":w.ipa||"","Nghĩa":w.vi,"Ví dụ":w.ex||"","Dịch":w.exVi||""})))});
