@@ -30,10 +30,12 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `vuan.js` | Chín vụ án theo chủ đề từ vựng: báo cáo, lời khai, câu hỏi và lời giải |
 | `vuan2.js` | Ba vụ án tiếp theo, khó dần (tiếng Anh dài hơn, câu hỏi suy luận, đến 5 manh mối và 6 nghi phạm) |
 | `vuan3.js` | Ba vụ án nữa (vụ 13 đến 15), cũng khó và dài như vuan2.js |
+| `vuan4.js` | Vụ 16 đến 18: xây dựng, phòng thí nghiệm, nhà máy |
 | `haidang.js` | Trò giải đố đọc hiểu Hải Đăng Quillhaven, phần 1: sáu nơi, truyện và tranh (tự soạn, tự vẽ) |
 | `haidang2.js` | Phần 2 của trò chơi: sáu nơi nữa, và câu đố thêm cho phần 1 |
-| `haidang3.js` | Phần 3 của trò chơi: sáu nơi, 37 câu đố, câu chuyện những phong thư xanh. Cả ba phần có 138 câu |
-| `chude.js` | Từ và nghĩa theo 14 chủ đề cho trò Đấu chủ đề |
+| `haidang3.js` | Phần 3 của trò chơi: sáu nơi, 37 câu đố, câu chuyện những phong thư xanh. 138 câu tính từ phần 1 |
+| `haidang4.js` | Phần 4 của trò chơi: sáu nơi, 38 câu đố, câu chuyện chiếc hộp sáu chữ cái. Cả bốn phần có 176 câu |
+| `chude.js` | Từ và nghĩa theo 18 chủ đề cho trò Đấu chủ đề |
 | `lexicon.js` | Danh sách từ kiểm tra chính tả, từ dự án SCOWL (`LICENSE-SCOWL.txt`) |
 | `skills.js` | Tranh, đề Nói Viết, ngữ pháp, lộ trình |
 | `part12.js` | Thêm tranh Part 1 và câu Part 2 cho Luyện đề |
