@@ -87,6 +87,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `docthem.js` | Bài đọc thêm cho Part 5, 6, 7 (tự soạn) |
 | `bac.js` | Luyện theo bậc: bài Nghe và Đọc, bốn bậc khó dần (tự soạn) |
 | `bacnv.js` | Luyện theo bậc: bài Nói và Viết, kèm 4 tranh mới (tự soạn, tự vẽ) |
+| `le.js` | Bài lẻ trong Kho bài: bài ngắn cho bốn kỹ năng, chia theo bốn chặng điểm (tự soạn) |
 | `pet.js` | Hai linh vật Thỏ Trắng và Hải Cẩu Trắng, các giai đoạn lớn và tủ đồ (thỏ tự vẽ) |
 | `haicau.js` | Hải Cẩu Trắng và tủ đồ riêng, cắt theo đúng đường thân (hải cẩu lấy từ ảnh chủ trang gửi, đồ tự vẽ) |
 | `dothem.js` | Tủ đồ đợt 2: kẹp nhỏ hình trái cây và bánh, mũ, áo cho cả hai bạn, bộ tiên cá cho hải cẩu, hai căn phòng mới |
