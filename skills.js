@@ -16,22 +16,22 @@ function man({x,y,s=1,top="#f28bb1",leg="#2f3a56",skin=SKIN,hair="#2c2024",long=
   A=(a,k)=>{const sx=l+(k?9:-9)*f*(arms.length>1?1:0),hx=a[2]+l,hy=a[3]-78;return limb(`M${sx} -76L${a[0]+l} ${a[1]-78}L${hx} ${hy}`,coat||top,14)+`<circle cx="${hx}" cy="${hy}" r="9" fill="${skin}" ${st()}/>`+ln(`M${hx+2*f} ${hy-8}l${5*f} -4`,OL,6)+ln(`M${hx+2*f} ${hy-7}l${4*f} -4`,skin,4)};
   const h=cap?"":hair;
   return `<g transform="translate(${x} ${y}) scale(${s})">`
-  +(long&&!bun?`<path d="M${l-25} -128q-9 44 0 62q25 9 50 0q9-18 0-62z" fill="${hair}" ${st()}/>`:"")+(bun?`<circle cx="${l-12*f}" cy="-147" r="11" fill="${hair}" ${st()}/>`:"")
+  +'<g transform="translate(0 5)">'+(long&&!bun?`<path d="M${l-25} -128q-9 44 0 62q25 9 50 0q9-18 0-62z" fill="${hair}" ${st()}/>`:"")+(bun?`<circle cx="${l-12*f}" cy="-147" r="11" fill="${hair}" ${st()}/>`:"")+"</g>"
   +(arms[1]?A(arms[1],1):"")+[...legs].reverse().map((a,i)=>L(a,i<legs.length-1)).join("")
   +(skirt?`<path d="M-18 -8h36l12 62q-30 9-60 0z" fill="${skirt}" ${st()}/>`:"")
   +(coat?`<path d="M-21 -10h42l6 72h-54z" fill="${coat}" ${st()}/>`+ln("M0 -6v66",OL,2):"")
-  +`<path d="M${l-10} -95v12q10 9 20 0v-12z" fill="${skin}" ${st()}/>`
+  +`<path d="M${l-10} -112v29q10 9 20 0v-29z" fill="${skin}" ${st()}/><path d="M${l-9} -95h18v6q-9 6-18 0z" fill="#7d3a34" opacity=".28"/>` // cổ nối liền từ trong đầu xuống cổ áo
   +`<path d="M${l-10} -88q-14 1-15 14L-19 2q19 9 38 0L${l+25} -74q-1-13-15-14q-10 9-20 0z" fill="${coat||top}" ${st()}/>`
-  +(coat?`<path d="M${l-8} -87l8 24 8-24q-8 6-16 0z" fill="${top}" ${st(2)}/>`:ln(`M${l-10} -88q10 10 20 0`,"#fff",3.5))
+  +(coat?`<path d="M${l-8} -87l8 24 8-24q-8 6-16 0z" fill="${top}" ${st(2)}/>`:"")
   +(vest?`<path d="M${l-19} -84l9-3 5 40 10 0 5-40 9 3 2 24L18 0q-18 7-36 0L${l-21} -60z" fill="${vest}" ${st(2)}/>`+ln(`M${(l-19)*.6-8} -34h34`,"#fff",6):"")
   +(apron?`<path d="M${l-13} -70h26l4 34 6 74q-23 8-46 0l6-74z" fill="${apron}" ${st(2)}/>`+ln(`M${l-13} -70l-1-16M${l+13} -70l1-16`,apron,5)+`<path d="M-11 -20h22v14q-11 6-22 0z" fill="none" ${st(2)}/>`:"")
-  +`<ellipse cx="${l-20*f}" cy="-119" rx="5.5" ry="7" fill="${skin}" ${st(2)}/><path d="M${l-22} -126q0-19 22-19t22 19q1 14-6 22-7 8-16 8t-16-8q-7-8-6-22z" fill="${skin}" ${st()}/>`
+  +`<g transform="translate(0 5)"><ellipse cx="${l-20*f}" cy="-119" rx="5.5" ry="7" fill="${skin}" ${st(2)}/><path d="M${l-22} -126q0-19 22-19t22 19q1 14-6 22-7 8-16 8t-16-8q-7-8-6-22z" fill="${skin}" ${st()}/>`
   +(beard?`<path d="M${l-19} -112q3 20 19 20t19-20q-8 7-19 6t-19-6z" fill="${hair}"/>`:"")
   +[-3,11].map(e=>`<ellipse cx="${l+(e+1)*f}" cy="${ey}" rx="2.6" ry="${down?1.4:3.5}" fill="#2a1a20"/>`+ln(`M${l+(e-3)*f} ${-130+down}q${4*f}-3 ${8*f} 0`,cap?OL:hair=="#e8e4e0"?"#8b8580":hair,2.4)+(long?ln(`M${l+(e+3)*f} ${ey-3}l${3*f} -2`,"#2a1a20",1.8):"")).join("")
   +ln(`M${l+6*f} -117l${4*f} 5h${-4*f}`,"#a35f49",2)+ln(`M${l} -105q${6*f} ${beard?4:6} ${12*f} -1`,long?"#c23b5e":"#7d3a34",long?3.2:2.6)+`<circle cx="${l-7*f}" cy="-111" r="4" fill="#f08a8a" opacity=".45"/>`
   +(glasses?[-2,12].map(e=>`<circle cx="${l+e*f}" cy="-121" r="6.2" fill="#fff" fill-opacity=".35" stroke="#2a1a20" stroke-width="2"/>`).join("")+ln(`M${l-8*f} -122l${-10*f} -2`,"#2a1a20",2):"")
   +(cap&&helmet?`<path d="M${l-25} -128q0-28 25-28t25 28z" fill="${cap}" ${st()}/><path d="M${l-31} -130h62q4 4 0 8h-62q-4-4 0-8z" fill="${cap}" ${st()}/>`+ln(`M${l-7} -154v20M${l+7} -154v20`,"#d99a1c",2.5):cap?`<path d="M${l-24} -126q-2-25 24-26t24 26q-24-8-48 0z" fill="${cap}" ${st()}/>`+(brim?`<path d="M${l+4*f} -131q${20*f}-6 ${38*f} 4q${-16*f} 6 ${-38*f} 3z" fill="${cap}" ${st()}/>`:"")
-   :`<path d="M${l-25*f} -112q${-6*f}-38 ${25*f}-38t${24*f} 27q${-5*f}-9 ${-13*f}-12q${-10*f} 9 ${-27*f} 9q${-2*f} 6 ${-3*f} 14z" fill="${h}" ${st()}/>`)
+   :`<path d="M${l-25*f} -112q${-6*f}-38 ${25*f}-38t${24*f} 27q${-5*f}-9 ${-13*f}-12q${-10*f} 9 ${-27*f} 9q${-2*f} 6 ${-3*f} 14z" fill="${h}" ${st()}/>`)+"</g>"
   +(arms[0]?A(arms[0]):"")+`</g>`;
 }
 const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0q4-40-2-74h24q-6 34-2 74z" fill="#8a5a3c" ${st()}/>${ln("M0 -50l-16-22M2 -56l16-20","#8a5a3c",7)}<path d="M-34 -62q-34 2-34-30q-2-24 22-30q2-36 44-40q38-2 46 36q28 6 26 34q-2 32-38 30q-14 12-32 4q-18 8-34-4z" fill="#58a05b" ${st()}/>${ln("M-40 -96q8-10 18-4M4 -130q12-8 20 2M20 -88q10-8 20 0M-14 -76q8-6 16 0","#3f8146",3.5)}</g>`;
