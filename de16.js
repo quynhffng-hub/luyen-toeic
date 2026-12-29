@@ -1,5 +1,5 @@
-/* ---------- Đề Nghe và Đọc 200 câu số 10 (mã 32), tự viết, khó nhất trong mười đề. Cách ghi giống de6.js ---------- */
-DE200[32]={name:"Đề 200 câu số 10",min:120,full:1,sfx:"k",lv:"Khó nhất trong mười đề, từ mức 850 đến 990",
+/* ---------- Đề Nghe và Đọc 200 câu số 10 (mã 32), tự viết, khó nhất. Cách ghi giống de6.js ---------- */
+DE200[32]={name:"Đề 200 câu số 10",min:120,full:1,sfx:"k",lv:"Khó nhất, từ mức 850 đến 990",
 p1:[["greenhouse","Some baskets are suspended from the ceiling.","Some soil is being shoveled into a cart.","A watering can is being filled at a sink.","Some seedlings are being taken out of a tray.","be suspended from = treo lơ lửng từ. Xe rùa đã đầy đất sẵn, không ai đang xúc."],
 ["ferry","A bag has been left on a bench.","Some passengers are boarding a vessel.","A man is putting his camera into a case.","A life ring is being thrown overboard.","Chiếc ba lô nằm một mình trên ghế. Người đàn ông đang chụp, chưa cất máy."],
 ["construct","The workers are supporting a beam on their shoulders.","Some bricks are being laid to form a wall.","The workers are fastening their safety helmets.","Some materials are being lowered into a hole.","Hai người vác thanh gỗ dài trên vai. Gạch chỉ xếp đống."],

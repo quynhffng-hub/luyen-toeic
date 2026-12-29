@@ -56,7 +56,8 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `de12.js` | Đề 200 câu số 7 (mã 24), khó hơn đề số 6 (tự viết) |
 | `de14.js` | Đề 200 câu số 8 (mã 30), khó hơn đề số 7 (tự viết) |
 | `de15.js` | Đề 200 câu số 9 (mã 31), khó hơn đề số 8 (tự viết) |
-| `de16.js` | Đề 200 câu số 10 (mã 32), khó nhất trong mười đề (tự viết) |
+| `de16.js` | Đề 200 câu số 10 (mã 32), khó nhất (tự viết) |
+| `de17.js` | Đề 200 câu số 11 (mã 33), dễ nhất, chỉ dùng kiến thức chặng 400 đến 500 (tự viết) |
 | `tranhde.js` | Sáu tranh Part 1 cho đề 200 câu số 8 đến 10 (tự vẽ) |
 | `de13.js` | Đề thi thử Nghe và Đọc số 18 đến 22 (mã 25 đến 29), khó dần từ mức 450 đến trên 750 (tự viết) |
 | `denv.js` | Đề thi thử Nói và Viết số 1 đến 8 |
@@ -68,6 +69,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `noiviet.js` | Kho Nói và Viết: bài luyện từng bước cho mỗi dạng câu, và bài theo dạng đề (tự soạn) |
 | `nen.js` | Động từ tả tranh, từ dễ nhầm, ngữ pháp cơ bản, giới từ (câu tự soạn) |
 | `nguphap.js` | Ngữ pháp mức 700+: 6 bài giảng, 72 câu Part 5, 36 câu sửa lỗi (tự soạn) |
+| `lotrinh.js` | Lộ trình bốn chặng điểm: chia chủ đề từ vựng, điểm ngữ pháp và kiến thức bốn kỹ năng theo chặng (tự soạn) |
 | `tuvung.js` | 390 từ và cụm từ thêm sau, 26 chủ đề (tự soạn) |
 | `tucap.js` | 300 từ và cụm từ theo bốn bậc khó dần, 20 chủ đề (tự soạn) |
 | `tucap5.js` | Bậc 5: 195 từ và cụm từ hướng tới 750 trở lên, 13 chủ đề (tự soạn) |

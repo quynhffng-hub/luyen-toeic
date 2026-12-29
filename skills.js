@@ -214,8 +214,8 @@ Thank you for applying for the position of office assistant. We would like to in
 /* ---------- Lộ trình 400 → 750+ ---------- */
 // p: Part nghe, Part đọc; s/w: dạng nói, viết. Mỗi ngày trong tuần xoay vòng theo danh sách
 const PHASES=[
-{to:500,name:"Vững nền",L:[1,2],R:[5],S:["read","pic"],W:["sent"],goal:"Nắm 14 điểm ngữ pháp nền, nghe được câu ngắn, nói và viết câu đơn đúng."},
-{to:600,name:"Bắt ý chính",L:[2,3],R:[5,6],S:["pic","resp"],W:["sent","mail"],goal:"Theo kịp hội thoại ngắn, trả lời đủ ý trong 15 đến 30 giây, viết email đủ yêu cầu."},
-{to:700,name:"Tăng tốc",L:[3,4],R:[6,7],S:["resp","info"],W:["mail"],goal:"Nắm 6 điểm ngữ pháp mức 700+, nhận ra cách diễn đạt lại, đọc hết Part 7 đúng giờ, nói theo bảng thông tin."},
-{to:750,name:"Về đích 750+",L:[3,4,2],R:[7,5],S:["info","op"],W:["essay","mail"],goal:"Giữ nhịp dưới áp lực thời gian, nêu ý kiến 60 giây, viết luận 300 từ."}
+{to:500,name:"Vững nền",L:[1,2],R:[5],S:["read","pic"],W:["sent"],goal:"Nắm 8 điểm ngữ pháp nền, nghe được câu ngắn, nói và viết câu đơn đúng."},
+{to:600,name:"Bắt ý chính",L:[2,3],R:[5,6],S:["pic","resp"],W:["sent","mail"],goal:"Nắm thêm 6 điểm ngữ pháp, theo kịp hội thoại ngắn, trả lời đủ ý trong 15 đến 30 giây, viết email đủ yêu cầu."},
+{to:700,name:"Tăng tốc",L:[3,4],R:[6,7],S:["resp","info"],W:["mail"],goal:"Nắm thêm 3 điểm ngữ pháp, nhận ra cách diễn đạt lại, đọc hết Part 7 đúng giờ, nói theo bảng thông tin."},
+{to:750,name:"Về đích 750+",L:[3,4,2],R:[7,5],S:["info","op"],W:["essay","mail"],goal:"Nắm 3 điểm ngữ pháp cuối, giữ nhịp dưới áp lực thời gian, nêu ý kiến 60 giây, viết luận 300 từ."}
 ];
