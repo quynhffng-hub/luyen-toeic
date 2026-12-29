@@ -59,16 +59,17 @@ const petSvg=(st,wear={},mood="hi",w=150,label="",kind=petKind(),fit=1)=>{if(kin
   const ears=st?tilt(-24,84,el(80,cy,11,r,FUR,-8,ol)+el(80,cy+3,5.5,r-8,"#ffc9d8",-8))+tilt(20,116,el(119,cy+r*.25,11,r*.75,FUR,8,ol)+el(119,cy+r*.3,5.5,r*.5,"#ffc9d8",8)+el(133,ty+r*.62,r*.62,9.5,FUR,28,ol))
     :el(60,92,10,24,FUR,24,ol)+el(140,92,10,24,FUR,-24,ol);
   const arm=(x1,y1,x2,y2)=>ln(`M${x1} ${y1}L${x2} ${y2}`,EDGE,15)+ln(`M${x1} ${y1}L${x2} ${y2}`,FUR,10.5)+(b?.c?ln(`M${x1} ${y1}L${(x1+x2)/2} ${(y1+y2)/2}`,b.c,14):"");
-  const sl=b?.sl&&[b.sl(-1,yay),b.sl(1,yay)],hx=sl?sl[1].x:yay?160:148,hy=sl?sl[1].y:yay?124:152,s=STAGES[st][2],hand=h?D("hand"):st>1?watch:"",ov=I("neck")?.ov;
+  const two=h?.hai,up=yay||two,sl=b?.sl&&[-1,1].map(m=>b.sl(m,two?2:yay)),hx=sl?sl[1].x:up?160:148,hy=sl?sl[1].y:up?124:152,s=STAGES[st][2],hand=h?D("hand"):st>1?watch:"",ov=I("neck")?.ov;
   const paw=ci(141,164,7.500,FUR).replace("/>",` ${ol}/>`),hold=(x,y,v)=>`<g transform="translate(${x} ${y})${fit!=1?` scale(${1/fit} 1)`:""}">${v}</g>`;
-  const arms=b?.cv?"":(sl?sl[0].d:yay?arm(76,144,42,124):arm(76,146,60,162))+(hand?hold(hx,hy,hand):"")+(sl?sl[1].d:arm(124,yay?144:146,yay?158:144,yay?126:154)),under=sl||b?.ov||ov; // tay áo rời, áo choàng, khăn trùm: vẽ tay trước, đầu sau
+  const hai=()=>[-1,1].map((m,i)=>`<g transform="translate(${sl?sl[i].x:100+m*60} ${sl?sl[i].y:114}) scale(${m/fit} 1)">${D("hand")}</g>`+(sl?sl[i].d:arm(100+m*24,146,100+m*59,115))).join(""); // món cầm hai tay (hai:1): mỗi tay một cái, giơ cao thành chữ V
+  const arms=two?hai():b?.cv?"":(sl?sl[0].d:yay?arm(76,144,42,124):arm(76,146,60,162))+(hand?hold(hx,hy,hand):"")+(sl?sl[1].d:arm(124,yay?144:146,yay?158:144,yay?126:154)),under=sl||b?.ov||ov; // tay áo rời, áo choàng, khăn trùm: vẽ tay trước, đầu sau
   return`<svg viewBox="${vbox(st,wear,"tho")}" width="${w}" height="${w}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${el(100,191,50*s*fit,5,"#e58fb0",0,'opacity=".35"')}
-  <g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${D("body","b")}${D("head","b")}${D("back")}${st?ears:""}${q(ci(134,166,10,FUR).replace("/>",` ${ol}/>`)+el(84,184,14,8,FUR,0,ol)+el(116,184,14,8,FUR,0,ol)+el(100,156,sl?24:29,28,FUR,0,ol)+el(84,185,6,3.5,"#ffd3df")+el(116,185,6,3.5,"#ffd3df")+(b&&!b.ov?D("body"):"")+(under?arms+(b?.ov?D("body"):"")+(b?.cv&&h?paw+hold(145,160,D("hand")):"")+(ov?D("neck"):""):""))}
+  <g transform="translate(${100-100*s} ${190-190*s}) scale(${s})">${D("body","b")}${D("head","b")}${D("back")}${st?ears:""}${q(ci(134,166,10,FUR).replace("/>",` ${ol}/>`)+el(84,184,14,8,FUR,0,ol)+el(116,184,14,8,FUR,0,ol)+el(100,156,sl?24:29,28,FUR,0,ol)+el(84,185,6,3.5,"#ffd3df")+el(116,185,6,3.5,"#ffd3df")+(b&&!b.ov?D("body"):"")+(under?arms+(b?.ov?D("body"):"")+(b?.cv&&h&&!two?paw+hold(145,160,D("hand")):"")+(ov?D("neck"):""):""))}
   ${el(100,100,44,36,FUR,0,ol)}${st?"":ears}${el(70,112,8*F.c[1],5.5*F.c[1],F.c[0])}${el(130,112,8*F.c[1],5.5*F.c[1],F.c[0])}${I("face")&&wear.face=="ks"?"":F.e}
   ${pa("M95.500 106h9l-4.500 5z","#e8839f")}${F.m}${st>2?ln("M58 104l-12-3M58 110l-12 2M142 104l12-3M142 110l12 2",EDGE,2):""}
   ${ov||b?.cv&&!I("neck")?.top?"":q(D("neck"))}${D("face")}${D("head")}
   ${under?"":q(arms)}${F.x}</g>
-  ${mood=="yay"||st==4&&mood!="me"&&mood!="tuhao"?star5(24,60,1)+star5(178,54,.9)+(st==4?star5(16,112,.6)+star5(186,110,.6):""):""}</svg>`;
+  ${!two&&(mood=="yay"||st==4&&mood!="me"&&mood!="tuhao")?star5(24,60,1)+star5(178,54,.9)+(st==4?star5(16,112,.6)+star5(186,110,.6):""):""}</svg>`;
 };
 const petFace=(st,wear,w,kind=petKind(),mood="hi")=>{const H=itm(wear?.head,kind),p=STAGES[st][2],y=H?.tall;
   matNho=true;const v=petSvg(st,wear&&{head:wear.head,face:wear.face},mood,w,"",kind);matNho=false;

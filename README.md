@@ -86,6 +86,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `dothem.js` | Tủ đồ đợt 2: kẹp nhỏ hình trái cây và bánh, mũ, áo cho cả hai bạn, bộ tiên cá cho hải cẩu, hai căn phòng mới |
 | `dothem2.js` | Tủ đồ đợt 3: áo polo sọc, bộ Noel, mũ len kính đỏ (ảnh người dùng gửi, đã tách nền) |
 | `dodep.js` | Tủ đồ đợt 4: 34 món đồ quý dùng chung cho cả hai bạn, giá 220 đến 3500 xu, càng đắt càng lộng lẫy |
+| `dodep2.js` | Tủ đồ đợt 5: 22 món màu dịu dùng chung cho cả hai bạn, giá 130 đến 1700 xu (trường bào đỏ và đôi súng chạm hoa văn dùng tranh chủ trang gửi, còn lại tự vẽ) |
 | `bieucam.js` | 23 biểu cảm của thỏ và hải cẩu, phản ứng theo việc học (đúng, sai, chuỗi, kết quả cuối bài), tư thế nằm ngửa phơi bụng khi được vuốt ve |
 | `haicau.svg`, `haicau-180.png`, `chia-se.png` | Biểu tượng trang và ảnh hiện khi chia sẻ link (hình hải cẩu) |
 | `taikhoan.js` | Đăng nhập và lưu tiến độ bằng Firebase |
