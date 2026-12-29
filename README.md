@@ -60,6 +60,7 @@ Hai giá trị này được phép công khai, dữ liệu được bảo vệ b
 | `de17.js` | Đề 200 câu số 11 (mã 33), dễ nhất, chỉ dùng kiến thức chặng 400 đến 500 (tự viết) |
 | `de18.js` | Đề 200 câu số 12 (mã 34), dùng kiến thức chặng 500 đến 600 (tự viết) |
 | `de19.js` | Đề 200 câu số 13 (mã 35), dùng kiến thức chặng 600 đến 700 (tự viết) |
+| `de20.js` | Đề 200 câu số 14 (mã 36), dùng kiến thức chặng 700 đến 750+ (tự viết) |
 | `tranhde.js` | Sáu tranh Part 1 cho đề 200 câu số 8 đến 10 (tự vẽ) |
 | `de13.js` | Đề thi thử Nghe và Đọc số 18 đến 22 (mã 25 đến 29), khó dần từ mức 450 đến trên 750 (tự viết) |
 | `denv.js` | Đề thi thử Nói và Viết số 1 đến 8 |
