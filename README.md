@@ -2,6 +2,8 @@
 
 Website học TOEIC bằng tiếng Việt: kho bài tập theo kỹ năng (Nghe, Nói, Đọc, Viết), mục Luyện đề riêng theo Part 1 đến 7, từ vựng ôn ngắt quãng, trang Trò chơi riêng (leo ải nhớ từ, đấu với linh vật, phiêu lưu đọc hiểu), thi thử và lộ trình 400 lên 750+.
 
+Bài đọc (Part 6, 7 và đọc hiểu trong Kho bài) chia đôi màn hình: bài đọc một bên, câu hỏi một bên, mỗi bên cuộn riêng; điện thoại dựng dọc thì chia trên dưới. Kéo vạch giữa để đổi cỡ, hoặc bấm "Gộp một cột" để xem như trang thường.
+
 ## Chạy
 
 Mở `index.html` bằng Chrome. Không cần cài đặt.
